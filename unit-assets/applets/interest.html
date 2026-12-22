@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وديعة لعيد الميلاد الثاني عشر أو الثالث عشر</title>
+<link rel="stylesheet" href="../fonts/fonts.css?v=2026121201ar">
+<!--
+  func-agebric-03 · deck slide 65 (also 67, 68) - the bar / bat mitzvah deposit app, built from the slide-65 notes' prompt
+  (22.11.26). Square 1:1 card, Hebrew RTL, no inner scroll; title, subtitle, a small gift-and-coins illustration; field
+  "סכום ההפקדה (₪)" (whole shekels 0 - 1,000,000, thousands commas accepted and shown, validated in logic, the error under the
+  field, no result while invalid); live result "גובה הריבית בפיקדון" = f(x) = x / 100,000 with EXACTLY two decimals and a
+  smaller % beside it; an empty field shows "-". No "חשב" button, no formula, no graphs. Palette per the prompt (white /
+  cream, navy text, deep green result on a very light mint box, gold only in the coins); the focus accent is the unit purple.
+  Laid out at 520x520 and scaled uniformly into its window (never stretched). Every text >= 20px.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: Calibri, Carlito, Arial, sans-serif; color: #1B2B4B; }
+  .app { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; transform: translate(-50%, -50%) scale(var(--k, 1));
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%); border: 2px solid #ECE6D8; border-radius: 24px;
+    padding: 18px 28px 22px; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .art { align-self: center; width: 120px; height: 74px; }
+  h1 { margin: 0; text-align: center; font-size: 34px; font-weight: 800; line-height: 1.1; color: #1B2B4B; }
+  .sub { margin: 0; text-align: center; font-size: 20px; line-height: 1.25; color: #45526E; }
+  .field { margin-top: 4px; background: #F6F4EE; border-radius: 16px; padding: 10px 14px 10px; }
+  label { display: block; font-size: 21px; font-weight: 700; margin: 0 0 6px; }
+  .inp { display: flex; align-items: center; background: #fff; border: 2px solid #D9D4C7; border-radius: 12px; height: 50px; padding: 0 14px; gap: 8px; }
+  .inp:focus-within { border-color: #7100B9; box-shadow: 0 0 0 3px rgba(113, 0, 185, .15); }
+  .inp.bad { border-color: #B20010; }
+  .inp span { font-size: 22px; color: #45526E; }
+  input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 24px; color: #1B2B4B; direction: ltr; text-align: right; }
+  input::placeholder { color: #8A93A6; font-size: 20px; }
+  .help { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 20px; color: #45526E; }
+  .help svg { flex: 0 0 auto; }
+  .err { margin: 6px 0 0; font-size: 20px; font-weight: 600; color: #B20010; min-height: 0; }
+  .err[hidden] { display: none; }
+  .result { margin-top: auto; background: #EAF7EF; border: 2px solid #CDEBD8; border-radius: 16px; padding: 10px 16px 12px; text-align: center; }
+  .result h2 { margin: 0; font-size: 22px; font-weight: 700; color: #1F5A3A; }
+  .val { display: inline-flex; align-items: baseline; gap: 6px; direction: ltr; margin-top: 2px; }
+  .num { font-size: 56px; font-weight: 800; line-height: 1.05; color: #146B3A; font-variant-numeric: tabular-nums; }
+  .pct { font-size: 30px; font-weight: 800; color: #146B3A; }
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-label="وديعة لعيد الميلاد الثاني عشر أو الثالث عشر">
+  <svg class="art" viewBox="0 0 120 74" aria-hidden="true">
+    <ellipse cx="22" cy="66" rx="16" ry="5" fill="#C9962B"/><rect x="6" y="52" width="32" height="14" fill="#E3B341"/><ellipse cx="22" cy="52" rx="16" ry="5" fill="#F2CB5E"/>
+    <rect x="6" y="40" width="32" height="12" fill="#E3B341"/><ellipse cx="22" cy="40" rx="16" ry="5" fill="#F7D978"/>
+    <rect x="44" y="26" width="46" height="42" rx="5" fill="#fff" stroke="#D9D4C7" stroke-width="2"/><rect x="40" y="18" width="54" height="12" rx="4" fill="#fff" stroke="#D9D4C7" stroke-width="2"/>
+    <rect x="63" y="18" width="8" height="50" fill="#2E9E5B"/><path d="M67 18c-8-12-20-8-14 0zM67 18c8-12 20-8 14 0z" fill="#2E9E5B"/>
+    <path d="M96 60l8-10 6 6 8-14" fill="none" stroke="#2E9E5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 42h6v6" fill="none" stroke="#2E9E5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>وديعة لعيد الميلاد الثاني عشر أو الثالث عشر</h1>
+  <p class="sub">مسار توفير خاص بالشباب، يساعد أموالكم على النمو مع الوقت.</p>
+  <div class="field">
+    <label for="amt">مبلغ الإيداع (₪)</label>
+    <div class="inp" id="box"><input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="أدخِلوا مبلغ الإيداع" aria-describedby="help err"><span aria-hidden="true">₪</span></div>
+    <p class="help" id="help"><svg width="20" height="20" viewBox="0 0 15 15" aria-hidden="true"><rect width="15" height="15" rx="7.5" fill="#45526E"/><rect x="6.7" y="6.2" width="1.6" height="5.4" rx=".8" fill="#fff"/><circle cx="7.5" cy="4.2" r="1" fill="#fff"/></svg>يمكن إيداع مبلغ من 0 إلى 1,000,000 شاقل</p>
+    <p class="err" id="err" role="alert" hidden></p>
+  </div>
+  <section class="result" aria-live="polite">
+    <h2>نسبة الفائدة في الوديعة</h2>
+    <div class="val"><span class="num" id="num">-</span><span class="pct" id="pct" hidden>%</span></div>
+  </section>
+</main>
+<script>
+  const amt = document.getElementById('amt'), box = document.getElementById('box'), err = document.getElementById('err'),
+        num = document.getElementById('num'), pct = document.getElementById('pct');
+  const MAX = 1000000;
+  /* the formula f(x) = x / 100,000 (never shown) - in whole shekels; two decimals exactly */
+  const rate = x => (x / 100000).toFixed(2);
+  const fmt = n => n.toLocaleString('en-US');
+  function update() {
+    const raw = amt.value.replace(/\s/g, '');
+    if (raw === '') { box.classList.remove('bad'); err.hidden = true; num.textContent = '-'; pct.hidden = true; return; }
+    const clean = raw.replace(/,/g, '');
+    let msg = '';
+    if (!/^\d+$/.test(clean)) msg = 'يجب إدخال عدد صحيح فقط (دون حروف أو نقطة عشرية).';
+    else if (Number(clean) > MAX) msg = 'يمكن إيداع حتى 1,000,000 شاقل.';
+    if (msg) { box.classList.add('bad'); err.textContent = msg; err.hidden = false; num.textContent = '-'; pct.hidden = true; return; }
+    box.classList.remove('bad'); err.hidden = true;
+    const x = Number(clean);
+    num.textContent = rate(x); pct.hidden = false;
+  }
+  amt.addEventListener('input', update);
+  /* thousands commas shown once typing pauses / on leaving the field (not while typing, so the caret never jumps) */
+  amt.addEventListener('blur', () => { const c = amt.value.replace(/[\s,]/g, ''); if (/^\d+$/.test(c) && Number(c) <= MAX) amt.value = fmt(Number(c)); });
+  const fit = () => document.getElementById('app').style.setProperty('--k', Math.min(innerWidth / 520, innerHeight / 520));
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

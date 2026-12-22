@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دالة في التمثيل الجبري (الهدف 22.3)</title>
+<link rel="stylesheet" href="../unit-assets/fonts/fonts.css?v=2026121201ar">
+<link rel="stylesheet" href="../unit-css/math.css?v=2026121201ar">
+</head>
+<body data-subject-theme="math">
+<div id="stage">
+<div id="app">
+  
+  <!-- Report/issue flag - the APPROVED chrome, copied verbatim from
+       shared/720-core/chrome/chrome-snippets.html. Do not restyle, do not
+       rebuild. The old PNG pair is gone: its hover export was a stale
+       SCIENCE-mode render (#019DE5), which is what made hover look wrong in
+       a maths unit. The glyph is live SVG driven by currentColor. -->
+  <button class="flag-btn" id="flag-btn" type="button" aria-label="هل وجدتم مشكلة؟">
+        <span class="flag-btn-icon">
+          <span class="flag-btn-glyph" aria-hidden="true">
+            <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none">
+              <path
+                d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z"
+                fill="currentColor" />
+            </svg>
+            <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none">
+              <path
+                d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z"
+                fill="currentColor" />
+            </svg>
+          </span>
+        </span>
+        <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+      </button>
+
+
+  <!-- SCREENS - רכיב 1 · הוק והקניה · שקופיות 3-34 (KICKOFF.md: screens 0-23) -->
+
+  <!-- ══ S0 - deck slide 3 · FullImageWithTextOverlay - A. Rachel's bubble (her own words - she is the photo's
+       subject, not our companion), the "הכירו את רחלי" label and the deck's curved arrow (fades in, deck timing).
+       The photo covers the stage to the bar; the overlays ride the photo (photo px, cover). First screen: no חזרה. ══ -->
+  <section class="screen fa3-hook" data-screen="0" id="s0">
+    <div class="fa3-photo" style="--ar: 1672 / 941">
+      <div class="fa3-photo-in">
+        <img class="fa3-photo-img" src="../unit-assets/img/hook-market.jpg" alt="امرأة تمشي في جادّة في المدينة وفي يدها أكياس." data-no-zoom>
+        <div class="speech-bubble side-bubble fa3-photo-bubble fa3-s0-bubble">ما أجمل أنني مررتُ بسوق البراغيث في يافا، وجدتُ بالضبط ما كنت أبحث عنه.</div>
+        <div class="fa3-name-tag fa3-s0-tag">تعرّفوا على<br><strong>رهف</strong></div>
+        <img class="fa3-s0-arrow" src="../unit-assets/img/deck-curved-arrow.png" alt="" data-no-zoom>
+      </div>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">متابعة</button>
+  </section>
+
+  <!-- ══ S1 - deck slide 4 · FullImageWithTextOverlay - A. "ללא כפתור המשך - לחיצה על העמדה מעבירה לעמוד הבא":
+       the glowing station (the deck's own cut-out) is the button; the click gesture sits on it. ══ -->
+  <section class="screen fa3-hook" data-screen="1" id="s1">
+    <div class="fa3-photo" style="--ar: 1774 / 887">
+      <div class="fa3-photo-in">
+        <img class="fa3-photo-img" src="../unit-assets/img/hook-bike.jpg" alt="امرأة تسير في جادّة في المدينة بجانب القطار الخفيف، قرب محطة لتأجير الدراجات الكهربائية." data-no-zoom>
+        <button type="button" class="fa3-station" onclick="goTo(2)" aria-label="محطة الدراجات الكهربائية: اضغطوا للمتابعة">
+          <img class="fa3-ring" src="../unit-assets/img/station-glow-ring.png" alt="" data-no-zoom>
+        </button>
+        <!-- 25.11 (ds 1): the copy rides the PHOTO (% of it) - the stage is wider than 1280 in a wide window and the
+             photo zooms, so stage px drifted off Rachel and the station -->
+        <div class="speech-bubble side-bubble fa3-photo-bubble fa3-s1-bubble" data-tail-at="0.7">الآن بقي لي فقط أن أستلم طردًا، من المؤسف أن المتجر في الطرف الآخر من المدينة.<br>أتساءل كم سيكلّفني الوصول إلى هناك على <strong>دراجة كهربائية.</strong></div>
+        <p class="fa3-chip fa3-s1-chip"><strong>اضغطوا</strong> على محطة الدراجات الكهربائية.</p>
+      </div>
+    </div>
+    <button class="btn-back" onclick="goTo(0)">رجوع</button>
+  </section>
+
+  <!-- Screen 2 (deck 5) is generated by quiz-engine.js -->
+
+  <!-- ══ S3 - deck slides 6+7 · FlipCard-Image. REBUILT 22.11 (Elad): materials-climate-01 dslide 17 = the approved flip-card
+       screen, markup + classes AS IS (mc-flip-title / mc-flip-lead / mc-cards / mc-frc). The deck's companion bubble line is the
+       lead's first line, the bold "לחצו" line the second (as mc01). Fronts = the deck's pictures filling the card inside its
+       frame; backs = the deck's copy. Cards right -> left: microwave, soccer, money. המשך after all three. ══ -->
+  <section class="screen mc-flip mc-flip--char" data-screen="3" id="s3">
+    <h1 class="mc-flip-title">إذن مَن يعتمد على مَن؟</h1>
+    <!-- 25.11 QA (ds 3): the companion + its bubble as the deck draws them (slides 6-7) - the SAME corner rect as S4 -->
+    <div class="character-widget fa3-corner-char" data-no-zoom data-persist>
+      <div class="speech-bubble side-bubble side-bubble--right fa3-corner-bubble"><strong>يعتمد</strong> شيء واحد على شيء آخر، كما في قصة رهف وفي أمور كثيرة في الحياة!</div>
+      <img data-char-pose="standing" src="" alt="الشخصية المرافقة" data-no-zoom>
+    </div>
+    <p class="mc-flip-lead"><strong>اضغطوا على الصور واكتشفوا أمثلة أخرى:</strong></p>
+    <div class="mc-cards" role="group" aria-label="بطاقات: اضغطوا لقلبها">
+      <button class="frc-card mc-frc" data-index="0" type="button" aria-expanded="false" aria-label="البطاقة 1: ميكروويف. اضغطوا لقلبها" onclick="mcFlip(this)">
+        <span class="frc-card-inner">
+          <span class="frc-card-front mc-frc-photo"><img src="../unit-assets/img/flip-microwave.jpg" alt="صحن طعام داخل الميكروويف" data-no-zoom></span>
+          <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">زمن التسخين المطلوب في الميكروويف <strong>يعتمد</strong> على نوع الطعام وكميته</span></span>
+        </span>
+      </button>
+      <button class="frc-card mc-frc" data-index="1" type="button" aria-expanded="false" aria-label="البطاقة 2: كرة قدم. اضغطوا لقلبها" onclick="mcFlip(this)">
+        <span class="frc-card-inner">
+          <span class="frc-card-front mc-frc-photo"><img src="../unit-assets/img/flip-soccer.jpg" alt="رِجْلٌ تركل كرة قدم" data-no-zoom></span>
+          <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">المسافة التي تصل إليها كرة القدم <strong>تعتمد</strong> على قوة الركلة</span></span>
+        </span>
+      </button>
+      <button class="frc-card mc-frc" data-index="2" type="button" aria-expanded="false" aria-label="البطاقة 3: مال. اضغطوا لقلبها" onclick="mcFlip(this)">
+        <span class="frc-card-inner">
+          <span class="frc-card-front mc-frc-photo"><img src="../unit-assets/img/flip-money.jpg" alt="يد تمسك ظرفًا فيه أوراق نقدية" data-no-zoom></span>
+          <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">مبلغ المال الذي نكسبه من العمل <strong>يعتمد</strong> على عدد المناوبات التي نعملها</span></span>
+        </span>
+      </button>
+    </div>
+    <button class="btn-continue" id="s3-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(2)">رجوع</button>
+  </section>
+
+  <!-- ══ S4 - deck slide 8 · TextWithCallout (media=image): title, the companion top-right as on S3 (same rect), the
+       bubble to its left. The bold line's "משתנה תלוי ומשתנה בלתי-תלוי" is the deck's accent run = subject colour. ══ -->
+  <section class="screen" data-screen="4" id="s4">
+    <h1 class="fa3-h1">ماذا نتعلّم اليوم؟</h1>
+    <div class="character-widget fa3-corner-char" data-no-zoom data-persist>
+      <div class="speech-bubble side-bubble side-bubble--right fa3-corner-bubble">يمكن أيضًا في الدوال أن يؤثّر متغيّر واحد في متغيّر آخر. فكيف نعرف مَن يؤثّر في مَن؟<br><strong>اليوم نكتشف ما هما <span class="fa3-accent">المتغيّر التابع والمتغيّر المستقل</span>، ونتعلّم كيف نميّزهما.</strong></div>
+      <img data-char-pose="standing" src="" alt="الشخصية المرافقة" data-no-zoom>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(3)">رجوع</button>
+  </section>
+
+  <!-- ══ S5 - deck slide 9 · SelectionScreen-LongText → LearnModeChoice (read-visual-rep-02 S4). Right card = read
+       (→ S7, the carousel), left = video (→ S6); option-cards is ltr, so the first child is leftmost. The notes' two
+       poses (reading on a skateboard / a play icon on the belly) are owed - library clips stand in. ══ -->
+  <section class="screen fa3-learnmode" data-screen="5" id="s5">
+    <div class="transition-content ts-content p3-top">
+      <h1 class="ts-title">كيف تفضّلون أن تتعلّموا؟</h1>
+      <div class="option-cards" role="radiogroup" aria-label="اختاروا طريقة للتعلّم">
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0" data-value="video" onclick="rv2SelectPath(this)">
+          <div class="option-card-img"><video class="option-card-video" data-char-pose="magic" autoplay loop muted playsinline preload="auto" aria-label="الشخصية المرافقة تقوم بخدعة سحرية" data-no-zoom></video></div>
+          <div class="option-card-label">مشاهدة فيديو</div>
+        </div>
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0" data-value="read" onclick="rv2SelectPath(this)">
+          <div class="option-card-img"><video class="option-card-video" data-char-pose="read" autoplay loop muted playsinline preload="auto" aria-label="الشخصية المرافقة تقرأ كتابًا" data-no-zoom></video></div>
+          <div class="option-card-label">القراءة والتجربة</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-continue" id="s5-continue" disabled onclick="goTo(window.rv2Path === 'video' ? 6 : 7)">متابعة</button>
+    <button class="btn-back" onclick="goTo(4)">رجوع</button>
+  </section>
+
+  <!-- ══ S6 - deck slide 10 · VideoWatchAndContinue → VideoWatch-ModeSwitch (read-visual-rep-02 S5). The YouTube
+       link on the slide (storyboard = deck 11). המשך → S11: the video stands in for the read path's carousel, as in
+       proportion-03 (KICKOFF Q). The switch's read side opens the carousel (S7). ══ -->
+  <section class="screen" data-screen="6" id="s6">
+    <div class="video-frame p3-video-frame">
+      <iframe id="s6-yt" class="fa3-yt" src="https://www.youtube-nocookie.com/embed/a9xfVuY1maw?rel=0&amp;modestbranding=1&amp;hl=ar&amp;enablejsapi=1&amp;playsinline=1"
+        title="متغيّر تابع ومتغيّر مستقل" loading="lazy" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <button class="btn-continue" id="s6-continue" disabled onclick="goTo(11)">متابعة</button>
+    <div class="mode-switch" data-persist role="group" aria-label="اختيار طريقة التعلّم">
+      <button class="mode-seg" type="button" aria-pressed="false" onclick="goTo(7)">
+        <span class="mode-seg-label">القراءة والتجربة</span>
+        <svg class="mode-icon mode-icon-read" viewBox="0 0 19.5 25.3776" aria-hidden="true"><path d="M3.13776 0.75H16.3622C17.6809 0.75 18.75 1.81903 18.75 3.13775V24.6275H0.75V3.13775C0.75 1.81903 1.81903 0.75 3.13776 0.75Z" stroke="currentColor" stroke-width="1.5" fill="none"></path><path d="M14.5258 4.97452H4.97479V6.44391H14.5258V4.97452Z" stroke="currentColor" fill="none"></path><path d="M14.5258 10.1175H4.97479V11.5869H14.5258V10.1175Z" stroke="currentColor" fill="none"></path><path d="M14.5256 15.2602H8.64807V16.7296H14.5256V15.2602Z" stroke="currentColor" fill="none"></path></svg>
+      </button>
+      <button class="mode-seg is-active" type="button" aria-pressed="true">
+        <span class="mode-seg-label">مشاهدة الفيديو</span>
+        <svg class="mode-icon mode-icon-watch" viewBox="0 0 21.3311 21.3314" aria-hidden="true"><path d="M10.6654 21.3311C7.81657 21.3311 5.13834 20.2217 3.12369 18.2071C1.10936 16.1928 0 13.5142 0 10.6654C0 7.81657 1.10936 5.13834 3.12369 3.12401C5.13834 1.10936 7.81657 0 10.6654 0C13.5142 0 16.1924 1.10936 18.2071 3.12401C20.2214 5.13834 21.3311 7.81689 21.3311 10.6657C21.3311 13.5145 20.2217 16.1928 18.2071 18.2074C16.1928 20.2217 13.5142 21.3314 10.6654 21.3314V21.3311Z" fill="currentColor"></path><path class="mode-icon-play" d="M6.40469 16.4193C5.88206 16.4193 5.457 15.9942 5.457 15.4716V5.63209C5.457 5.10946 5.88206 4.6844 6.40469 4.6844C6.57019 4.6844 6.72899 4.72744 6.87631 4.81258L15.3976 9.7325C15.6938 9.90342 15.8708 10.2099 15.8708 10.552C15.8708 10.8942 15.6938 11.2006 15.3976 11.3715L6.87631 16.2914C6.72899 16.3766 6.57019 16.4196 6.40469 16.4193Z"></path></svg>
+      </button>
+    </div>
+    <button class="btn-back" onclick="goTo(5)">رجوع</button>
+  </section>
+
+  <!-- Screen 7 (deck 14, carousel page 1 + dropdown) is generated by quiz-engine.js -->
+
+  <!-- ══ S8 - deck slides 15-18 · Carousel pages 2-5 (read-visual-rep-02's carousel, ONE screen, 4 panels). Title,
+       chevrons, the 7-dot strip and the switch keep the question pages' rects. The x → f(x) diagram keeps ONE rect on
+       the three pages that draw it. Deck 16's pointing companion pose is owed (the default stands in). Deck 18
+       introduces the reminder button - shown from that page on. ══ -->
+  <section class="screen rv2-car fa3-car" data-screen="8" id="s8" data-carousel="s8" data-car-first="2" data-reminder="1">
+    <h1 class="ts-title p3-title-top rv2-car-title fa3-car-title" data-persist>متغيّر تابع ومتغيّر مستقل</h1>
+    <div class="rv2-car-panels">
+      <div class="rv2-car-panel" data-panel="0">
+        <div class="fa3-car-copy">
+          <p>يمكن أن نرى أن هناك علاقة بين المتغيّرين <span class="eq-ltr">x</span> و<span class="eq-ltr">f(x)</span>: <strong>التغيير في أحدهما يسبّب تغييرًا في الآخر.</strong></p>
+          <p class="rv2-gap"><strong>حالة رهف:</strong> تغيير زمن الرحلة (x) يؤثّر في تكلفة الرحلة <span class="eq-ltr">f(x)</span>.</p>
+        </div>
+      </div>
+      <div class="rv2-car-panel" data-panel="1">
+        <div class="fa3-car-copy">
+          <p><strong>وصلنا إلى المبدأ الأهم:</strong></p>
+          <p><strong class="fa3-accent">x</strong> هو المتغيّر الذي يمكن اختياره والتحكّم فيه.</p>
+          <p>هو لا يعتمد على متغيّرات أخرى ولذلك يُسمّى <strong class="fa3-accent">متغيّرًا مستقلًا</strong>.</p>
+          <p>في المقابل، قيمة <strong class="fa3-accent2"><span class="eq-ltr">f(x)</span></strong> تتحدّد حسب x وتعتمد عليه، ولذلك تُسمّى <strong class="fa3-accent2">متغيّرًا تابعًا</strong>.</p>
+        </div>
+        <div class="character-widget fa3-car-char" data-no-zoom>
+            <div class="speech-bubble fa3-car-bubble">تأكّدوا من أن كل شيء هنا<br>مفهوم لكم.<br>هذا مهم...</div>
+            <img data-char-pose="pointing" src="" alt="الشخصية المرافقة ترفع إصبعها" data-no-zoom>
+        </div>
+      </div>
+      <div class="rv2-car-panel" data-panel="2">
+        <div class="fa3-car-copy">
+          <p>نوضّح هذا المبدأ بالدالة التي تحسب تكلفة رحلة رهف<br>مقابل x دقائق سفر: <span class="eq-ltr">f(x) = 3 + 0.5x</span></p>
+          <p class="rv2-gap">رهف <strong>تختار</strong> كم من الوقت (x) تركب الدراجة، ولذلك هذا هو المتغيّر المستقل.<br>تكلفة الرحلة <span class="eq-ltr">f(x)</span> تتغيّر تبعًا لزمن الرحلة x، ولذلك هذا هو المتغيّر التابع.</p>
+        </div>
+      </div>
+      <div class="rv2-car-panel" data-panel="3" data-reminder="1">
+        <div class="fa3-s8-comic">
+          <img src="../unit-assets/img/comics.jpg" alt="قصة مصوّرة: x يتسلّق جرفًا صخريًا ويقول «يا له من منظر! ما أجمل أن أكون مستقلًا عن الجميع!»، وf(x) معلّق بحبل تحته ويقول «وأنا أتعلّق بك منذ عشر دقائق! ألا تتقدّم قليلًا؟!»" data-zoom>
+        </div>
+        <div class="character-widget fa3-s8-char" data-no-zoom>
+          <div class="speech-bubble side-bubble side-bubble--right fa3-s8-bubble">تعلّمنا الآن شيئًا مهمًا! كي تتذكّروه لاحقًا،<br>يمكنكم الاستعانة <strong>بزر التذكير الذي يظهر لاحقًا</strong>.</div>
+          <img data-char-pose="standing" src="" alt="الشخصية المرافقة" data-no-zoom>
+        </div>
+        <img class="fa3-s8-arrow" src="../unit-assets/img/arrow-plain.svg" alt="" data-no-zoom>
+      </div>
+    </div>
+    <button type="button" class="rv2-car-arrow rv2-car-arrow--next" aria-label="التالي" onclick="fa3CarGo('s8', 1)"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M20 2 3 20l17 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="rv2-car-arrow rv2-car-arrow--prev" aria-label="السابق" onclick="fa3CarGo('s8', -1)"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M20 2 3 20l17 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="rv2-car-dots" data-persist role="progressbar" aria-valuemin="1" aria-valuemax="7"><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span><span class="rv2-car-dot"></span></div>
+    <!-- the x → f(x) diagram (deck 15-17) lives ONCE (labels hidden on deck 15, gone on 18), over the panels' slots, so it never moves between the pages -->
+    <div class="fa3-xf fa3-xf--fixed" role="img" aria-label="متغيّر مستقل: x، القيمة التي اختيرت لتعويضها في الدالة. السهم يؤدّي إلى المتغيّر التابع: f(x)، القيمة التي نحصل عليها تبعًا لـ x.">
+      <div class="fa3-xf-col fa3-xf-col--x"><span class="fa3-xf-name">متغيّر مستقل</span><span class="fa3-xf-circle">x</span><span class="fa3-xf-cap">القيمة التي اختيرت<br>لتعويضها في الدالة</span></div>
+      <img class="fa3-xf-arrow" src="../unit-assets/img/arrow-plain.svg" alt="">
+      <div class="fa3-xf-col fa3-xf-col--f"><span class="fa3-xf-name">متغيّر تابع</span><span class="fa3-xf-circle" dir="ltr">f(x)</span><span class="fa3-xf-cap">القيمة التي نحصل عليها<br>تبعًا لـ x</span></div>
+    </div>
+    <button class="btn-continue" id="s8-continue" disabled onclick="goTo(9)">متابعة</button>
+    <div class="mode-switch" data-persist role="group" aria-label="اختيار طريقة التعلّم">
+      <button class="mode-seg is-active" type="button" aria-pressed="true">
+        <span class="mode-seg-label">القراءة والتجربة</span>
+        <svg class="mode-icon mode-icon-read" viewBox="0 0 19.5 25.3776" aria-hidden="true"><path d="M3.13776 0.75H16.3622C17.6809 0.75 18.75 1.81903 18.75 3.13775V24.6275H0.75V3.13775C0.75 1.81903 1.81903 0.75 3.13776 0.75Z" stroke="currentColor" stroke-width="1.5" fill="none"></path><path d="M14.5258 4.97452H4.97479V6.44391H14.5258V4.97452Z" stroke="currentColor" fill="none"></path><path d="M14.5258 10.1175H4.97479V11.5869H14.5258V10.1175Z" stroke="currentColor" fill="none"></path><path d="M14.5256 15.2602H8.64807V16.7296H14.5256V15.2602Z" stroke="currentColor" fill="none"></path></svg>
+      </button>
+      <button class="mode-seg" type="button" aria-pressed="false" onclick="goTo(6)">
+        <span class="mode-seg-label">مشاهدة الفيديو</span>
+        <svg class="mode-icon mode-icon-watch" viewBox="0 0 21.3311 21.3314" aria-hidden="true"><path d="M10.6654 21.3311C7.81657 21.3311 5.13834 20.2217 3.12369 18.2071C1.10936 16.1928 0 13.5142 0 10.6654C0 7.81657 1.10936 5.13834 3.12369 3.12401C5.13834 1.10936 7.81657 0 10.6654 0C13.5142 0 16.1924 1.10936 18.2071 3.12401C20.2214 5.13834 21.3311 7.81689 21.3311 10.6657C21.3311 13.5145 20.2217 16.1928 18.2071 18.2074C16.1928 20.2217 13.5142 21.3314 10.6654 21.3314V21.3311Z" fill="currentColor"></path><path class="mode-icon-play" d="M6.40469 16.4193C5.88206 16.4193 5.457 15.9942 5.457 15.4716V5.63209C5.457 5.10946 5.88206 4.6844 6.40469 4.6844C6.57019 4.6844 6.72899 4.72744 6.87631 4.81258L15.3976 9.7325C15.6938 9.90342 15.8708 10.2099 15.8708 10.552C15.8708 10.8942 15.6938 11.2006 15.3976 11.3715L6.87631 16.2914C6.72899 16.3766 6.57019 16.4196 6.40469 16.4193Z"></path></svg>
+      </button>
+    </div>
+    <button class="btn-back" onclick="goTo(7)">رجوع</button>
+  </section>
+
+  <!-- Screens 9-10 (deck 20-21, carousel pages 6-7 with their dropdowns) are generated by quiz-engine.js -->
+
+  <!-- ══ S11 - deck slide 22 · GuidedMathPracticeSectionIntroScreen → TransitionScreen with the companion clip
+       = the producer's duo clip (22.11), the bubble above the calm one as drawn. Forward = שנתחיל? (transition standard). ══ -->
+  <section class="screen" data-screen="11" id="s11">
+    <div class="transition-content ts-content p3-top">
+      <h1 class="ts-title">بعد قليل نبدأ التدرّب</h1>
+      <p class="ts-lead">لكن قبل ذلك، تعالوا نحلّ تمرينًا واحدًا معًا</p>
+    </div>
+    <!-- Elad 22.11: the producer's duo clip (Athletes_preparing_and_drinking) = the deck's two sporty monsters - left getting
+         ready to run, right drinking water, calm. The bubble sits above the RIGHT one with its beak at its head, as drawn. -->
+    <div class="fa3-trans-char fa3-duo-wrap" data-no-zoom>
+      <div class="fa3-duo">
+        <video id="s11-duo" src="../unit-assets/video/purple-duo-sporty.mp4?v=2" poster="../unit-assets/img/purple-duo-sporty-poster.jpg?v=2"
+          autoplay loop muted playsinline preload="auto" aria-label="وحشان بنفسجيان بملابس رياضية: أحدهما يستعدّ للركض والآخر يشرب الماء ويبدو هادئًا" data-no-zoom></video>
+        <div class="speech-bubble fa3-duo-bubble" data-tail-at="0.5">مهلًا! رويدًا رويدًا.</div>
+      </div>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">هل نبدأ؟</button>
+    <button class="btn-back" onclick="fa3S11Back()">رجوع</button>
+  </section>
+
+  <!-- Screens 12-20 (deck 23-31) - the guided flow - are generated by buildGuidedScreens() in unit.js -->
+
+  <!-- ══ S21 - deck slide 32 · SectionIntroScreen (warm-up launch): the companion clip (backflip; the notes' "sweating
+       from the heat" pose is owed) with its bubble from the LEFT. Forward = שנתחיל?. ══ -->
+  <section class="screen" data-screen="21" id="s21">
+    <div class="transition-content ts-content p3-top">
+      <h1 class="ts-title">ماذا بقي في أذهاننا؟</h1>
+      <p class="ts-lead">سؤالان خفيفان للإحماء قبل أن نتقدّم</p>
+    </div>
+    <div class="fa3-trans-char" data-no-zoom>
+      <div class="speech-bubble side-bubble side-bubble--right fa3-trans-bubble">مكيّف؟ أستاذ؟؟؟</div>
+      <video data-char-pose="backflip" autoplay loop muted playsinline preload="auto" aria-label="الشخصية المرافقة تقوم بشقلبة إلى الخلف" data-no-zoom></video>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">هل نبدأ؟</button>
+    <button class="btn-back" onclick="goTo(20)">رجوع</button>
+  </section>
+
+  <!-- Screens 22-23 (deck 33-34, the warm-up questions) are generated by quiz-engine.js -->
+
+  <!-- Quiz hint overlay - shared, outside all .screen divs -->
+  <div id="quiz-hint-overlay" class="hidden m-popup" role="dialog" aria-modal="true" aria-label="تلميح">
+    <div class="hint-popup">
+      <!-- 07.09: the bulb the hint card was missing. Plain-bulb variant
+           (viewBox 0 0 20.997 27.9988), the one the approved build uses in
+           the card title - deliberately NOT the button's rayed bulb. The
+           text lives in its own span so quizOpenHint() can rewrite it
+           without deleting the icon. -->
+      <h3 class="hint-title"><svg class="hint-title-icon" viewBox="0 0 40 35" fill="none" aria-hidden="true"><path d="M27.3745 4.25047C25.1822 2.12063 22.3177 1.05696 19.3069 1.25356C13.97 1.6014 9.65119 6.02493 9.25901 11.5398C9.01056 15.0358 10.3137 18.3755 12.8373 20.6995C14.2014 21.9572 14.9857 23.7921 14.9857 25.733H17.2754H22.7293H25.019C25.019 23.8224 25.8351 21.9547 27.26 20.6087C29.4937 18.5016 30.7726 15.4996 30.7726 12.3741C30.7726 9.24868 29.5327 6.34503 27.3721 4.24543L27.3745 4.25047ZM20.0012 8.53033C17.955 8.53033 16.2865 10.2544 16.2865 12.3767C16.2865 13.0295 15.7725 13.5613 15.1416 13.5613C14.5107 13.5613 13.9968 13.0295 13.9968 12.3767C13.9968 8.94874 16.6908 6.16104 20.0012 6.16104C20.6369 6.16104 21.1509 6.69287 21.1509 7.34569C21.1509 7.9985 20.6369 8.53033 20.0012 8.53033Z" fill="white"/><path d="M14.9829 30.1913C14.9829 31.2751 15.3824 32.2934 16.1205 33.0622L16.1448 33.0874C16.8902 33.8612 17.884 34.2896 18.9412 34.2896H21.0604C22.12 34.2896 23.1163 33.8637 23.8641 33.0848C24.6094 32.3136 25.0211 31.2852 25.0211 30.1963V27.6758H14.9829V30.1913ZM17.2726 30.0451H22.7265V30.1963C22.7265 30.6525 22.556 31.0886 22.2418 31.4137C21.93 31.7313 21.5013 31.9204 21.0604 31.9204H18.9412C18.5052 31.9204 18.0911 31.7439 17.7793 31.4314L17.7622 31.4112C17.4504 31.0936 17.2726 30.65 17.2726 30.1938V30.0476V30.0451Z" fill="white"/><path d="M38.8568 11.1914H34.7816C34.1482 11.1914 33.6367 11.7232 33.6367 12.3761C33.6367 13.0289 34.1507 13.5607 34.7816 13.5607H38.8568C39.4901 13.5607 40.0016 13.0289 40.0016 12.3761C40.0016 11.7232 39.4877 11.1914 38.8568 11.1914Z" fill="white"/><path d="M6.36734 12.3761C6.36734 11.7207 5.85338 11.1914 5.22249 11.1914H1.14486C0.511531 11.1914 0 11.7232 0 12.3761C0 13.0289 0.513967 13.5607 1.14486 13.5607H5.22005C5.85338 13.5607 6.36491 13.0289 6.36491 12.3761H6.36734Z" fill="white"/><path d="M32.1095 4.79094C32.3361 4.79094 32.565 4.72036 32.7648 4.57669L36.1043 2.15699C36.6232 1.78143 36.7474 1.04291 36.3845 0.506038C36.0215 -0.0308348 35.3078 -0.161902 34.789 0.216177L31.4494 2.63589C30.9306 3.01145 30.8063 3.74996 31.1693 4.28683C31.3909 4.61702 31.7466 4.79346 32.1095 4.79346V4.79094Z" fill="white"/><path d="M7.23672 20.1824L3.89716 22.6021C3.37832 22.9777 3.25409 23.7162 3.61703 24.2531C3.8387 24.5833 4.19433 24.7597 4.55727 24.7597C4.78381 24.7597 5.01278 24.6891 5.21252 24.5454L8.55209 22.1257C9.07093 21.7502 9.19516 21.0117 8.83221 20.4748C8.46927 19.9379 7.75556 19.8068 7.23672 20.1849V20.1824Z" fill="white"/><path d="M36.1042 22.5989L32.7646 20.1792C32.2457 19.8037 31.532 19.9347 31.1691 20.4691C30.8062 21.006 30.9328 21.7445 31.4492 22.12L34.7888 24.5397C34.9885 24.6859 35.2175 24.754 35.444 24.754C35.8045 24.754 36.1602 24.5776 36.3843 24.2474C36.7472 23.7105 36.6206 22.972 36.1042 22.5964V22.5989Z" fill="white"/><path d="M8.5524 2.63409L5.21283 0.214385C4.69399 -0.161174 3.98028 -0.0301066 3.61734 0.504246C3.2544 1.04112 3.38106 1.77963 3.89746 2.15519L7.23703 4.5749C7.43677 4.72109 7.66574 4.78915 7.89228 4.78915C8.25279 4.78915 8.60842 4.61271 8.83252 4.28252C9.19546 3.74565 9.0688 3.00713 8.5524 2.63157V2.63409Z" fill="white"/></svg><span class="hint-title-text"></span></h3>
+      <p class="hint-body"></p>
+      <button class="hint-close-btn" data-label="العودة إلى السؤال" onclick="quizCloseHint()">العودة إلى السؤال</button>
+    </div>
+  </div>
+
+  <!-- Problem-report modal (approved-units pattern; posts to the shared Google Form) -->
+  <div id="report-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="report-modal-box">
+      <button class="report-close-btn" onclick="tryCloseReportModal()" aria-label="إغلاق">&#10005;</button>
+      <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+      <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما ينبغي؟ أخبرونا بما حدث كي نتمكّن من المعالجة.</p>
+      <div class="report-field">
+        <label class="report-label" for="report-type">ما نوع المشكلة؟ <span class="required-star">*</span></label>
+        <select class="report-select" id="report-type">
+          <option value="" disabled selected>اختاروا نوع المشكلة</option>
+          <option value="technical">عطل تقني أو شيء ما لا يعمل</option>
+          <option value="unclear">هناك شيء لا أفهمه</option>
+          <option value="other">آخر</option>
+        </select>
+      </div>
+      <div class="report-field">
+        <label class="report-label" for="report-text">ماذا حدث؟ <span class="required-star">*</span></label>
+        <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="صِفوا المشكلة..."></textarea>
+        <span class="report-char-count" id="report-char-count">0 / 250</span>
+      </div>
+      <p class="report-error" id="report-error" hidden>يرجى اختيار نوع المشكلة ووصف ما حدث.</p>
+      <div class="report-actions">
+        <button class="report-submit-btn" onclick="submitReport()">إرسال</button>
+        <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+      </div>
+      <div class="report-thanks" id="report-thanks" hidden>
+        <p>شكرًا! تم إرسال التبليغ. سنتعامل معه في أقرب وقت.</p>
+        <button class="report-submit-btn" onclick="forceCloseReportModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+  <div id="report-confirm-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="report-modal-box report-confirm-box">
+      <h2 class="report-modal-title" id="confirm-modal-title">هل أنتم متأكدون؟</h2>
+      <p class="report-modal-body">إذا ضغطتم على «إغلاق النافذة» فلن يتم إرسال التبليغ.</p>
+      <div class="report-actions">
+        <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+        <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+  
+  <script src="script.js?v=2026121201ar"></script>
+  <script src="../unit-js/motion.js?v=2026121201ar"></script>
+  <script src="../unit-js/quiz-engine.js?v=2026121201ar"></script>
+  <script src="../unit-js/questions.js?v=2026121201ar"></script>
+  <script src="../unit-js/unit.js?v=2026121201ar"></script>
+  <script src="../unit-js/report-modal.js?v=2026121201ar"></script>
+  <script src="../unit-js/engine.js?v=2026121201ar"></script>
+</body>
+</html>

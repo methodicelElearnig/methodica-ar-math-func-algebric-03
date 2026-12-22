@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرجل المشنوق</title>
+<link rel="stylesheet" href="../fonts/fonts.css?v=2026121201ar">
+<!--
+  func-agebric-03 · deck slide 40 - "איש תלוי", built from the slide-40 notes' development prompt (22.11.26).
+  Layout (prompt): a 900x675 (4:3) game that scales uniformly + centres in its window (never stretched, no scroll);
+  top 60% = gallows + counter on the RIGHT (~35%), the hidden phrase on the LEFT (~65%); bottom 40% = the 22-key Hebrew
+  keyboard in 3 centred rows (ק ר א ט ו פ / ש ד ג כ ע י ח ל / ז ס ב ה נ מ צ ת). Phrase "תחום הגדרה" (two word groups,
+  fixed cells); final letters match their base letter and reveal as written (מ reveals ם); a letter reveals every
+  occurrence. One limb per wrong guess (head, body, right hand, left hand, right leg, left leg); 6 = loss. End modal
+  (no buttons, no outside close), keyboard locked. Mouse, touch, Tab + Enter/Space, and the physical keyboard (Hebrew,
+  or the Hebrew-layout key positions on an English layout). Colours: the unit's MATH purple (Elad 22.11, dslide 7: no
+  blue). Every text >= 20px. Posts {type:'fa3-hangman', done:true, won} to the parent when the game ends.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: Calibri, Carlito, Arial, sans-serif; color: #222; -webkit-user-select: none; user-select: none; }
+  .game { position: absolute; left: 50%; top: 50%; width: 900px; height: 675px; transform: translate(-50%, -50%) scale(var(--k, 1));
+    background: #fff; border-radius: 24px; border: 2px solid #E4DAF0; box-sizing: border-box; overflow: hidden; }   /* Elad 22.11: no shadow - it was clipped by the iframe edge */
+  .top { position: absolute; left: 0; right: 0; top: 0; height: 405px; display: flex; flex-direction: row; direction: rtl; }
+  .stand { flex: 0 0 315px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-top: 18px; }
+  .stand svg { width: 250px; height: 300px; display: block; }
+  .stand svg .g { stroke: #4A4A4A; stroke-width: 7; stroke-linecap: round; fill: none; }
+  .stand svg .p { stroke: #7100B9; stroke-width: 7; stroke-linecap: round; fill: none; opacity: 0; }
+  .stand svg .p.on { opacity: 1; animation: grow .35s ease-out; }
+  @keyframes grow { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  .counter { font-size: 24px; font-weight: 700; color: #303030; background: #F3ECFA; border-radius: 999px; padding: 4px 18px; }
+  .phrase { flex: 1 1 auto; display: flex; flex-direction: column; direction: rtl; align-items: center; justify-content: center; gap: 22px; padding: 20px 24px 0; }   /* Elad 22.11: the two words one under the other - in one row they overflowed the 585px area */
+  .word { display: flex; flex-direction: row; direction: rtl; gap: 10px; }
+  .cell { width: 66px; height: 78px; border-radius: 12px; background: #F6F2FA; border-bottom: 5px solid #7100B9;
+    display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 700; color: #3B0A63; }
+  .cell.shown { animation: pop .3s ease-out; }
+  .cell.lost { color: #A7234D; }
+  @keyframes pop { from { transform: scale(.7); opacity: .2; } to { transform: none; opacity: 1; } }
+  .keys { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: linear-gradient(180deg, #FAF7FD, #F2EBF9); border-top: 1px solid #E8DFF2; }
+  .row { display: flex; flex-direction: row; direction: rtl; gap: 10px; }
+  .key { position: relative; width: 66px; height: 66px; border-radius: 14px; border: 2px solid #CFC3DD; background: #fff; color: #222;
+    font-family: inherit; font-size: 32px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #CFC3DD; }
+  .key:hover:not(:disabled) { border-color: #7100B9; }
+  .key:focus-visible { outline: 3px solid #7100B9; outline-offset: 3px; }
+  .key:disabled { cursor: default; box-shadow: none; }
+  .key.ok { background: #DDF3D2; border-color: #3E8E2B; color: #1C4E12; }
+  .key.no { background: #FBE1E6; border-color: #B0284C; color: #6B1029; }
+  .key .mk { position: absolute; top: 3px; right: 5px; font-size: 20px; line-height: 1; }
+  .over { position: absolute; inset: 0; background: rgba(30, 10, 45, .55); display: none; align-items: center; justify-content: center; }
+  .over.on { display: flex; }
+  .msg { background: #fff; border-radius: 24px; padding: 34px 48px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  .msg h2 { margin: 0; font-size: 34px; color: #3B0A63; outline: none; }
+  .msg p { margin: 10px 0 0; font-size: 26px; color: #303030; }
+  .msg .icon { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .stand svg .p.on, .cell.shown { animation: none; } }
+</style>
+</head>
+<body>
+<div class="game" id="game" role="application" aria-label="لعبة الرجل المشنوق: اكتشفوا الكلمات بتخمين الحروف">
+  <div class="top">
+    <div class="stand">
+      <svg viewBox="0 0 250 300" aria-hidden="true">
+        <line class="g" x1="30" y1="285" x2="150" y2="285"/><line class="g" x1="60" y1="285" x2="60" y2="20"/>
+        <line class="g" x1="60" y1="20" x2="180" y2="20"/><line class="g" x1="180" y1="20" x2="180" y2="55"/>
+        <line class="g" x1="60" y1="60" x2="100" y2="20"/>
+        <circle class="p" id="p0" cx="180" cy="82" r="27" style="transform-origin:180px 82px"/>
+        <line class="p" id="p1" x1="180" y1="109" x2="180" y2="190" style="transform-origin:180px 109px"/>
+        <line class="p" id="p2" x1="180" y1="128" x2="214" y2="162" style="transform-origin:180px 128px"/>
+        <line class="p" id="p3" x1="180" y1="128" x2="146" y2="162" style="transform-origin:180px 128px"/>
+        <line class="p" id="p4" x1="180" y1="190" x2="210" y2="245" style="transform-origin:180px 190px"/>
+        <line class="p" id="p5" x1="180" y1="190" x2="150" y2="245" style="transform-origin:180px 190px"/>
+      </svg>
+      <div class="counter" id="counter">أخطاء: 0 من 6</div>
+    </div>
+    <div class="phrase" id="phrase" aria-label="الكلمات المخفية"></div>
+  </div>
+  <div class="keys" id="keys" role="group" aria-label="لوحة مفاتيح الحروف"></div>
+  <div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="msg-h">
+    <div class="msg"><div class="icon" id="msg-icon" aria-hidden="true"></div><h2 id="msg-h" tabindex="-1"></h2><p id="msg-p">يمكن المتابعة</p></div>
+  </div>
+  <div class="sr" id="live" aria-live="polite"></div>
+</div>
+<script>
+  /* ── logic (separate from the view) ── */
+  const PHRASE = ['مجال', 'تعريف'], MAX = 6;
+  const FOLD = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ة': 'ه' };
+  const base = ch => FOLD[ch] || ch;
+  const ROWS = [['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر'], ['ز','س','ش','ص','ض','ط','ظ','ع','غ','ف'], ['ق','ك','ل','م','ن','ه','و','ي']];
+  const state = { guessed: new Set(), wrong: 0, over: false };
+  const letters = PHRASE.join('').split('');
+  const isWin = () => letters.every(ch => state.guessed.has(base(ch)));
+
+  /* ── view ── */
+  const phraseEl = document.getElementById('phrase'), keysEl = document.getElementById('keys'), live = document.getElementById('live');
+  PHRASE.forEach(w => {
+    const g = document.createElement('div'); g.className = 'word';
+    w.split('').forEach(ch => { const c = document.createElement('div'); c.className = 'cell'; c.dataset.ch = ch; c.setAttribute('aria-label', 'حرف ناقص'); g.appendChild(c); });
+    phraseEl.appendChild(g);
+  });
+  ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'row';
+    r.forEach(ch => { const b = document.createElement('button'); b.type = 'button'; b.className = 'key'; b.textContent = ch; b.dataset.k = ch;
+      b.setAttribute('aria-label', 'الحرف ' + ch); b.addEventListener('click', () => guess(ch)); row.appendChild(b); });
+    keysEl.appendChild(row);
+  });
+  function paintCells(revealAll) {
+    phraseEl.querySelectorAll('.cell').forEach(c => {
+      const show = state.guessed.has(base(c.dataset.ch));
+      if ((show || revealAll) && !c.textContent) { c.textContent = c.dataset.ch; c.classList.add('shown'); c.setAttribute('aria-label', c.dataset.ch); if (!show) c.classList.add('lost'); }
+    });
+  }
+  function guess(ch) {
+    if (state.over || state.guessed.has(ch)) return;
+    state.guessed.add(ch);
+    const hit = letters.some(l => base(l) === ch);
+    const key = keysEl.querySelector(`[data-k="${ch}"]`);
+    key.disabled = true; key.classList.add(hit ? 'ok' : 'no');
+    key.insertAdjacentHTML('beforeend', `<span class="mk" aria-hidden="true">${hit ? '✓' : '✗'}</span>`);
+    key.setAttribute('aria-label', `الحرف ${ch} - ${hit ? 'توجد في الكلمات' : 'لا توجد في الكلمات'}`);
+    if (hit) { paintCells(false); live.textContent = `صحيح، الحرف ${ch} موجود في الكلمات.`; }
+    else {
+      document.getElementById('p' + state.wrong).classList.add('on');
+      state.wrong++;
+      document.getElementById('counter').textContent = `أخطاء: ${state.wrong} من ${MAX}`;
+      live.textContent = `الحرف ${ch} لا يوجد في الكلمات. أخطاء: ${state.wrong} من ${MAX}.`;
+    }
+    /* every guess reports the drawing's state, so the next screen (deck 41) shows the learner's own hangman */
+    if (window.parent !== window) window.parent.postMessage({ type: 'fa3-hangman-state', wrong: state.wrong }, '*');
+    if (isWin()) end(true); else if (state.wrong >= MAX) end(false);
+  }
+  function end(won) {
+    state.over = true;
+    keysEl.querySelectorAll('.key').forEach(k => { k.disabled = true; });
+    if (!won) paintCells(true);
+    document.getElementById('msg-icon').textContent = won ? '🎉' : '';
+    document.getElementById('msg-h').textContent = won ? 'أنقذتم الرجل!' : 'لم تنجحوا هذه المرة...';
+    const over = document.getElementById('over');
+    setTimeout(() => { over.classList.add('on'); document.getElementById('msg-h').focus({ preventScroll: true }); }, won ? 500 : 900);
+    document.removeEventListener('keydown', onKey);
+    if (window.parent !== window) window.parent.postMessage({ type: 'fa3-hangman', done: true, won }, '*');
+  }
+  function onKey(e) {
+    if (state.over || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    let ch = e.key && e.key.length === 1 ? e.key : '';
+    ch = /^[ء-ي]$/.test(ch) ? base(ch) : '';
+    if (!ch || !keysEl.querySelector('[data-k="' + ch + '"]')) return;
+    e.preventDefault();
+    guess(ch);
+  }
+  document.addEventListener('keydown', onKey);
+  /* the modal never closes (no buttons, no outside click, no Escape) */
+  document.getElementById('over').addEventListener('keydown', e => { if (e.key === 'Escape') e.preventDefault(); });
+  const fit = () => document.getElementById('game').style.setProperty('--k', Math.min(innerWidth / 900, innerHeight / 675));
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

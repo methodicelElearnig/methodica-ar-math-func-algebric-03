@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محطة تأجير دراجات كهربائية</title>
+<link rel="stylesheet" href="../fonts/fonts.css?v=2026121201ar">
+<!--
+  func-agebric-03 · deck slide 14 (also 20) - the bike-rental station simulator, built from the slide-14 notes'
+  development prompt. v2 (Elad 22.11.26 "make it way better"; purple = math, self-fit kiosk on zoom): a real kiosk - lime body with metal side rails, the sign
+  with BOTH tariffs whole, a touchscreen (status strip, two cards), an RTL slider 0..20 (0 on the RIGHT) with a tick scale
+  and a value bubble riding the knob, and a digital cost readout. f(x) = 3 + 0.5x, exact (half-shekel integers).
+  No buttons, no feedback, no formula on the applet (prompt). Every text >= 20px (applet floor, Elad 17.11).
+  Laid out at 340x530, scaled by the unit (appletEmbed). Posts {type:'fa3-rental', x} on every change.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: Calibri, Carlito, Arial, sans-serif; color: #1B2A22; -webkit-user-select: none; user-select: none; }
+
+  /* ── the kiosk: ONE fixed 340x530 shape, scaled uniformly and centred in whatever window it gets (Elad 22.11: on zoom it
+     must still look like a standing booth, never stretched) ── */
+  .kiosk { position: absolute; left: 50%; top: 50%; width: 340px; height: 530px; transform-origin: 50% 50%; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+  .station { position: absolute; inset: 0; border-radius: 26px; padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.10) 0, rgba(255,255,255,.18) 5%, rgba(255,255,255,0) 14%, rgba(0,0,0,0) 86%, rgba(0,0,0,.14) 100%),
+      linear-gradient(180deg, #8CD34F 0%, #6DBE36 55%, #5BA92B 100%);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.10), inset 0 -6px 0 rgba(0,0,0,.08); }
+
+  /* ── the sign ── */
+  .sign { flex: 0 0 auto; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.14); }
+  .sign-head { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 12px; background: linear-gradient(180deg, #23663A, #1A5230); color: #fff; }
+  .sign-head svg { width: 44px; height: 32px; flex: 0 0 auto; }
+  .sign-title { font-size: 24px; font-weight: 800; line-height: 1.05; letter-spacing: .2px; }
+  .tariffs { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; padding: 6px 4px 8px; background: #F7F8F3; }
+  .tariff { text-align: center; line-height: 1.05; }
+  .tariff-num { display: inline-flex; align-items: baseline; gap: 3px; font-size: 30px; font-weight: 800; color: #1A5230; direction: ltr; }
+  .tariff-num small { font-size: 21px; font-weight: 700; }
+  .tariff-lbl { display: block; font-size: 20px; font-weight: 600; color: #2B5A3A; margin-top: 2px; }
+  .tariffs .sep { align-self: stretch; margin: 4px 0; background: #1A5230; opacity: .35; }
+
+  /* ── the touchscreen ── */
+  .bezel { flex: 1 1 auto; min-height: 0; border-radius: 16px; padding: 10px; background: linear-gradient(180deg, #EDEAE4, #DCD7CF);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.6); display: flex; }
+  .screen { flex: 1 1 auto; position: relative; border-radius: 12px; padding: 8px; background: #101317; display: flex; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .screen-in { flex: 1 1 auto; position: relative; overflow: hidden; border-radius: 8px; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px;
+    background: linear-gradient(180deg, #FAF6FE 0%, #F1E8FA 100%); }
+  .screen-in::after { content: ""; position: absolute; inset: 0; pointer-events: none;           /* glass sheen */
+    background: linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 32%); }
+  .status + .card { margin-top: auto; }
+  .card:last-child { margin-bottom: auto; }
+  .status { display: flex; align-items: center; justify-content: space-between; color: #1A5230; }
+  .status svg { display: block; }
+  .card { position: relative; background: #fff; border-radius: 12px; padding: 8px 12px 10px; box-shadow: 0 1px 2px rgba(60,20,90,.10), 0 3px 10px rgba(60,20,90,.08); }
+  .card-h { margin: 0; font-size: 21px; font-weight: 800; color: #1A5230; line-height: 1.2; }
+  .card-h .x { font-family: 'Times New Roman', serif; font-style: italic; font-weight: 700; }
+
+  /* the slider: 0 on the RIGHT, 20 on the LEFT (RTL); the bubble rides the knob */
+  .slider { position: relative; height: 74px; margin-top: 2px; }
+  .bubble { position: absolute; top: 0; transform: translateX(50%); padding: 1px 10px; border-radius: 999px; background: #7100B9; color: #fff;
+    font-size: 20px; font-weight: 700; white-space: nowrap; line-height: 1.35; box-shadow: 0 2px 6px rgba(113,0,185,.35); }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #7100B9; }
+  input[type=range] { position: absolute; left: 0; right: 0; top: 30px; width: 100%; height: 30px; margin: 0; -webkit-appearance: none; appearance: none;
+    background: transparent; cursor: pointer; direction: rtl; touch-action: none; }
+  input[type=range]:focus { outline: none; }
+  input[type=range]:focus-visible { outline: 3px solid #7100B9; outline-offset: 2px; border-radius: 8px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to left, #7100B9 var(--p), #DED6E8 var(--p)); }
+  input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: #DED6E8; }
+  input[type=range]::-moz-range-progress { height: 10px; border-radius: 5px; background: #7100B9; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%;
+    background: #fff; border: 7px solid #7100B9; box-shadow: 0 2px 6px rgba(0,0,0,.30); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 7px solid #7100B9; box-shadow: 0 2px 6px rgba(0,0,0,.30); }
+  .ticks { position: absolute; left: 14px; right: 14px; top: 58px; height: 18px; }
+  .tick { position: absolute; top: 0; transform: translateX(50%); font-size: 20px; font-weight: 600; color: #5A6573; line-height: 1; }
+  .tick::before { content: ""; position: absolute; left: 50%; top: -6px; width: 2px; height: 5px; margin-left: -1px; background: #A9B3C0; border-radius: 1px; }
+
+  /* the cost readout */
+  .readout { margin-top: 4px; display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 4px 12px; border-radius: 10px;
+    background: linear-gradient(180deg, #E6F7DA, #D3F0C0); box-shadow: inset 0 0 0 2px #A9DB86; color: #145226; direction: rtl; }
+  .readout-num { font-size: 40px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; direction: ltr; }
+  .readout-unit { font-size: 24px; font-weight: 700; }
+  .readout.pulse { animation: pulse .35s ease-out; }
+  @keyframes pulse { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .readout.pulse { animation: none; } }
+</style>
+</head>
+<body>
+<div class="kiosk" id="kiosk"><main class="station" aria-label="محطة تأجير دراجات كهربائية">
+  <div class="sign">
+    <div class="sign-head">
+      <svg viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="27" r="9"/><circle cx="41" cy="27" r="9"/>
+        <path d="M11 27 19 13h17l5 14M19 13l8 14h-7M24 8h6"/><path d="M30 1 26 8h5l-4 7" stroke-width="2.4"/>
+      </svg>
+      <div class="sign-title">تأجير دراجات<br>كهربائية</div>
+    </div>
+    <div class="tariffs">
+      <div class="tariff"><span class="tariff-num">3<small>₪</small></span><span class="tariff-lbl">رسوم الفتح</span></div>
+      <div class="sep"></div>
+      <div class="tariff"><span class="tariff-num">0.5<small>₪</small></span><span class="tariff-lbl">لكل دقيقة سفر</span></div>
+    </div>
+  </div>
+  <div class="bezel">
+    <div class="screen">
+      <div class="screen-in">
+        <div class="status" aria-hidden="true">
+          <svg width="30" height="20" viewBox="0 0 52 38" fill="none" stroke="#1A5230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="27" r="9"/><circle cx="41" cy="27" r="9"/><path d="M11 27 19 13h17l5 14M19 13l8 14h-7M24 8h6"/></svg>
+          <svg width="40" height="16" viewBox="0 0 40 16"><rect x="0" y="10" width="4" height="6" rx="1" fill="#1A5230"/><rect x="6" y="7" width="4" height="9" rx="1" fill="#1A5230"/><rect x="12" y="4" width="4" height="12" rx="1" fill="#1A5230"/><rect x="18" y="1" width="4" height="15" rx="1" fill="#1A5230"/><rect x="26" y="3" width="13" height="10" rx="2" fill="none" stroke="#1A5230" stroke-width="1.6"/><rect x="28" y="5" width="8" height="6" rx="1" fill="#1A5230"/></svg>
+        </div>
+        <section class="card">
+          <h2 class="card-h" id="t-h">زمن الرحلة بالدقائق (<span class="x">x</span>):</h2>
+          <div class="slider">
+            <span class="bubble" id="t-val" aria-hidden="true">0 دقائق</span>
+            <input type="range" id="t" min="0" max="20" step="1" value="0" aria-labelledby="t-h" aria-valuetext="0 دقائق">
+            <div class="ticks" aria-hidden="true">
+              <span class="tick" data-v="0">0</span><span class="tick" data-v="5">5</span><span class="tick" data-v="10">10</span><span class="tick" data-v="15">15</span><span class="tick" data-v="20">20</span>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <h2 class="card-h" id="c-h">تكلفة الرحلة بالشواقل:</h2>
+          <div class="readout" id="c-box" role="status" aria-labelledby="c-h"><span class="readout-num" id="c-val">3</span><span class="readout-unit">شاقل</span></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main></div>
+<script>
+  /* exact half-shekel arithmetic: cost in half-shekels = 6 + x (no floating point) */
+  const t = document.getElementById('t'), bub = document.getElementById('t-val'), cv = document.getElementById('c-val'), box = document.getElementById('c-box');
+  const minutes = x => x === 1 ? 'دقيقة واحدة' : x + ' دقائق';
+  const shekels = x => { const h = 6 + x; return h % 2 ? (h - 1) / 2 + '.5' : String(h / 2); };
+  const THUMB = 28;
+  const kiosk = document.getElementById('kiosk');
+  function fit() { kiosk.style.setProperty('--k', Math.min(innerWidth / 340, innerHeight / 530)); }
+  /* RTL range: value 0 sits at the RIGHT end. Position the bubble + ticks on the thumb centre. */
+  function posOf(v, w) { return (THUMB / 2) + (v / 20) * (w - THUMB); }   /* px from the RIGHT edge */
+  function placeTicks() {
+    const w = t.offsetWidth, ticks = document.querySelector('.ticks'), tw = ticks.offsetWidth;
+    document.querySelectorAll('.tick').forEach(el => { const r = posOf(Number(el.dataset.v), w) - (w - tw) / 2; el.style.right = r + 'px'; el.style.left = 'auto'; el.style.transform = 'translateX(50%)'; });
+  }
+  let last = null;
+  function paint() {
+    const x = Number(t.value), w = t.offsetWidth;
+    bub.textContent = minutes(x);
+    /* the bubble rides the knob but never leaves the card (at 0 / 20 it would overhang the edge) */
+    const half = bub.offsetWidth / 2;
+    bub.style.right = Math.min(Math.max(posOf(x, w), half - 6), w - half + 6) + 'px';
+    cv.textContent = shekels(x);
+    t.setAttribute('aria-valuetext', minutes(x));
+    t.style.setProperty('--p', (x / 20 * 100) + '%');
+    if (last !== null && last !== x) { box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse'); }
+    last = x;
+    if (window.parent !== window) window.parent.postMessage({ type: 'fa3-rental', x }, '*');
+  }
+  t.addEventListener('input', paint);
+  window.addEventListener('resize', () => { fit(); placeTicks(); paint(); });
+  fit(); placeTicks(); paint();
+</script>
+</body>
+</html>

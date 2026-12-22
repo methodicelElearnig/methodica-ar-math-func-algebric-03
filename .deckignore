@@ -1,0 +1,24 @@
+# deliberate substitutions (func-agebric-03, 22.11.26) - deck_coverage.py skips these
+image1.jpeg    # deck 3 Hook_market: the producer original (deck crop differs)
+image5.jpeg    # deck 5 Rental_station_HOOK: the producer original (deck crop differs)
+image6.png     # deck 6-7 Hook_money: the producer original (deck crop differs)
+image8.png     # deck 6-7 Hook_microwave: the producer original (deck crop differs)
+image40.png    # deck 34 Triangle_warmup_Q2: the producer original (deck drawing differs in proportion)
+image9.png     # companion (purple default) - the unit's own cut purple-standing.png
+image10.png    # companion stand-in, deck 9 (pose owed; library clip)
+image11.png    # companion stand-in, deck 9 (pose owed; library clip)
+image21.png    # companion pointing pose, deck 16 (owed; default still)
+image24.png    # companion x2, deck 22 (one companion; library clip)
+image30.png    # companion "sweating", deck 32 (owed; library clip)
+image18.jpeg   # deck 14/20 rental_station_illustration_app = mock of the applet we built live
+image23.png    # deck 21 Graph_knowledge - redrawn as live SVG (axis numbers under 18px)
+image16.png    # mode-switch icon (chrome)
+image17.png    # mode-switch icon (chrome)
+image19.png    # deck 14 "?" icon (notes: no hint - not built, KICKOFF Q)
+image29.png    # report flag (chrome)
+image4.png     # deck 4 glowing station cut-out - replaced by a glow ring from its silhouette (station-glow-ring.png); hover only
+image51.png    # deck 40 hangman illustration - replaced by our live game (unit-assets/applets/hangman.html)
+image76.jpeg   # deck 63 map - the producer Map_advanced_Q1 (deck shows a crop)
+image90.png    # companion, deck 76
+image96.png    # deck 77 GeoGebra screenshot (not supplied) - redrawn as live SVG
+image100.jpeg
