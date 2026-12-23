@@ -752,7 +752,7 @@ const PK_FX = eq('f(x) = 0.5x + 3');
 const S53_FB = `<p>سعر الرحلة يتكوّن من رسوم الاستخدام بمبلغ 3 شواقل<br>بالإضافة إلى 0.5 شاقل للدقيقة، أي ${eq('0.5x')} شاقل.<br>السعر النهائي يُحسب بواسطة الدالة ${PK_FX}.</p>`;
 const S54_FB = `<p>سعر الرحلة ${eq('f(x)')} هو المتغيّر <strong>التابع</strong>، وزمن الرحلة ${eq('x')}<br>هو المتغيّر <strong>المستقل</strong>.</p>`;
 const S55_FB = `<p><strong>المحور x</strong> يمثّل زمن الرحلة بالدقائق، وهو المتغيّر<br>المستقل.</p><p><strong>المحور y</strong> يمثّل سعر الرحلة بالشواقل، وهو المتغيّر<br>التابع.</p>`;
-const S56_FB = `<p>المتغيّر المستقل (${eq('g(x)')}) في الدالة ${eq('x')} يمثّل<br><strong>سعر الرحلة</strong>، والمتغيّر التابع ${eq('g(x)')} هو<br><strong>زمن الرحلة.</strong></p>`;
+const S56_FB = `<p>المتغيّر المستقل (${eq('g(x)')}) في الدالة ${eq('x')} يمثّل<br><strong>سعر الرحلة</strong>، والمتغيّر التابع ${eq('g(x)')} هو<br><strong>زمن الركوب.</strong></p>`;
 
 QUESTIONS.push(
   /* ═══ screen 53 · deck 80 · SingleChoiceQuestion · peak א ═══ key f(x) = 0.5x + 3 (green ring + the correct popup). */
@@ -794,10 +794,10 @@ QUESTIONS.push(
   {
     screen: 56, type: 'dropdown',
     stem: `<p>مرّ أسبوعان وعادت رهف إلى محطة الدراجات الكهربائية.<br>ولشدة دهشتها اكتشفت أن شركة التأجير قرّرت أن تسمح للزبائن باستخدام <strong>بطاقة قابلة للشحن</strong>:<br>يشحن الزبائن البطاقة بالمبلغ الذي يريدونه، وتسير الدراجات طالما بقي مال في البطاقة.</p>
-      <p class="rv2-gap">فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ ${eq('x')} شيكلًا، يمكنها حساب زمن الرحلة الممكن بواسطة الدالة: ${eq(`g(x) = ${frac('x − 3', '0.5')}`)}</p>
+      <p class="rv2-gap">فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ ${eq('x')} شيكلًا، يمكنها حساب زمن الركوب الممكن بواسطة الدالة: ${eq(`g(x) = ${frac('x − 3', '0.5')}`)}</p>
       <p class="rv2-gap"><strong>د. المتغيّر التابع في الدالة ${eq('g(x)')} هو:</strong></p>`,
     sentence: ['<span class="fa3-dd-line">', '</span>'],
-    blanks: [{ pool: ['تكلفة الرحلة', 'زمن الرحلة'], correct: 'زمن الرحلة' }],
+    blanks: [{ pool: ['تكلفة الرحلة', 'زمن الركوب'], correct: 'زمن الركوب' }],
     content: BIKE_PHOTO,
     maxAttempts: 1, hintPolicy: 'immediate', nextLabel: 'انتهيت',   /* QA 29.11: the last part of the peak question - the answered button reads סיימתי */
     hint: { body: `<p>انتبهوا إلى ما يمثّله ${eq('x')}.</p>` },

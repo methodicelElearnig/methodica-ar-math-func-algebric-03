@@ -2203,7 +2203,7 @@
       </trans-unit>
       <trans-unit id="01-00-56-002">
         <source>רחלי בדקה ומצאה, שכאשר הכרטיס טעון ב-{value} שקלים, היא יכולה&lt;br&gt;לחשב את זמן הנסיעה האפשרי בעזרת הפונקציה: {value}</source>
-        <target>فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ {value} شيكلًا، يمكنها حساب زمن الرحلة الممكن بواسطة الدالة: {value}</target>
+        <target>فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ {value} شيكلًا، يمكنها حساب زمن الركوب الممكن بواسطة الدالة: {value}</target>
         <note from="screen-id">01-00-56</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:796</note>
@@ -2227,7 +2227,7 @@
       </trans-unit>
       <trans-unit id="01-00-56-005">
         <source>זמן הנסיעה</source>
-        <target>زمن الرحلة</target>
+        <target>زمن الركوب</target>
         <note from="screen-id">01-00-56</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:800</note>
@@ -3464,7 +3464,7 @@
       </trans-unit>
       <trans-unit id="01-00-99-119">
         <source>בפונקציה {value}, המשתנה הבלתי-תלוי ({value}) מייצג את&lt;br&gt;&lt;strong&gt;מחיר הנסיעה&lt;/strong&gt;, והמשתנה התלוי {value} הוא&lt;br&gt;&lt;strong&gt;זמן הנסיעה.&lt;/strong&gt;</source>
-        <target>المتغيّر المستقل ({value}) في الدالة {value} يمثّل&lt;br&gt;&lt;strong&gt;سعر الرحلة&lt;/strong&gt;، والمتغيّر التابع {value} هو&lt;br&gt;&lt;strong&gt;زمن الرحلة.&lt;/strong&gt;</target>
+        <target>المتغيّر المستقل ({value}) في الدالة {value} يمثّل&lt;br&gt;&lt;strong&gt;سعر الرحلة&lt;/strong&gt;، والمتغيّر التابع {value} هو&lt;br&gt;&lt;strong&gt;زمن الركوب.&lt;/strong&gt;</target>
         <note from="screen-id">01-00-99</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:755</note>
