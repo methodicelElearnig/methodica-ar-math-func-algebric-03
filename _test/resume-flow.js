@@ -45,7 +45,7 @@ const resent = b => b.loadStmts().filter(s => !/^initialized$/.test(s.verb)).map
   eq('01', 'S3 המשך open', b.val('document.getElementById("s3-continue").disabled'), false);
   b.exec('goTo(2);');
   eq('01', 'S2 finished wrong: marks, the solution, המשך', b.json('[document.querySelector("#q2 .scq-opt.wrong") !== null, document.querySelector("#q2 .scq-opt.correct") !== null, document.getElementById("q2-check").textContent.trim(), document.getElementById("q2-check").disabled]'),
-     [true, true, 'המשך', false]);
+     [true, true, 'متابعة', false]);
   eq('01', 'nothing re-sent but initialized', resent(b), []);
   eq('01', 'the verdicts back (qResults)', b.json('XAPI_Q_RESULTS'), { '001/q1': false, '005/q1': true });
   b.exec('goTo(5);');
@@ -92,7 +92,7 @@ const resent = b => b.loadStmts().filter(s => !/^initialized$/.test(s.verb)).map
   b = await reload(b, '02', 'RF-02');
   eq('02', 'lands on S27, המשך open', b.json('[currentScreen, document.getElementById("s27-continue").disabled]'), [27, false]);
   b.exec('goTo(28);');
-  eq('02', 'S28: the learner\'s own hangman (3 errors)', b.val('document.querySelector("#q28 .fa3-hm-pic figcaption").textContent'), 'טעויות: 3 מתוך 6');
+  eq('02', 'S28: the learner\'s own hangman (3 errors)', b.val('document.querySelector("#q28 .fa3-hm-pic figcaption").textContent'), 'أخطاء: 3 من 6');
   b.exec('goTo(27); goTo(26); goTo(25);');
   eq('02', 'S25: both embedded questions finished, the scroll screen\'s המשך open', b.json('[quizState[2501].done, quizState[2502].done, document.getElementById("s25-continue").disabled]'), [true, true, false]);
   eq('02', 'nothing re-sent but initialized', resent(b), []);

@@ -39,7 +39,26 @@
           ],
           "correctAnswers": [
             "سعر الرحلة يعتمد على المدة التي تستغرقها الرحلة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "سعر الرحلة يعتمد على المدة التي تستغرقها الرحلة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "سعر الرحلة يعتمد على نوع الدراجة",
+                "description": "سعر الرحلة يعتمد على نوع الدراجة"
+              },
+              {
+                "id": "سعر الرحلة يعتمد على المدة التي تستغرقها الرحلة",
+                "description": "سعر الرحلة يعتمد على المدة التي تستغرقها الرحلة"
+              },
+              {
+                "id": "سعر الرحلة يعتمد على مسافة الرحلة",
+                "description": "سعر الرحلة يعتمد على مسافة الرحلة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -85,7 +104,26 @@
           ],
           "correctAnswers": [
             "10"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "10"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "7",
+                "description": "7"
+              },
+              {
+                "id": "10",
+                "description": "10"
+              },
+              {
+                "id": "14",
+                "description": "14"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-01/methodica-ar-math-func-algebric-03-01-005/q2",
@@ -110,7 +148,32 @@
               "source": "ما هو المتغيّر التابع?",
               "target": "تكلفة الرحلة"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "ما هو المتغيّر المستقل?[.]زمن الرحلة[,]ما هو المتغيّر التابع?[.]تكلفة الرحلة"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "ما هو المتغيّر المستقل?",
+                "description": "ما هو المتغيّر المستقل?"
+              },
+              {
+                "id": "ما هو المتغيّر التابع?",
+                "description": "ما هو المتغيّر التابع?"
+              }
+            ],
+            "target": [
+              {
+                "id": "زمن الرحلة",
+                "description": "زمن الرحلة"
+              },
+              {
+                "id": "تكلفة الرحلة",
+                "description": "تكلفة الرحلة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -143,7 +206,30 @@
               "stepId": "المتغيّر - المحور الأفقي",
               "response": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المحور - المحور العمودي[.]y[,]المتغيّر - المحور العمودي[.]تابع[,]المحور - المحور الأفقي[.]x[,]المتغيّر - المحور الأفقي[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "المحور - المحور العمودي",
+                "description": null
+              },
+              {
+                "id": "المتغيّر - المحور العمودي",
+                "description": null
+              },
+              {
+                "id": "المحور - المحور الأفقي",
+                "description": null
+              },
+              {
+                "id": "المتغيّر - المحور الأفقي",
+                "description": null
+              }
+            ]
+          }
         }
       ]
     },
@@ -172,7 +258,22 @@
           ],
           "correctAnswers": [
             "عدد ساعات نومك"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "عدد ساعات نومك"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "عدد ساعات نومك",
+                "description": "عدد ساعات نومك"
+              },
+              {
+                "id": "مستوى اليقظة",
+                "description": "مستوى اليقظة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -193,7 +294,22 @@
           ],
           "correctAnswers": [
             "مساحة المثلث"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "مساحة المثلث"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "طول الضلع القائم x",
+                "description": "طول الضلع القائم x"
+              },
+              {
+                "id": "مساحة المثلث",
+                "description": "مساحة المثلث"
+              }
+            ]
+          }
         }
       ]
     }

@@ -70,7 +70,7 @@
     for (let guard = 0; guard < 40; guard++) {
       const n = currentScreen;
       const box = document.getElementById('s' + n + '-answer');
-      if (box && !box.value) { box.value = 'תשובה לבדיקה'; box.dispatchEvent(new Event('input', { bubbles: true })); if (typeof m2HookGate === 'function') m2HookGate(n); }
+      if (box && !box.value) { box.value = 'إجابة للفحص'; box.dispatchEvent(new Event('input', { bubbles: true })); if (typeof m2HookGate === 'function') m2HookGate(n); }
       if (n === 3) { document.querySelectorAll('#s3 .frc-card').forEach(c => { if (!c.classList.contains('is-flipped')) c.click(); }); await sleep(200); }
       if (n === 4 && !m2Lines.done) {
         const right = (plans[4] || 'R') === 'R';

@@ -23,10 +23,10 @@ const PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/func-algebr
 const TYPES = { single: ['choice'], statement: ['matching'], dropdown: ['matching', 'performance', 'choice'], dnd: ['matching'], 'value-input': ['numeric'] };
 /* hand-written gates (Vadim 13.12.26) and the numbers the opening screen must show */
 const GATES = {
-  '02': { need: 4, sets: 5, gateSets: 5, text: ['5 שאלות', '4 לפחות'] },
-  '03': { need: 3, sets: 4, gateSets: 4, extra: ['005/q1', '005/q2', '006/q1'], stop: 36, text: ['4 שאלות', '3 שאלות ומעלה'] },
-  '05': { need: 3, sets: 4, gateSets: 4, text: ['4 שאלות'] },
-  '06': { need: 3, sets: 4, gateSets: 4, text: ['4 סעיפים', '3 לפחות'] },
+  '02': { need: 4, sets: 5, gateSets: 5, text: ['5 أسئلة', '4 أسئلة على الأقل'] },
+  '03': { need: 3, sets: 4, gateSets: 4, extra: ['005/q1', '005/q2', '006/q1'], stop: 36, text: ['4 أسئلة', '3 أسئلة أو أكثر'] },
+  '05': { need: 3, sets: 4, gateSets: 4, text: ['4 أسئلة'] },
+  '06': { need: 3, sets: 4, gateSets: 4, text: ['4 بنود', '3 منها على الأقل'] },
   '07': { need: 3, sets: 4, gateSets: 4, text: [] },
 };
 const norm = s => String(s).normalize('NFC').replace(/[׳’ʼ]/g, "'").replace(/[\s\-־]+/g, ' ').trim();
