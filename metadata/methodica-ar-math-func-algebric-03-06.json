@@ -39,7 +39,26 @@
           ],
           "correctAnswers": [
             "f(x) = 0.5x + 3"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "f(x) = 0.5x + 3"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "f(x) = 3x + 0.5",
+                "description": "f(x) = 3x + 0.5"
+              },
+              {
+                "id": "f(x) = 3 + 0.5",
+                "description": "f(x) = 3 + 0.5"
+              },
+              {
+                "id": "f(x) = 0.5x + 3",
+                "description": "f(x) = 0.5x + 3"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-06/methodica-ar-math-func-algebric-03-06-001/q2",
@@ -64,7 +83,32 @@
               "source": "زمن الرحلة هو المتغيّر",
               "target": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "سعر الرحلة هو المتغيّر[.]تابع[,]زمن الرحلة هو المتغيّر[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "سعر الرحلة هو المتغيّر",
+                "description": "سعر الرحلة هو المتغيّر"
+              },
+              {
+                "id": "زمن الرحلة هو المتغيّر",
+                "description": "زمن الرحلة هو المتغيّر"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-06/methodica-ar-math-func-algebric-03-06-001/q3",
@@ -88,7 +132,30 @@
               "stepId": "نوع المتغيّر - المحور x",
               "response": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "اسم المحور - المحور y[.]تكلفة الرحلة بالشواقل[,]نوع المتغيّر - المحور y[.]تابع[,]اسم المحور - المحور x[.]زمن الرحلة بالدقائق[,]نوع المتغيّر - المحور x[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "اسم المحور - المحور y",
+                "description": null
+              },
+              {
+                "id": "نوع المتغيّر - المحور y",
+                "description": null
+              },
+              {
+                "id": "اسم المحور - المحور x",
+                "description": null
+              },
+              {
+                "id": "نوع المتغيّر - المحور x",
+                "description": null
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-06/methodica-ar-math-func-algebric-03-06-001/q4",
@@ -100,7 +167,22 @@
           ],
           "correctAnswers": [
             "زمن الركوب"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "زمن الركوب"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "تكلفة الرحلة",
+                "description": "تكلفة الرحلة"
+              },
+              {
+                "id": "زمن الركوب",
+                "description": "زمن الركوب"
+              }
+            ]
+          }
         }
       ]
     }

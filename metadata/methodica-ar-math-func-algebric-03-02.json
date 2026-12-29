@@ -40,7 +40,30 @@
           ],
           "correctAnswers": [
             "f(x) = x²"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "f(x) = x²"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "f(x) = √x",
+                "description": "f(x) = √x"
+              },
+              {
+                "id": "f(x) = x²",
+                "description": "f(x) = x²"
+              },
+              {
+                "id": "f(x) = 4x",
+                "description": "f(x) = 4x"
+              },
+              {
+                "id": "f(x) = x",
+                "description": "f(x) = x"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-001/q2",
@@ -54,7 +77,30 @@
           ],
           "correctAnswers": [
             "مساحة القفص"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "مساحة القفص"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "طول ضلع القفص",
+                "description": "طول ضلع القفص"
+              },
+              {
+                "id": "مساحة القفص",
+                "description": "مساحة القفص"
+              },
+              {
+                "id": "محيط القفص",
+                "description": "محيط القفص"
+              },
+              {
+                "id": "لون فرو الكلب",
+                "description": "لون فرو الكلب"
+              }
+            ]
+          }
         }
       ]
     },
@@ -88,7 +134,32 @@
               "source": "عدد المشاهدات هو المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "عدد الأيام التي مرّت هو المتغيّر:[.]مستقل[,]عدد المشاهدات هو المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "عدد الأيام التي مرّت هو المتغيّر:",
+                "description": "عدد الأيام التي مرّت هو المتغيّر:"
+              },
+              {
+                "id": "عدد المشاهدات هو المتغيّر:",
+                "description": "عدد المشاهدات هو المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         }
       ]
     },
@@ -110,7 +181,26 @@
           ],
           "correctAnswers": [
             "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الأخطاء"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الأخطاء"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الأخطاء",
+                "description": "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الأخطاء"
+              },
+              {
+                "id": "عدد الحروف في الكلمة الناقصة يعتمد على عدد الأخطاء",
+                "description": "عدد الحروف في الكلمة الناقصة يعتمد على عدد الأخطاء"
+              },
+              {
+                "id": "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الحروف في الكلمة",
+                "description": "عدد الأعضاء في رسم الرجل المشنوق يعتمد على عدد الحروف في الكلمة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -144,7 +234,32 @@
               "source": "كمية المحصول هي المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "كمية الماء التي حصلت عليها الشجرة خلال السنة هي المتغيّر:[.]مستقل[,]كمية المحصول هي المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "كمية الماء التي حصلت عليها الشجرة خلال السنة هي المتغيّر:",
+                "description": "كمية الماء التي حصلت عليها الشجرة خلال السنة هي المتغيّر:"
+              },
+              {
+                "id": "كمية المحصول هي المتغيّر:",
+                "description": "كمية المحصول هي المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         }
       ]
     },
@@ -178,7 +293,32 @@
               "source": "السعر هو المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "عدد الأولاد والبنات هو المتغيّر:[.]مستقل[,]السعر هو المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "عدد الأولاد والبنات هو المتغيّر:",
+                "description": "عدد الأولاد والبنات هو المتغيّر:"
+              },
+              {
+                "id": "السعر هو المتغيّر:",
+                "description": "السعر هو المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-005/q2",
@@ -192,7 +332,30 @@
           ],
           "correctAnswers": [
             "g(x) = 7x + 14"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "g(x) = 7x + 14"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "g(x) = 14x + 7",
+                "description": "g(x) = 14x + 7"
+              },
+              {
+                "id": "g(x) = x + 14",
+                "description": "g(x) = x + 14"
+              },
+              {
+                "id": "g(x) = 7x + 14",
+                "description": "g(x) = 7x + 14"
+              },
+              {
+                "id": "g(x) = 14x",
+                "description": "g(x) = 14x"
+              }
+            ]
+          }
         }
       ]
     }

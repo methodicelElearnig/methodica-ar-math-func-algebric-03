@@ -51,7 +51,32 @@
               "source": "والمتغيّر المستقل هو",
               "target": "زمن الإبحار بالساعات"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المتغيّر التابع في الدالة f(x) هو[.]المسافة بالكيلومترات[,]والمتغيّر المستقل هو[.]زمن الإبحار بالساعات"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "المتغيّر التابع في الدالة f(x) هو",
+                "description": "المتغيّر التابع في الدالة f(x) هو"
+              },
+              {
+                "id": "والمتغيّر المستقل هو",
+                "description": "والمتغيّر المستقل هو"
+              }
+            ],
+            "target": [
+              {
+                "id": "المسافة بالكيلومترات",
+                "description": "المسافة بالكيلومترات"
+              },
+              {
+                "id": "زمن الإبحار بالساعات",
+                "description": "زمن الإبحار بالساعات"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-07/methodica-ar-math-func-algebric-03-07-001/q2",
@@ -60,7 +85,11 @@
           "answers": [],
           "correctAnswers": [
             "30"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "30"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-07/methodica-ar-math-func-algebric-03-07-001/q3",
@@ -84,7 +113,30 @@
               "stepId": "نوع المتغيّر - المحور x",
               "response": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "اسم المحور - المحور y[.]المسافة بالكيلومترات[,]نوع المتغيّر - المحور y[.]تابع[,]اسم المحور - المحور x[.]زمن الإبحار بالساعات[,]نوع المتغيّر - المحور x[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "اسم المحور - المحور y",
+                "description": null
+              },
+              {
+                "id": "نوع المتغيّر - المحور y",
+                "description": null
+              },
+              {
+                "id": "اسم المحور - المحور x",
+                "description": null
+              },
+              {
+                "id": "نوع المتغيّر - المحور x",
+                "description": null
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-07/methodica-ar-math-func-algebric-03-07-001/q4",
@@ -116,7 +168,38 @@
               "stepId": "احسبوا القيمة الناقصة (2) - متغيّر تابع",
               "response": "40"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "القيمة الممثّلة - متغيّر مستقل[.]زمن الإبحار بالساعات[,]الرمز - متغيّر مستقل[.]x[,]احسبوا القيمة الناقصة (1) - متغيّر مستقل[.]5[,]القيمة الممثّلة - متغيّر تابع[.]المسافة بالكيلومترات[,]الرمز - متغيّر تابع[.]f(x)[,]احسبوا القيمة الناقصة (2) - متغيّر تابع[.]40"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "القيمة الممثّلة - متغيّر مستقل",
+                "description": null
+              },
+              {
+                "id": "الرمز - متغيّر مستقل",
+                "description": null
+              },
+              {
+                "id": "احسبوا القيمة الناقصة (1) - متغيّر مستقل",
+                "description": null
+              },
+              {
+                "id": "القيمة الممثّلة - متغيّر تابع",
+                "description": null
+              },
+              {
+                "id": "الرمز - متغيّر تابع",
+                "description": null
+              },
+              {
+                "id": "احسبوا القيمة الناقصة (2) - متغيّر تابع",
+                "description": null
+              }
+            ]
+          }
         }
       ]
     }

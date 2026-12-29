@@ -17,7 +17,7 @@
     "Arabic"
   ],
   "skills": [],
-  "estimatedTimeInMinutes": 22,
+  "estimatedTimeInMinutes": 10,
   "createdAt": "2026-12-28T13:43:00.000Z",
   "updatedAt": "2026-12-28T13:43:00.000Z",
   "subContent": [
@@ -51,7 +51,32 @@
               "source": "المسافة على الخريطة بالسنتيمترات هي المتغيّر:",
               "target": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المسافة في الواقع بالكيلومترات هي المتغيّر:[.]تابع[,]المسافة على الخريطة بالسنتيمترات هي المتغيّر:[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "المسافة في الواقع بالكيلومترات هي المتغيّر:",
+                "description": "المسافة في الواقع بالكيلومترات هي المتغيّر:"
+              },
+              {
+                "id": "المسافة على الخريطة بالسنتيمترات هي المتغيّر:",
+                "description": "المسافة على الخريطة بالسنتيمترات هي المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-001/q2",
@@ -65,7 +90,30 @@
           ],
           "correctAnswers": [
             "g(x) = 2.5x"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "g(x) = 2.5x"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "g(x) = 250,000/x",
+                "description": "g(x) = 250,000/x"
+              },
+              {
+                "id": "g(x) = 2.5x",
+                "description": "g(x) = 2.5x"
+              },
+              {
+                "id": "g(x) = 250,000x",
+                "description": "g(x) = 250,000x"
+              },
+              {
+                "id": "g(x) = x/2.5",
+                "description": "g(x) = x/2.5"
+              }
+            ]
+          }
         }
       ]
     },
@@ -83,7 +131,11 @@
           "answers": [],
           "correctAnswers": [
             "0.2"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "0.2"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-002/q2",
@@ -95,7 +147,22 @@
           ],
           "correctAnswers": [
             "نسبة الفائدة تعتمد على مبلغ الإيداع"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "نسبة الفائدة تعتمد على مبلغ الإيداع"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "مبلغ الإيداع يعتمد على نسبة الفائدة",
+                "description": "مبلغ الإيداع يعتمد على نسبة الفائدة"
+              },
+              {
+                "id": "نسبة الفائدة تعتمد على مبلغ الإيداع",
+                "description": "نسبة الفائدة تعتمد على مبلغ الإيداع"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-002/q3",
@@ -107,7 +174,22 @@
           ],
           "correctAnswers": [
             "الرسم البياني أ"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "الرسم البياني أ"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "الرسم البياني أ",
+                "description": "الرسم البياني أ"
+              },
+              {
+                "id": "الرسم البياني ب",
+                "description": "الرسم البياني ب"
+              }
+            ]
+          }
         }
       ]
     },
@@ -129,7 +211,26 @@
           ],
           "correctAnswers": [
             "كلاهما محقّ"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "كلاهما محقّ"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "حنين",
+                "description": "حنين"
+              },
+              {
+                "id": "جميل",
+                "description": "جميل"
+              },
+              {
+                "id": "كلاهما محقّ",
+                "description": "كلاهما محقّ"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-003/q2",
@@ -161,7 +262,38 @@
               "stepId": "المتغيّر المستقل - F = 1.8C + 32",
               "response": "C"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "نوع التحويل - C = (F - 32)/1.8[.]C ← F (من فهرنهايت إلى سلسيوس)[,]نوع التحويل - F = 1.8C + 32[.]F ← C (من سلسيوس إلى فهرنهايت)[,]المتغيّر التابع - C = (F - 32)/1.8[.]C[,]المتغيّر التابع - F = 1.8C + 32[.]F[,]المتغيّر المستقل - C = (F - 32)/1.8[.]F[,]المتغيّر المستقل - F = 1.8C + 32[.]C"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "نوع التحويل - C = (F - 32)/1.8",
+                "description": null
+              },
+              {
+                "id": "نوع التحويل - F = 1.8C + 32",
+                "description": null
+              },
+              {
+                "id": "المتغيّر التابع - C = (F - 32)/1.8",
+                "description": null
+              },
+              {
+                "id": "المتغيّر التابع - F = 1.8C + 32",
+                "description": null
+              },
+              {
+                "id": "المتغيّر المستقل - C = (F - 32)/1.8",
+                "description": null
+              },
+              {
+                "id": "المتغيّر المستقل - F = 1.8C + 32",
+                "description": null
+              }
+            ]
+          }
         }
       ]
     },
@@ -201,7 +333,40 @@
               "source": "المسافة",
               "target": "ثابت"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "الزمن[.]متغيّر تابع[,]السرعة[.]متغيّر مستقل[,]المسافة[.]ثابت"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "الزمن",
+                "description": "الزمن"
+              },
+              {
+                "id": "السرعة",
+                "description": "السرعة"
+              },
+              {
+                "id": "المسافة",
+                "description": "المسافة"
+              }
+            ],
+            "target": [
+              {
+                "id": "ثابت",
+                "description": "ثابت"
+              },
+              {
+                "id": "متغيّر تابع",
+                "description": "متغيّر تابع"
+              },
+              {
+                "id": "متغيّر مستقل",
+                "description": "متغيّر مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-004/q2",
@@ -232,7 +397,40 @@
               "source": "المسافة",
               "target": "متغيّر تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "الزمن[.]ثابت[,]السرعة[.]متغيّر مستقل[,]المسافة[.]متغيّر تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "الزمن",
+                "description": "الزمن"
+              },
+              {
+                "id": "السرعة",
+                "description": "السرعة"
+              },
+              {
+                "id": "المسافة",
+                "description": "المسافة"
+              }
+            ],
+            "target": [
+              {
+                "id": "ثابت",
+                "description": "ثابت"
+              },
+              {
+                "id": "متغيّر تابع",
+                "description": "متغيّر تابع"
+              },
+              {
+                "id": "متغيّر مستقل",
+                "description": "متغيّر مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-004/q3",
@@ -263,7 +461,40 @@
               "source": "المسافة",
               "target": "متغيّر تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "الزمن[.]متغيّر مستقل[,]السرعة[.]ثابت[,]المسافة[.]متغيّر تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "الزمن",
+                "description": "الزمن"
+              },
+              {
+                "id": "السرعة",
+                "description": "السرعة"
+              },
+              {
+                "id": "المسافة",
+                "description": "المسافة"
+              }
+            ],
+            "target": [
+              {
+                "id": "ثابت",
+                "description": "ثابت"
+              },
+              {
+                "id": "متغيّر تابع",
+                "description": "متغيّر تابع"
+              },
+              {
+                "id": "متغيّر مستقل",
+                "description": "متغيّر مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-05/methodica-ar-math-func-algebric-03-05-004/q4",
@@ -287,7 +518,30 @@
               "stepId": "المتغيّر - المحور x",
               "response": "مستقل"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المحور y[.]الزمن[,]المتغيّر - المحور y[.]تابع[,]المحور x[.]السرعة[,]المتغيّر - المحور x[.]مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "المحور y",
+                "description": null
+              },
+              {
+                "id": "المتغيّر - المحور y",
+                "description": null
+              },
+              {
+                "id": "المحور x",
+                "description": null
+              },
+              {
+                "id": "المتغيّر - المحور x",
+                "description": null
+              }
+            ]
+          }
         }
       ]
     }

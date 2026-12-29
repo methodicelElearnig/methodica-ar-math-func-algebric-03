@@ -41,7 +41,26 @@
           ],
           "correctAnswers": [
             "مقدار أجر لمى يعتمد على عدد ساعات عملها"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "مقدار أجر لمى يعتمد على عدد ساعات عملها"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "مقدار أجر لمى يعتمد على عدد ساعات عملها",
+                "description": "مقدار أجر لمى يعتمد على عدد ساعات عملها"
+              },
+              {
+                "id": "الأجر الذي تكسبه لمى يؤثّر في عدد الساعات التي تعملها",
+                "description": "الأجر الذي تكسبه لمى يؤثّر في عدد الساعات التي تعملها"
+              },
+              {
+                "id": "عدد ساعات عمل لمى لا يرتبط بمقدار أجرها",
+                "description": "عدد ساعات عمل لمى لا يرتبط بمقدار أجرها"
+              }
+            ]
+          }
         }
       ]
     },
@@ -64,7 +83,30 @@
           ],
           "correctAnswers": [
             "عدد البيتزات"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "عدد البيتزات"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "سعر التوصيل",
+                "description": "سعر التوصيل"
+              },
+              {
+                "id": "السعر شاملًا التوصيل",
+                "description": "السعر شاملًا التوصيل"
+              },
+              {
+                "id": "عدد البيتزات",
+                "description": "عدد البيتزات"
+              },
+              {
+                "id": "عدد الأصدقاء والصديقات",
+                "description": "عدد الأصدقاء والصديقات"
+              }
+            ]
+          }
         }
       ]
     },
@@ -98,7 +140,32 @@
               "source": "مسافة الرحلة هي المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "زمن الرحلة هو المتغيّر:[.]مستقل[,]مسافة الرحلة هي المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "زمن الرحلة هو المتغيّر:",
+                "description": "زمن الرحلة هو المتغيّر:"
+              },
+              {
+                "id": "مسافة الرحلة هي المتغيّر:",
+                "description": "مسافة الرحلة هي المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-003/q2",
@@ -123,7 +190,32 @@
               "source": "يظهر على المحور y المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "يظهر على المحور x المتغيّر:[.]مستقل[,]يظهر على المحور y المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "يظهر على المحور x المتغيّر:",
+                "description": "يظهر على المحور x المتغيّر:"
+              },
+              {
+                "id": "يظهر على المحور y المتغيّر:",
+                "description": "يظهر على المحور y المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         }
       ]
     },
@@ -144,7 +236,22 @@
           ],
           "correctAnswers": [
             "مستقل"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "مستقل"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         }
       ]
     },
@@ -166,7 +273,26 @@
           ],
           "correctAnswers": [
             "طول ضلع المستطيل: x م"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "طول ضلع المستطيل: x م"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "طول ضلع المستطيل: x م",
+                "description": "طول ضلع المستطيل: x م"
+              },
+              {
+                "id": "طول ضلع المستطيل: 11 م",
+                "description": "طول ضلع المستطيل: 11 م"
+              },
+              {
+                "id": "مساحة المستطيل",
+                "description": "مساحة المستطيل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-005/q2",
@@ -191,7 +317,32 @@
               "source": "يوجد في الصف الثاني من الجدول المتغيّر:",
               "target": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "يوجد في الصف الأول من الجدول المتغيّر:[.]مستقل[,]يوجد في الصف الثاني من الجدول المتغيّر:[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "يوجد في الصف الأول من الجدول المتغيّر:",
+                "description": "يوجد في الصف الأول من الجدول المتغيّر:"
+              },
+              {
+                "id": "يوجد في الصف الثاني من الجدول المتغيّر:",
+                "description": "يوجد في الصف الثاني من الجدول المتغيّر:"
+              }
+            ],
+            "target": [
+              {
+                "id": "تابع",
+                "description": "تابع"
+              },
+              {
+                "id": "مستقل",
+                "description": "مستقل"
+              }
+            ]
+          }
         }
       ]
     },
@@ -216,7 +367,22 @@
               "stepId": "كمية الماء في الجاكوزي هي المتغيّر",
               "response": "تابع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "كمية الماء المتدفّقة إلى الجاكوزي ___ تعتمد على الزمن الذي مرّ[.]تابعة[,]كمية الماء في الجاكوزي هي المتغيّر[.]تابع"
+          ],
+          "xapiInteractionComponents": {
+            "steps": [
+              {
+                "id": "كمية الماء المتدفّقة إلى الجاكوزي ___ تعتمد على الزمن الذي مرّ",
+                "description": null
+              },
+              {
+                "id": "كمية الماء في الجاكوزي هي المتغيّر",
+                "description": null
+              }
+            ]
+          }
         }
       ]
     }
