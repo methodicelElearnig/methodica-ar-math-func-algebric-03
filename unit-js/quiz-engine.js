@@ -48,7 +48,7 @@ function appletEmbed(src, title, fit) {
       aria-label="تكبير التطبيق إلى شاشة كاملة">${ZOOM_GLYPH}</button>
     <button class="applet-zoom-btn applet-close-btn" type="button" data-applet-toggle="close"
       aria-label="إغلاق الشاشة الكاملة"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><line x1="2" y1="2" x2="13" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="13" y1="2" x2="2" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <iframe src="${src}" title="${title || 'التطبيق'}" loading="lazy"></iframe>
+    <iframe data-src="${src}" title="${title || 'التطبيق'}" loading="lazy"></iframe>
   </div>`;
 }
 
@@ -238,7 +238,7 @@ function quizInteractionHTML(q) {
     q.sentence.forEach((part, i) => {
       html += part;
       if (i < q.blanks.length) {
-        /* 22.11 (func-agebric-03 S58): escape the quote - a pool word like ק"מ cut value="..." short, so it never matched its key */
+        /* 22.11 (func-algebric-03 S58): escape the quote - a pool word like ק"מ cut value="..." short, so it never matched its key */
         const opts = q.blanks[i].pool.map(v => `<option value="${String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">${v}</option>`).join('');
         /* QA 25.10 (UNIT-WIDE): "בחרו" is a PLACEHOLDER, never an option. A
            hidden <option> still shows in some pickers (Safari), so the list
@@ -1053,6 +1053,12 @@ function quizCheck(screen) {
   const partial = quizIsPartial(q, st);   /* measured before the markers change the state */
 
   st.wasCorrect = correct;
+  /* Platform layer (70-platform.js): report this submit - BEFORE any marking, while the answer is
+     still as the learner submitted it (a retry clears the pick, the final reveal writes the key over
+     it). Guarded: the core runs without the layer. (materials-climate-02's hook, 2026-12-13) */
+  if (typeof onQuizAnswered === 'function') {
+    try { onQuizAnswered(screen, q, st, correct); } catch (e) { console.error('[xAPI] onQuizAnswered', e); }
+  }
   if (correct) {
     const hintBtn = document.getElementById(`q${screen}-hint`);
     if (hintBtn) hintBtn.style.display = 'none';
@@ -1078,6 +1084,11 @@ function quizCheck(screen) {
       if (hb) hb.style.visibility = 'visible';
     }
     document.getElementById(`q${screen}-check`).disabled = true; // until a new selection
+  }
+  /* Platform layer: the answer is committed on every path above (verdict, done) - persist it
+     synchronously, after the LAST commitment and exactly once (§8.3, D-13). */
+  if (typeof onQuizCommitted === 'function') {
+    try { onQuizCommitted(screen); } catch (e) { console.error('[resume] onQuizCommitted', e); }
   }
 }
 
@@ -1740,6 +1751,10 @@ function quizOpenHint(screen) {
      answered (quizFinish / the two branches in quizCheck), so `done` is the
      only state that still closes it off. */
   if (st.done) return;
+  /* Platform layer: the hint is being OPENED - reported once per question (the hints ledger). */
+  if (typeof onQuizHint === 'function') {
+    try { onQuizHint(screen); } catch (e) { console.error('[xAPI] onQuizHint', e); }
+  }
   const overlay = document.getElementById('quiz-hint-overlay');
   overlay.dataset.forScreen = screen;
   /* .hint-title-text, not .hint-title: the title element now holds the bulb

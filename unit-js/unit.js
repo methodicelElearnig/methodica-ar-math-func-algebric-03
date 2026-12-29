@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-agebric-03 - unit behaviour (יעד 22.3, MATH), kickoff 22.11.26.
+   methodica-math-func-algebric-03 - unit behaviour (יעד 22.3, MATH), kickoff 22.11.26.
    Built from MATH only ([[math-from-math]]): central-tendency-01's math engine (read-visual-rep-02 quiz-engine /
    motion / report-modal + intro-func-03 engine.js) and its generic helpers (bubbles, gestures, staging), lifted
    verbatim with their rv2 / p3 names so the lifted CSS hooks match; read-visual-rep-02's carousel + read / video
@@ -25,7 +25,6 @@ const CHARACTER_ASSETS = {
     waving:   VID + 'purple-waving.mp4',      /* S24 deck 36 practice launch (calm - the deck's default pose) */
     glow:     VID + 'purple-glow.mp4',        /* S32 deck 47 basic-practice launch ("מרימה אגודל" - owed) */
     rubik:    VID + 'purple-rubik.mp4',       /* S37 deck 53 the harder pair ("קושי גבוה יותר") */
-    trophy:   VID + 'purple-trophy.mp4',      /* S40 deck 58 class-task launch (Elad 22.11: Holding_trophy clip, whitened + cropped) */
     peak:     VID + 'purple-peak.mp4?v=4',     /* S52 deck 79 peak launch (Elad 22.11: Character_climbing_up_mountain - camera drift cancelled per frame, flag top patched from frame 1; colours untouched (Elad 22.11), no whitening - the mountain is grey/white) */
   },
 };
@@ -850,7 +849,7 @@ cmEmbedBuild();
 /* an embedded dropdown starts on its placeholder like an engine-built one (quizBuildScreens does this for its own screens) */
 document.querySelectorAll('.cm-embed .dd-select').forEach(sel => { sel.selectedIndex = -1; });
 
-/* func-agebric-03: an embedded question that resolves also paints its host screen's stepper (after cmEmbedBuild made the hooks) */
+/* func-algebric-03: an embedded question that resolves also paints its host screen's stepper (after cmEmbedBuild made the hooks) */
 (function () {
   if (typeof QUESTIONS === 'undefined') return;
   QUESTIONS.filter(q => q.embedIn !== undefined).forEach(q => {
@@ -1003,7 +1002,7 @@ const FA3_READ_ICON = `<span class="tra-icon" aria-hidden="true">
   <img class="tra-ico tra-ico-play" src="../unit-assets/img/audio/play.svg" alt="">
   <img class="tra-ico tra-ico-play-h" src="../unit-assets/img/audio/play-hover.svg" alt="">
   <img class="tra-ico tra-ico-bar1" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">
-  <img class="tra-ico tra-ico-bar2" src="../unit-assets/img/audio/pause-bar-2.svg" alt="">
+  <img class="tra-ico tra-ico-bar2" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">
   <img class="tra-ico tra-ico-pause-h" src="../unit-assets/img/audio/pause-hover.svg" alt=""></span>`;
 function fa3ReadEls(n) { return { a: document.getElementById(`s${n}-narration`), b: document.getElementById(`s${n}-audio`) }; }
 function fa3ReadPaint(n) {
@@ -1021,7 +1020,7 @@ function fa3ReadEnsure(n) {
   const sec = document.querySelector(`.screen[data-screen="${n}"]`);
   const host = sec && (sec.querySelector('.cm-ss-text') || sec.querySelector('.quiz-stem'));
   if (!host) return;
-  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="../unit-assets/audio/${FA3_NARR[n]}?v=2026121201ar" preload="auto"></audio>`);
+  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="../unit-assets/audio/${FA3_NARR[n]}?v=2026122901ar" preload="auto"></audio>`);
   host.insertAdjacentHTML('afterbegin', `<button type="button" class="tra-btn" id="s${n}-audio" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="fa3ReadToggle(${n})">` +
     `<span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span>${FA3_READ_ICON}</button>`);
   const a = document.getElementById(`s${n}-narration`);

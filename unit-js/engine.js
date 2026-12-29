@@ -16,6 +16,10 @@ let currentScreen = 0;
 function firstScreen() {
   const p = window.PART_CONFIG;
   if (!p) return 0;
+  /* ?screen= is for the dev harness and a local walkthrough; a platform launch always lands on the
+     component's first screen (a resume then moves it to the saved one - 50-loader.js). Without
+     the platform layer (DEV_NAV undefined) the old behaviour stays. (materials-climate-02) */
+  if (typeof DEV_NAV !== 'undefined' && !DEV_NAV) return p.start;
   const want = new URLSearchParams(window.location.search).get('screen');
   if (want === 'last') return p.end;
   /* QA/review convenience (read-visual-rep-02's engine): ?screen=N opens straight on that screen,
@@ -90,9 +94,23 @@ function goTo(n) {
   /* Part mode (5-component delivery architecture, per approved units):
      window.PART_CONFIG = { start, end, next | (routeByScore + nextPass/nextFail) }.
      Navigating past the part's last screen routes to the next part app. */
+  /* An embedded question's pseudo screen (2501, 3101 ...) is never navigated to; the range checks use
+     the real screen number. */
   if (window.PART_CONFIG) {
-    if (n > window.PART_CONFIG.end) { goToNextPart(); return; }
-    if (n < window.PART_CONFIG.start) { goToPrevPart(); return; }
+    /* Leaving the component: the platform layer reports and stops (partExit, 70-platform.js) - Kata
+       launches each component and routes on its 'completed'. Without the layer the old hop is kept.
+       (materials-climate-02) */
+    const _exit = (typeof partExit === 'function') ? partExit : null;
+    if (n > window.PART_CONFIG.end) { if (_exit) _exit(1, n); else goToNextPart(); return; }
+    if (n < window.PART_CONFIG.start) { if (_exit) _exit(-1, n); else goToPrevPart(); return; }
+  }
+  /* A mid-component stop (XAPI_STOP, 70-platform.js; 03 on S36): forward off the stop screen with the
+     promised questions not passed ends the component there. One hook covers the button and the arrow
+     key alike. Never while a resume replays the saved screen. */
+  if (n === currentScreen + 1 && typeof stopBlocks === 'function' &&
+      !(typeof _restoring !== 'undefined' && _restoring) && stopBlocks(currentScreen)) {
+    endComponentAtStop();
+    return;
   }
   if (n < 0 || n >= TOTAL_SCREENS) return;
   /* 07.09 - a retired screen number (43, folded into 42) must not blank the
@@ -120,10 +138,39 @@ function goTo(n) {
   if (window.Motion && prev) Motion.cancel(prev);
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   target.classList.add('active');
+  /* BOOT-AND-RESUME-HARDENING §2.3 C4 (materials-climate-02's block, 13.12.26): a hidden <video> with an
+     inline src is downloaded at page load, and so is its poster. A clip off the landing screen carries
+     data-src / data-poster instead and gets them here, the first time its screen opens - before
+     resetScreenState(), whose enter hooks play it. (Companion slots are painted on entry, rvPaintCharacters.) */
+  target.querySelectorAll('video[data-src]').forEach(v => {
+    if (v.hasAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
+    v.setAttribute('src', v.getAttribute('data-src'));
+    v.removeAttribute('data-src');
+  });
+  /* The same for an embed: the S6 YouTube player and the S27 / S45 applets loaded at page boot while
+     their screens were hidden; an <iframe data-src> off the landing screen gets its src here. */
+  target.querySelectorAll('iframe[data-src]').forEach(f => {
+    /* platform layer: a reported YouTube embed gets enablejsapi + the page's origin first (70-platform.js ytArm) */
+    if (typeof ytArm === 'function') { try { ytArm(f); } catch (e) { console.error('[xAPI] youtube arm', e); } }
+    f.setAttribute('src', f.getAttribute('data-src'));
+    f.removeAttribute('data-src');
+  });
+  /* loading="lazy" keeps every image off the landing screen out of the boot. Once its screen opens an
+     image must load at once: a lazy <img> whose width comes only from its own file is 0 px wide until
+     it loads, and Chrome never starts a 0-px lazy image. */
+  target.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
   if (window.Motion) Motion.reveal(target);
   currentScreen = n;
   resetScreenState(n);
   if (typeof decorateBubbles === 'function') decorateBubbles(target);
+  /* Platform layer (70-platform.js / 20-xapi.js / 40-resume.js), in this order (guide §8.4a): repaint
+     the screen from state FIRST (a save captures what is on screen), then the item statements, then
+     the debounced save. Each guarded and never with an empty catch. */
+  if (typeof repaintScreen === 'function') { try { repaintScreen(n); } catch (e) { console.error('[resume] repaint', e); } }
+  /* the reporting layer follows a screen by its KEY (70-platform.js xapiScreenKey: a scroll screen past
+     an embedded question that closes its item moves on to the next item's key) */
+  if (typeof xapiOnScreen === 'function') { try { xapiOnScreen(typeof xapiScreenKey === 'function' ? xapiScreenKey(n) : n); } catch (e) { console.error('[xAPI] onScreen', e); } }
+  if (typeof scheduleResumeSave === 'function') { try { scheduleResumeSave(); } catch (e) { console.error('[resume] schedule', e); } }
   // keep the DEV harness in sync when navigation happens INSIDE the lomda
   // (buttons / keyboard), not only via the DEV bar
   if (window.parent !== window) {
@@ -146,6 +193,8 @@ function navVisibleButton(scr, sel) {
   });
 }
 function navArrow(forward) {
+  /* A local walkthrough (?dev=1 without ?registration, 10-identity.js DEV_NAV) keeps the raw walk. */
+  if (typeof DEV_NAV !== 'undefined' && DEV_NAV) { goTo(currentScreen + (forward ? 1 : -1)); return; }
   const scr = document.querySelector('.screen.active');
   if (!scr) return;
   const btn = navVisibleButton(scr, forward ? '.btn-continue, .quiz-check' : '.btn-back, .quiz-back');
@@ -210,7 +259,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Init ---------- */
+/* With the platform layer the boot is partBoot() (70-platform.js), called from 90-boot.js so the
+   resume restore replays onto built screens; this block then stands down. */
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof partBoot === 'function') return;
   if (typeof quizBuildScreens === 'function') quizBuildScreens();
   scaleApp();
   /* 09.09 - this used to be a hard goTo(0). Once goTo() started hopping to the

@@ -1,0 +1,395 @@
+{
+ "_about": "Largest box each raster image and clip is DRAWN in, design px (1280x720 grid), measured 2026-12-13 in Chrome by _test/measure-boxes.js at two window shapes (1280x710 and 1024x768 - the layout is aspect-dependent: at 4:3 the companion clips are drawn ~1.75x larger): every screen 0-59 entered with goTo(n). Added by hand (drawn only after an interaction or in a popup, measured the same way): comics.jpg (S8 carousel page 3, 263x470), water-cube.jpg (S48 'הידעת?' popup, CSS width 360, square), the two clip posters (= their clip's box).",
+ "hook-market.jpg": [
+  [
+   1280,
+   720
+  ]
+ ],
+ "deck-curved-arrow.png": [
+  [
+   157,
+   164
+  ]
+ ],
+ "hook-bike.jpg": [
+  [
+   1292,
+   646
+  ]
+ ],
+ "station-glow-ring.png": [
+  [
+   213,
+   491
+  ]
+ ],
+ "ripple-ring-1.svg": [
+  [
+   110,
+   110
+  ]
+ ],
+ "ripple-ring-2.svg": [
+  [
+   31,
+   31
+  ],
+  [
+   50,
+   50
+  ]
+ ],
+ "spark.svg": [
+  [
+   5,
+   5
+  ]
+ ],
+ "hand.svg": [
+  [
+   28,
+   33
+  ],
+  [
+   25,
+   29
+  ]
+ ],
+ "rental-station.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "purple-standing.png": [
+  [
+   101,
+   144
+  ],
+  [
+   105,
+   150
+  ],
+  [
+   91,
+   130
+  ],
+  [
+   154,
+   220
+  ]
+ ],
+ "flip-microwave.jpg": [
+  [
+   277,
+   277
+  ]
+ ],
+ "flip-soccer.jpg": [
+  [
+   277,
+   277
+  ]
+ ],
+ "flip-money.jpg": [
+  [
+   277,
+   277
+  ]
+ ],
+ "purple-magic.mp4": [
+  [
+   182,
+   171
+  ],
+  [
+   297,
+   336
+  ],
+  [
+   519,
+   586
+  ]
+ ],
+ "purple-read.mp4": [
+  [
+   182,
+   171
+  ]
+ ],
+ "arrow-plain.svg": [
+  [
+   78,
+   18
+  ],
+  [
+   40,
+   9
+  ]
+ ],
+ "purple-duo-sporty.mp4": [
+  [
+   665,
+   374
+  ],
+  [
+   1109,
+   624
+  ]
+ ],
+ "purple-backflip.mp4": [
+  [
+   364,
+   386
+  ],
+  [
+   599,
+   636
+  ]
+ ],
+ "warmup-sleep.jpg": [
+  [
+   264,
+   264
+  ]
+ ],
+ "warmup-alert.jpg": [
+  [
+   264,
+   264
+  ]
+ ],
+ "triangle-warmup.jpg": [
+  [
+   346,
+   317
+  ]
+ ],
+ "purple-waving.mp4": [
+  [
+   603,
+   336
+  ],
+  [
+   1051,
+   586
+  ]
+ ],
+ "dog-cage.mp4": [
+  [
+   340,
+   340
+  ]
+ ],
+ "orange-grove.jpg": [
+  [
+   400,
+   400
+  ]
+ ],
+ "train-window.jpg": [
+  [
+   340,
+   340
+  ]
+ ],
+ "purple-glow.mp4": [
+  [
+   301,
+   336
+  ],
+  [
+   524,
+   586
+  ]
+ ],
+ "pizza.jpg": [
+  [
+   396,
+   396
+  ]
+ ],
+ "car.jpg": [
+  [
+   426,
+   284
+  ]
+ ],
+ "rect-a.jpg": [
+  [
+   480,
+   250
+  ]
+ ],
+ "purple-rubik.mp4": [
+  [
+   254,
+   336
+  ],
+  [
+   442,
+   586
+  ]
+ ],
+ "rect-11.jpg": [
+  [
+   480,
+   240
+  ]
+ ],
+ "jacuzzi.jpg": [
+  [
+   490,
+   490
+  ]
+ ],
+ "purple-jump-rope.mp4": [
+  [
+   298,
+   336
+  ],
+  [
+   520,
+   586
+  ]
+ ],
+ "ct-icon-shoe.png": [
+  [
+   44,
+   44
+  ]
+ ],
+ "ct-icon-arrows.png": [
+  [
+   44,
+   44
+  ]
+ ],
+ "ct-icon-stopwatch.png": [
+  [
+   44,
+   44
+  ]
+ ],
+ "ct-icon-table.png": [
+  [
+   44,
+   44
+  ]
+ ],
+ "steps-mission-2.jpg": [
+  [
+   480,
+   480
+  ]
+ ],
+ "ct-icon-notepad.png": [
+  [
+   40,
+   40
+  ]
+ ],
+ "circle.svg": [
+  [
+   21,
+   21
+  ]
+ ],
+ "play.svg": [
+  [
+   10,
+   12
+  ]
+ ],
+ "map-israel.jpg": [
+  [
+   277,
+   426
+  ]
+ ],
+ "graph-rate-up-plot.jpg": [
+  [
+   300,
+   208
+  ]
+ ],
+ "graph-rate-down-plot.jpg": [
+  [
+   300,
+   208
+  ]
+ ],
+ "phone-boiling.jpg": [
+  [
+   708,
+   398
+  ]
+ ],
+ "purple-peak.mp4": [
+  [
+   349,
+   314
+  ],
+  [
+   627,
+   564
+  ]
+ ],
+ "bike-assessment.jpg": [
+  [
+   460,
+   460
+  ]
+ ],
+ "boat-orel.jpg": [
+  [
+   1280,
+   720
+  ]
+ ],
+ "boat-sail.jpg": [
+  [
+   409,
+   409
+  ]
+ ],
+ "boat-end.jpg": [
+  [
+   1280,
+   720
+  ]
+ ],
+ "comics.jpg": [
+  [
+   263,
+   470
+  ]
+ ],
+ "water-cube.jpg": [
+  [
+   360,
+   360
+  ]
+ ],
+ "dog-cage-poster.jpg": [
+  [
+   340,
+   340
+  ]
+ ],
+ "purple-duo-sporty-poster.jpg": [
+  [
+   665,
+   374
+  ],
+  [
+   1109,
+   624
+  ]
+ ]
+}
