@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-agebric-03 - question + guided configs (יעד 22.3, MATH engine = central-tendency-01's
+   methodica-math-func-algebric-03 - question + guided configs (יעד 22.3, MATH engine = central-tendency-01's
    math engine: read-visual-rep-02 quiz-engine). ONE array; each component builds only its own range
    (window.PART_CONFIG). Copy, keys and feedback = docs/forensics/slides-*.md (deck XML + render); popup line
    breaks = docs/forensics/popup-lines-all.md (PowerPoint render of the off-canvas popups).
@@ -46,7 +46,7 @@ function fa3Graph(bare) {
 
 /* deck 5 / 33 / 34 pictures */
 const fa3Tri = `<figure class="fa3-tri" role="img" aria-label="مثلث قائم الزاوية. طول الضلع القائم العمودي 5 سم، وطول الضلع القائم الأفقي x.">
-  <img src="../unit-assets/img/triangle-warmup.jpg" alt="" data-no-zoom>
+  <img loading="lazy" src="../unit-assets/img/triangle-warmup.jpg" alt="" data-no-zoom>
   <span class="fa3-tri-lbl fa3-tri-lbl--5">5 سم</span><span class="fa3-tri-lbl fa3-tri-lbl--x">x</span>
 </figure>`;
 const imgOpt = (file, label, alt) => `<span class="if3-imgopt"><img src="../unit-assets/img/${file}" alt="${alt}" data-no-zoom><span class="if3-imgopt-label">${label}</span></span>`;
@@ -71,7 +71,7 @@ const QUESTIONS = [
     screen: 2,
     type: 'single',
     stem: `<span class="fa3-photoq-mark" hidden></span><p><strong>لماذا لا تعرف رهف بعدُ تكلفة الرحلة؟</strong></p>`,
-    content: `<img class="fa3-photoq-bg" src="../unit-assets/img/rental-station.jpg" alt="امرأة تنظر إلى محطة لتأجير الدراجات الكهربائية. تُعرض على المحطة أسعار التأجير: 3 شواقل رسوم فتح و0.5 شاقل لكل دقيقة سفر." data-no-zoom>
+    content: `<img loading="lazy" class="fa3-photoq-bg" src="../unit-assets/img/rental-station.jpg" alt="امرأة تنظر إلى محطة لتأجير الدراجات الكهربائية. تُعرض على المحطة أسعار التأجير: 3 شواقل رسوم فتح و0.5 شاقل لكل دقيقة سفر." data-no-zoom>
       <div class="speech-bubble side-bubble fa3-photo-bubble fa3-s2-bubble">لم أفهم، كم ستكلّفني الرحلة؟</div>`,
     options: [
       { id: 'a', html: 'سعر الرحلة <strong>يعتمد</strong> على نوع الدراجة' },
@@ -101,7 +101,7 @@ const QUESTIONS = [
       <p class="rv2-gap">إذا احتاجت رهف إلى 14 دقيقة ركوب كي تستلم طردًا، فكم ستكلّف رحلتها؟</p>`,
     sentence: ['', ' ₪.'],
     blanks: [{ pool: ['7', '10', '14'], correct: '10' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026121201ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026122901ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -122,7 +122,7 @@ const QUESTIONS = [
       <p>الدالة التي تحسب تكلفة رحلة رهف مقابل ${eq('x')} دقائق سفر:<br>${FX}</p>`,
     sentence: ['<span class="fa3-dd-line">ما هو المتغيّر <strong>المستقل</strong>? ', '</span><br><span class="fa3-dd-line">ما هو المتغيّر <strong>التابع</strong>? ', '</span>'],
     blanks: [{ pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'زمن الرحلة' }, { pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'تكلفة الرحلة' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026121201ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026122901ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -373,12 +373,12 @@ QUESTIONS.push(
     stem: `<span class="fa3-orch-mark" hidden></span><p>جمع مزارع معطيات من البستان طوال سنة كاملة، ولخّصها في الجدول التالي:</p>
       <div class="fa3-orch-tbl" data-persist>${ORCHARD('كمية')}</div>`,
     popup: { trigger: `<span class="fa3-know-label">هل تعلمون؟</span>${FA3_INFO_ICON}`, title: 'هل تعلمون؟', body: `<p class="fa3-know-cap">المتر المكعّب (م³) هو وحدة قياس للحجم تساوي حجم مكعّب طول كل ضلع فيه متر واحد، وتساوي أيضًا 1,000 لتر.</p>
-      <img class="fa3-know-img" src="../unit-assets/img/water-cube.jpg" alt="مكعّب ماء طوله وعرضه وارتفاعه متر واحد: متر مكعّب واحد من الماء" data-no-zoom>` },
+      <img loading="lazy" class="fa3-know-img" src="../unit-assets/img/water-cube.jpg" alt="مكعّب ماء طوله وعرضه وارتفاعه متر واحد: متر مكعّب واحد من الماء" data-no-zoom>` },
     statements: [
       { text: 'كمية الماء التي حصلت عليها الشجرة خلال السنة هي المتغيّر:', correct: 'indep' },
       { text: 'كمية المحصول هي المتغيّر:', correct: 'dep' },
     ],
-    content: `<img class="fa3-qphoto" src="../unit-assets/img/orange-grove.jpg" alt="شجرة برتقال مثقلة بالثمار في البستان، وسلة مليئة بالبرتقال بجانبها" data-no-zoom>`,
+    content: `<img loading="lazy" class="fa3-qphoto" src="../unit-assets/img/orange-grove.jpg" alt="شجرة برتقال مثقلة بالثمار في البستان، وسلة مليئة بالبرتقال بجانبها" data-no-zoom>`,
     maxAttempts: 1, hintPolicy: 'immediate',
     hint: { body: '<p>برأيكم، ما هو المتغيّر الذي يؤثّر في الآخر؟</p>' },
     fb: { correct: { title: 'صحيح جدًا!', body: S29_FB }, wrong: { title: 'الإجابة غير صحيحة.', body: S29_FB } },
@@ -475,7 +475,7 @@ QUESTIONS.push(
     screen: 34, step: C03A(2), type: 'single', reminder: true,
     stem: `<p>سعر بيتزا واحدة دون إضافات هو 25 شاقلًا.<br>سعر التوصيل هو 15 شاقلًا.<br>مجموعة من الأصدقاء والصديقات تطلب عدة بيتزات مع توصيل وتدفع ثمنها دفعة واحدة.</p>
       <p class="rv2-gap"><strong>ما هو المتغيّر المستقل في القصة؟</strong></p>`,
-    content: `<img class="fa3-qphoto fa3-qphoto--396" src="../unit-assets/img/pizza.jpg" alt="أيدٍ تسحب قطع بيتزا من صينية بيتزا" data-no-zoom>`,
+    content: `<img loading="lazy" class="fa3-qphoto fa3-qphoto--396" src="../unit-assets/img/pizza.jpg" alt="أيدٍ تسحب قطع بيتزا من صينية بيتزا" data-no-zoom>`,
     options: [
       { id: 'a', html: 'سعر التوصيل' }, { id: 'b', html: 'السعر شاملًا التوصيل' },
       { id: 'c', html: 'عدد البيتزات' }, { id: 'd', html: 'عدد الأصدقاء والصديقات' },
@@ -545,7 +545,7 @@ QUESTIONS.push(
       <p class="rv2-gap"><strong>أكملوا:</strong></p>`,
     sentence: ['<span class="fa3-dd-line">كمية الماء المتدفّقة إلى الجاكوزي ', ' تعتمد على الزمن الذي مرّ،</span><br><span class="fa3-dd-line">ولذلك يمكن القول إن كمية الماء في الجاكوزي هي المتغيّر ', '.</span>'],
     blanks: [{ pool: ['تابعة', 'مستقلة'], correct: 'تابعة' }, { pool: ['تابع', 'مستقل'], correct: 'تابع' }],
-    content: `<img class="fa3-qphoto fa3-qphoto--jacuzzi" src="../unit-assets/img/jacuzzi.jpg" alt="جاكوزي مملوء بالماء في شرفة خشبية" data-no-zoom>`,
+    content: `<img loading="lazy" class="fa3-qphoto fa3-qphoto--jacuzzi" src="../unit-assets/img/jacuzzi.jpg" alt="جاكوزي مملوء بالماء في شرفة خشبية" data-no-zoom>`,
     maxAttempts: 1, hintPolicy: 'immediate',
     hint: { body: '<p>ما هو المتغيّر المؤثِّر وما هو المتأثِّر؟</p>' },
     fb: { correct: { title: 'صحيح جدًا!', body: S39_FB }, wrong: { title: FB_FINAL_NONCHOICE, body: S39_FB } },
@@ -594,7 +594,7 @@ function fa3RateGraph(up) {
 /* Elad 22.11 (ds 45): the producer's graph pictures (Graph1 / Graph2_advanced_Q2) instead of the live redraw */
 /* Elad 02.12 (ds 45): the producer graphs' baked axis words were ~9px and read "סכום ההלוואה" - the plots are cropped clean and the
    axis titles are LIVE text (as large as the card allows), the x title fixed to "סכום ההפקדה"; one magnifier enlarges both */
-const graphOpt = (up, label, alt) => `<span class="if3-imgopt fa3-rg-opt" role="img" aria-label="${alt}"><span class="fa3-rg-label">${label}</span><span class="fa3-rg-fig"><span class="fa3-rg-y">نسبة الفائدة (%)</span><img class="fa3-rg-img fa3-rg-plot" src="../unit-assets/img/graph-rate-${up ? 'up' : 'down'}-plot.jpg?v=3" alt="" data-no-zoom><span class="fa3-rg-x">مبلغ الإيداع (₪)</span></span></span>`;
+const graphOpt = (up, label, alt) => `<span class="if3-imgopt fa3-rg-opt" role="img" aria-label="${alt}"><span class="fa3-rg-label">${label}</span><span class="fa3-rg-fig"><span class="fa3-rg-y">نسبة الفائدة (%)</span><img loading="lazy" class="fa3-rg-img fa3-rg-plot" src="../unit-assets/img/graph-rate-${up ? 'up' : 'down'}-plot.jpg?v=3" alt="" data-no-zoom><span class="fa3-rg-x">مبلغ الإيداع (₪)</span></span></span>`;
 
 /* deck 73-75: the truck table - rows זמן / מהירות / דרך, the deck's header (rtl: ערך | תלוי / בלתי תלוי / נתון קבוע) */
 const TRUCK_POOL = ['ثابت', 'متغيّر تابع', 'متغيّر مستقل'];
@@ -746,7 +746,7 @@ QUESTIONS.push(
    popup is final). Hints: 80 "ללא רמז", 81 none stated / none drawn, 82 + 83 "כפתור רמז פעיל מהתחלה". The bike photo =
    Bike_assessment (deck 395x395 on the LEFT). Deck 82's producer graph plots a slope of 1/6, not f(x) = 0.5x + 3 ->
    the unit's own live graph of f(x) = 3 + 0.5x (deck 21, dslide 10). Deck slips: docs/OPEN-QUESTIONS-comp06.md. */
-const BIKE_PHOTO = `<img class="fa3-qphoto fa3-qphoto--396" src="../unit-assets/img/bike-assessment.jpg" alt="امرأة تقف أمام محطة لتأجير الدراجات الكهربائية. مكتوب على المحطة: 3 شواقل رسوم فتح و0.5 شاقل لكل دقيقة سفر." data-no-zoom>`;
+const BIKE_PHOTO = `<img loading="lazy" class="fa3-qphoto fa3-qphoto--396" src="../unit-assets/img/bike-assessment.jpg" alt="امرأة تقف أمام محطة لتأجير الدراجات الكهربائية. مكتوب على المحطة: 3 شواقل رسوم فتح و0.5 شاقل لكل دقيقة سفر." data-no-zoom>`;
 const BIKE_LEAD = `لنتذكّر رهف التي أرادت في بداية الدرس أن تخرج في جولة على دراجة كهربائية.<br>مكتوب في محطة تأجير الدراجات: 3 شواقل رسوم فتح + 0.5 شاقل للدقيقة.`;
 const PK_FX = eq('f(x) = 0.5x + 3');
 const S53_FB = `<p>سعر الرحلة يتكوّن من رسوم الاستخدام بمبلغ 3 شواقل<br>بالإضافة إلى 0.5 شاقل للدقيقة، أي ${eq('0.5x')} شاقل.<br>السعر النهائي يُحسب بواسطة الدالة ${PK_FX}.</p>`;

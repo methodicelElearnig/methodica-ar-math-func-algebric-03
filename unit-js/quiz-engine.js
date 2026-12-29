@@ -238,7 +238,7 @@ function quizInteractionHTML(q) {
     q.sentence.forEach((part, i) => {
       html += part;
       if (i < q.blanks.length) {
-        /* 22.11 (func-agebric-03 S58): escape the quote - a pool word like ק"מ cut value="..." short, so it never matched its key */
+        /* 22.11 (func-algebric-03 S58): escape the quote - a pool word like ק"מ cut value="..." short, so it never matched its key */
         const opts = q.blanks[i].pool.map(v => `<option value="${String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">${v}</option>`).join('');
         /* QA 25.10 (UNIT-WIDE): "בחרו" is a PLACEHOLDER, never an option. A
            hidden <option> still shows in some pickers (Safari), so the list

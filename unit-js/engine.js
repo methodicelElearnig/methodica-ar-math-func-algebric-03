@@ -120,6 +120,27 @@ function goTo(n) {
   if (window.Motion && prev) Motion.cancel(prev);
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   target.classList.add('active');
+  /* BOOT-AND-RESUME-HARDENING §2.3 C4 (materials-climate-02's block, 13.12.26): a hidden <video> with an
+     inline src is downloaded at page load, and so is its poster. A clip off the landing screen carries
+     data-src / data-poster instead and gets them here, the first time its screen opens - before
+     resetScreenState(), whose enter hooks play it. (Companion slots are painted on entry, rvPaintCharacters.) */
+  target.querySelectorAll('video[data-src]').forEach(v => {
+    if (v.hasAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
+    v.setAttribute('src', v.getAttribute('data-src'));
+    v.removeAttribute('data-src');
+  });
+  /* The same for an embed: the S6 YouTube player and the S27 / S45 applets loaded at page boot while
+     their screens were hidden; an <iframe data-src> off the landing screen gets its src here. */
+  target.querySelectorAll('iframe[data-src]').forEach(f => {
+    /* platform layer: a reported YouTube embed gets enablejsapi + the page's origin first (70-platform.js ytArm) */
+    if (typeof ytArm === 'function') { try { ytArm(f); } catch (e) { console.error('[xAPI] youtube arm', e); } }
+    f.setAttribute('src', f.getAttribute('data-src'));
+    f.removeAttribute('data-src');
+  });
+  /* loading="lazy" keeps every image off the landing screen out of the boot. Once its screen opens an
+     image must load at once: a lazy <img> whose width comes only from its own file is 0 px wide until
+     it loads, and Chrome never starts a 0-px lazy image. */
+  target.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
   if (window.Motion) Motion.reveal(target);
   currentScreen = n;
   resetScreenState(n);
