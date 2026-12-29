@@ -32,7 +32,7 @@ library run of 13.12 (`_test/smoke.js` `__run` + `__compareMeta`, every componen
 | choice (18) | e.g. 01-001, 02-001 q1 q2, 03-004 | the right option's text |
 | matching (13) | e.g. 01-005 q2, 02-002, 05-004 q1–q3 | `source[.]target[,]…` in `correctAnswers` order |
 | performance (7) | 01-006, 03-006, 05-003 q2, 05-004 q4, 06-001 q3, 07-001 q3 q4 | `stepId[.]response[,]…` in step order |
-| numeric (2) | 05-002 q1 (`0.2` / `0.20`), 07-001 q2 (`30`) | the value |
+| numeric (2) | 05-002 q1 (`0.2`: Kata stores the metadata's `0.20` as `0.2` too), 07-001 q2 (`30`) | the value |
 
 ## Not done
 

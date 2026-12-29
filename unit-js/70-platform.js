@@ -337,9 +337,20 @@ function partExit(dir, n) {
 }
 
 /* ═══════════════════ Resume hooks ═══════════════════
-   One state document per component (40-resume.js v6): where the learner is, the verdicts, and every engine
-   question's state (submitted AND pending, §8.8 rule 4; embedded questions with their host's component).
-   RESUME_ENABLED is false until the resume phase; the hand-built screens' state (`mc`) is added there. */
+   One state document per component (40-resume.js v6): where the learner is, the verdicts, every engine
+   question's state (submitted AND pending, §8.8 rule 4; embedded questions with their host's component), and
+   the hand-built screens' state (`mc`) - a gate is state (§8.8 rule 11):
+     flip    01 S3        - which cards were turned (all three open המשך; unit.js mcFlipState)
+     path    01 S5-S11    - the card picked (window.rv2Path), the way S11 was reached (fa3Path) and S7's back
+                            target (fa3S7From)
+     vid     01 S6        - the clip has ended (fa3VidDone: opens המשך, §6.9.3)
+     car     01 S8        - the carousel page shown and the furthest page seen (fa3Car.s8: the last opens המשך)
+     guided  01 S12-S20   - each guided pick (guidedState: the pick is marked and opens המשך)
+     hang    02 S27-S28   - the hangman game ended (opens המשך) and its error count (the S28 picture)
+   Not saved, by design: a card's current face on S3 (the cards come back face up, the gate is what matters),
+   the hangman game's board (a finished game is not replayed: the gate stays open), the narration position,
+   the YouTube position, the gestures, the staged reveals (first visit only, never a gate). The scroll screens'
+   sections and המשך follow their questions' state (cmSSReveal / cmSSGate), so they need nothing of their own. */
 var RESUME_Q_FIELDS = ['attempts', 'done', 'wasCorrect', 'hintUsed', 'selected', 'selectedSet', 'drops', 'choice', 'dndHintDone'];
 
 function _copy(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }
@@ -356,7 +367,19 @@ function _pick(src, fields) {
 function capturePartPayload() {
   var qs = {};
   _partQuestions().forEach(function (q) { qs[q.screen] = _pick(quizState[q.screen], RESUME_Q_FIELDS); });
-  return { currentScreen: currentScreen, qResults: _copy(XAPI_Q_RESULTS), q: qs };
+  var p = { currentScreen: currentScreen, qResults: _copy(XAPI_Q_RESULTS), q: qs };
+  var mc = {};
+  if (inPart(3)) mc.flip = _copy(mcFlipState.flipped);
+  if (inPart(5)) mc.path = { pick: window.rv2Path || null, via: fa3Path, s7From: fa3S7From };
+  if (inPart(6)) mc.vid = !!fa3VidDone;
+  if (inPart(8) && fa3Car.s8) mc.car = { k: fa3Car.s8.k, seen: fa3Car.s8.seen };
+  if (inPart(12)) {
+    mc.guided = {};
+    Object.keys(guidedState).forEach(function (k) { if (guidedState[k].done) mc.guided[k] = guidedState[k].selected; });
+  }
+  if (inPart(27)) mc.hang = { done: !!window.lomdaState.hangmanDone, wrong: (typeof window.lomdaState.hangmanWrong === 'number') ? window.lomdaState.hangmanWrong : null };
+  if (Object.keys(mc).length) p.mc = mc;
+  return p;
 }
 
 /* Refill an object in place - other files hold the reference. */
@@ -382,6 +405,38 @@ function applyResumeVars(st) {
       quizState[n][k] = (src[k] && typeof src[k] === 'object') ? _copy(src[k]) : src[k];
     });
   });
+  var mc = (st.mc && typeof st.mc === 'object') ? st.mc : {};
+  if (mc.flip && inPart(3)) { var fl = {}; Object.keys(mc.flip).forEach(function (k) { if (mc.flip[k]) fl[k] = true; }); _refill(mcFlipState.flipped, fl); }
+  if (mc.path && inPart(5)) {
+    if (mc.path.pick === 'video' || mc.path.pick === 'read') window.rv2Path = mc.path.pick;
+    if (mc.path.via === 6 || mc.path.via === 10) fa3Path = mc.path.via;
+    if (mc.path.s7From === 5 || mc.path.s7From === 6) fa3S7From = mc.path.s7From;
+  }
+  if (mc.vid && inPart(6)) fa3VidDone = true;
+  if (mc.car && inPart(8)) fa3Car.s8 = { k: Number(mc.car.k) || 0, seen: Number(mc.car.seen) || 0 };
+  if (mc.guided && inPart(12)) Object.keys(mc.guided).forEach(function (k) {
+    if (guidedState[k] && typeof mc.guided[k] === 'number') { guidedState[k].done = true; guidedState[k].selected = mc.guided[k]; }
+  });
+  if (mc.hang && inPart(27)) {
+    if (mc.hang.done) window.lomdaState.hangmanDone = true;
+    if (typeof mc.hang.wrong === 'number') window.lomdaState.hangmanWrong = mc.hang.wrong;
+  }
+}
+
+/* A guided screen's pick, marked as guidedAnswer leaves it (the correct pill ✓, the pick marked, המשך open). */
+function _guidedPaint(n) {
+  var st = guidedState[n], cfg = (typeof GUIDED !== 'undefined') ? GUIDED.find(function (g) { return g.screen === n; }) : null;
+  if (!st || !st.done || !cfg || !cfg.q) return;
+  document.querySelectorAll('#g' + n + ' .gc-opt').forEach(function (o) {
+    var idx = Number(o.dataset.idx);
+    o.classList.add('locked');
+    o.classList.remove('selected');
+    o.setAttribute('aria-checked', idx === st.selected ? 'true' : 'false');
+    o.classList.toggle('correct', idx === cfg.q.correct);
+    o.classList.toggle('chosen', idx === st.selected);
+  });
+  var b = document.getElementById('g' + n + '-check');
+  if (b) b.disabled = false;
 }
 
 /* Nothing here lives only in the DOM once the painters have run. */
@@ -392,6 +447,7 @@ function applyResumeDom(st) { /* intentionally empty - see restoreScreenUI */ }
    safe on a clean screen. */
 function restoreScreenUI(n) {
   if (!_inPartN(n)) return;
+  if (guidedState[n]) _guidedPaint(n);
   var emb = QUESTIONS.filter(function (x) { return x.embedIn === n; });
   emb.forEach(function (x) { if (document.getElementById('q' + x.screen)) paintQuestion(x.screen, x); });
   if (emb.length) { try { cmSSReveal(n); cmSSGate(n); } catch (e) { console.error('[resume] scroll', e); } }
@@ -564,6 +620,33 @@ function initQuizFieldSaves() {
   document.addEventListener('pointerup', arm);
 }
 function onCustomState() { scheduleResumeSave(); }
+
+/* The hand-built screens' commitments, flushed at once (a gate earned): the cards turned, the clip ended, a
+   guided pick, the hangman game ended. A carousel page arms the debounced save. The unit.js functions are
+   wrapped here (they are global declarations, called by name from the markup and the entry hooks). */
+/* unit.js keeps "the S6 clip has ended" in sessionStorage ('fa3-vid-done'), which a NEW launch in the same tab
+   inherits (another registration, even another learner on a shared machine). On a platform launch the state
+   document alone decides (mc.vid); a local walkthrough keeps the producer's behaviour. */
+try { if (/[?&]registration=/.test(location.search) && typeof fa3VidDone !== 'undefined') fa3VidDone = false; } catch (e) {}
+
+function _wrapAfter(name, after) {
+  var f = window[name];
+  if (typeof f !== 'function') return;
+  window[name] = function () {
+    var r = f.apply(this, arguments);
+    try { if (!_restoring && !resumeIsPainting()) after.apply(this, arguments); } catch (e) { console.error('[resume] ' + name, e); }
+    return r;
+  };
+}
+_wrapAfter('mcFlip', function () { onUnitState(true); });
+_wrapAfter('fa3VidOpen', function () { onUnitState(true); });
+_wrapAfter('guidedAnswer', function () { onUnitState(true); });
+_wrapAfter('fa3CarShow', function () { onUnitState(false); });
+window.addEventListener('message', function (e) {
+  if (!e.data || (e.data.type !== 'fa3-hangman' && e.data.type !== 'fa3-hangman-state')) return;
+  /* unit.js's own listeners (registered earlier) have already updated lomdaState */
+  onUnitState(e.data.type === 'fa3-hangman' && !!e.data.done);
+});
 
 /* The part's own boot, called once from 90-boot.js (was engine.js's DOMContentLoaded block): build the
    question screens, scale, land. */

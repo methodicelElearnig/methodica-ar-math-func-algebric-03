@@ -19,6 +19,10 @@ renamed 13.12.26 (`git grep -i agebric` must stay 0).
   "אחוזים 01" build — delete only on Vadim's word.
 - **Waits for Vadim's word:** Kata writes (drafts, PATCH, publish), CDN upload/delete, pass gates, other repos.
   Phase branches `vadimr/<phase>` → PR into `main`; merged by us when conflict-free, branch deleted after.
+- **State (13.12.2026):** rename, optimization, catalogue map + approved gates, reporting, issue report and resume
+  merged to `main`; registered in Kata as **drafts** (no drift; `docs-and-tools/KATA-REGISTRATION.md`). Not yet: test
+  suites, package, CDN upload, live rounds, publish. Records: `docs-and-tools/REPORTING-RESUME.md`, `CATALOGUE-MAP.md`,
+  `OPTIMIZATION-REPORT.md`. Local pass: `?slxapi=1&registration=X&xapiLib=../_test/xapi-720-l.js` + `_test/smoke.js`.
 - **No Arab sectors** — `targetSectors` stays as supplied.
 - **Preview:** launch entry `func-algebric-03` (port 8807) serves `git-repo/`, so the unit sits on a subpath:
   `http://localhost:8807/methodica-math-func-algebric-03/`.

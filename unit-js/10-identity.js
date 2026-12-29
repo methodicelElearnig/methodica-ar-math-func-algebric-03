@@ -27,7 +27,7 @@ function shortId(u){ return String(u || '').replace(/\/+$/, '').split('/').pop()
    What is implemented: one state document PER COMPONENT (unit-js/40-resume.js, v6), addressed by
    ?registration alone; the part's payload, the completed / hints ledgers and the part's own
    verdicts — which live in the document and therefore survive tab closure. */
-var RESUME_ENABLED = false;   /* methodica-math-func-algebric-03, 13.12.2026: off until the resume phase (guide §8) */
+var RESUME_ENABLED = true;    /* methodica-math-func-algebric-03, 13.12.2026: on (guide §8), after reporting (PR 4) */
 
 /* ── The platform owns routing (2026-09-16; README.md "The platform owns routing",
    Documentation/reporting-and-resume/ADDING-REPORTING-AND-RESUME.md) ──
