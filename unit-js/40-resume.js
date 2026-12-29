@@ -1,7 +1,7 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
    RESUME — save / restore execution state to KATA (xAPI State API)
-   Shared by all seven components of methodica-math-func-algebric-03 (copied from methodica-science-materials-climate-02 2026-12-13, keys retargeted; climate-02's note: ported from methodica-math-percent-08
+   Shared by all seven components of methodica-ar-math-func-algebric-03 (copied from methodica-science-materials-climate-02 2026-12-13, keys retargeted; climate-02's note: ported from methodica-math-percent-08
    193274a, itself from methodica-math-ratio-01 35648a6). Definition-only; ../unit-js/90-boot.js calls initResumeResetHatch() and
    initResumeLeaveHandlers(), and ../unit-js/50-loader.js drives the restore itself. Full design: Documentation/reporting-and-resume/ADDING-REPORTING-AND-RESUME.md §8.
    2026-11-10: the boot hardening (no write before the restore, BOOT-AND-RESUME-HARDENING-2026-11-03.md
@@ -136,8 +136,8 @@ function emptyUnitState() {
    are enforced only where a stop is declared, script.js XAPI_STOP) but they are the durable per-component record
    in the document, so they are listed here for ?resetState to clear their localStorage mirrors
    too: otherwise a reset document sits beside a stale cache. One key per component, per unit. */
-var UI_CHARACTER_KEY = 'funcalgebric03_selectedCharacter';   /* one companion, no pick in this unit: nothing writes it but this layer */
-var RESULT_KEYS      = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return 'methodica_math_func_algebric_03_c0' + n + '_result'; });
+var UI_CHARACTER_KEY = 'ar_funcalgebric03_selectedCharacter';   /* one companion, no pick in this unit: nothing writes it but this layer */
+var RESULT_KEYS      = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return 'methodica_ar_math_func_algebric_03_c0' + n + '_result'; });
 
 /* One-step migration only (v5 → v6), mechanical and jsdom-testable. A current-version document
    comes back as is; any other version → null (discarded). */
@@ -484,7 +484,7 @@ function sendCompletedOnce(ledger, key, objectType, result, opts) {
 
    ⚠️ NAV_EDGE_KEY must carry the unit slug. Two units sharing this key share a ledger and
    silently suppress each other's reports. */
-var NAV_EDGE_KEY = 'lomda_nav_edges::methodica-math-func-algebric-03';
+var NAV_EDGE_KEY = 'lomda_nav_edges::methodica-ar-math-func-algebric-03';
 
 function _readEdges() {
   try {

@@ -30,7 +30,7 @@
     Copied 2026-12-03 to methodica-science-materials-climate-01 from materials-uses-01, unchanged.
     Copied 2026-12-12 to methodica-science-materials-climate-02 from materials-climate-01, unchanged
     (this unit has no component assets/ folder: everything shared lives in unit-assets/).
-    Copied 2026-12-13 to methodica-math-func-algebric-03 from materials-climate-02; one change: the component
+    Copied 2026-12-13 to methodica-ar-math-func-algebric-03 from materials-climate-02; one change: the component
     folders are methodica-math-*. This unit ships metadata/, unit-js/, unit-css/math.css and unit-assets/ (fonts,
     images, clips, narration, hint and audio glyphs, and the three applets in unit-assets/applets/).
     Climate-02's note: it ships metadata/, unit-js/, unit-css/styles.css and unit-assets/ (fonts, the shared clips, the
@@ -66,7 +66,7 @@ $UnitDirs = @{
 # Inside a component folder: these files, plus everything under assets/.
 $ComponentFiles = @('index.html', 'script.js')
 $ComponentDirs  = @('assets')
-$ComponentGlob  = 'methodica-math-*-[0-9][0-9]'
+$ComponentGlob  = 'methodica-ar-math-func-algebric-03-[0-9][0-9]'
 
 # ── Hygiene: if any of these turn up INSIDE a package, it is unsafe to upload ──
 $SecretPatterns = @('*key*', '*.ps1', '*.log', '*.py', '*.pptx', 'index_dev.html', 'README.md', 'CLAUDE.md', '.deckignore', '.git*', '_*')

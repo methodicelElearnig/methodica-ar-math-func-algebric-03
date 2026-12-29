@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════ xAPI (720) — identity ═══════════════════
-   Shared by all seven components of methodica-math-func-algebric-03. Loaded first.
+   Shared by all seven components of methodica-ar-math-func-algebric-03. Loaded first.
    Copied 2026-12-13 from methodica-science-materials-climate-02 (same engine family), ids and keys retargeted.
    Climate-02's note: 10 / 20 / 40 / 50 / 90 are methodica-science-character-materials-02's (2026-11-29; live since 16.11, the
    same files temp-volume-01 runs), with this unit's ids and keys. Those came from
@@ -8,12 +8,12 @@
 
    Canonical id prefix for this unit. Every id the lomda reports is built from it and must match
    metadata/*.json byte-for-byte, INCLUDING the trailing slashes that convention carries. */
-var XAPI_ID_PREFIX = 'https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/';
+var XAPI_ID_PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/';
 
 /* The unit id is the BARE SLUG — MOE v2.5 §2.7 dropped the IRI requirement for the content unit
-   only (components and items stay IRIs). It must equal metadata/methodica-math-func-algebric-03_unit.json
+   only (components and items stay IRIs). It must equal metadata/methodica-ar-math-func-algebric-03_unit.json
    `id` exactly. Kata's State API never sees it; it keys the library's localStorage fallback. */
-window.XAPI_UNIT_ID = 'methodica-math-func-algebric-03';
+window.XAPI_UNIT_ID = 'methodica-ar-math-func-algebric-03';
 
 /* Last path segment of a canonical id — the short slug the bug-report form records. */
 function shortId(u){ return String(u || '').replace(/\/+$/, '').split('/').pop(); }
@@ -27,7 +27,7 @@ function shortId(u){ return String(u || '').replace(/\/+$/, '').split('/').pop()
    What is implemented: one state document PER COMPONENT (unit-js/40-resume.js, v6), addressed by
    ?registration alone; the part's payload, the completed / hints ledgers and the part's own
    verdicts — which live in the document and therefore survive tab closure. */
-var RESUME_ENABLED = true;    /* methodica-math-func-algebric-03, 13.12.2026: on (guide §8), after reporting (PR 4) */
+var RESUME_ENABLED = true;    /* methodica-ar-math-func-algebric-03, 13.12.2026: on (guide §8), after reporting (PR 4) */
 
 /* ── The platform owns routing (2026-09-16; README.md "The platform owns routing",
    Documentation/reporting-and-resume/ADDING-REPORTING-AND-RESUME.md) ──

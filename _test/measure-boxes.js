@@ -9,7 +9,7 @@
  * screen PART_CONFIG.start..end is entered with goTo(n); every visible <img>/<video> in the active
  * screen (and the #app chrome) is recorded by file name with its rendered box. An image inside an
  * .img-zoom-wrap is a zoom target: recorded under "zoom" and left at its natural size.
- * Written for methodica-math-intro-func-03 (2026-12-01); retargeted to methodica-math-func-algebric-03 13.12.26 (one companion, no pick); the server and the walk follow css-snapshot.js.
+ * Written for methodica-math-intro-func-03 (2026-12-01); retargeted to methodica-ar-math-func-algebric-03 13.12.26 (one companion, no pick); the server and the walk follow css-snapshot.js.
  */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');

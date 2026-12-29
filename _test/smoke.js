@@ -1,5 +1,5 @@
 /* In-page helpers for a manual browser pass with the stand-in library - a TOOL, not a suite.
- * methodica-math-func-algebric-03 (2026-12-13, from materials-climate-02): __ans also answers dropdowns and value
+ * methodica-ar-math-func-algebric-03 (2026-12-13, from materials-climate-02): __ans also answers dropdowns and value
  * inputs; __run(plans) walks the component by goTo (no button gates), answering every question it meets;
  * __expected() builds the pattern Kata will compute from metadata/ (choice = the right text(s) in answers order,
  * matching = source[.]target in correctAnswers order, performance = stepId[.]response, numeric = the first key),
@@ -137,7 +137,7 @@
   window.__trace = function () {
     return __stmts().map(s => [
       s.verb,
-      String((s.opts && (s.opts.objectId || s.opts.questionId)) || '').replace(/\/$/, '').split('/').slice(-1)[0].replace(/^methodica-math-func-algebric-03-/, ''),
+      String((s.opts && (s.opts.objectId || s.opts.questionId)) || '').replace(/\/$/, '').split('/').slice(-1)[0].replace(/^methodica-ar-math-func-algebric-03-/, ''),
       s.result ? JSON.stringify({ s: s.result.success, sc: s.result.score && s.result.score.scaled, r: s.result.response }) : ''
     ].join(' '));
   };

@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-algebric-03 - question + guided configs (יעד 22.3, MATH engine = central-tendency-01's
+   methodica-ar-math-func-algebric-03 - question + guided configs (יעד 22.3, MATH engine = central-tendency-01's
    math engine: read-visual-rep-02 quiz-engine). ONE array; each component builds only its own range
    (window.PART_CONFIG). Copy, keys and feedback = docs/forensics/slides-*.md (deck XML + render); popup line
    breaks = docs/forensics/popup-lines-all.md (PowerPoint render of the off-canvas popups).

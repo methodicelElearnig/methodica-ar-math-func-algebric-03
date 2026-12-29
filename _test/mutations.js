@@ -1,4 +1,4 @@
-/* ═══════════════════ negative tests — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ negative tests — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. Each mutation breaks ONE thing in the real source; the suite named beside it must then
    FAIL (exit code not 0). A suite that still passes is reported here as a hole. Every file is restored,
    also when a run throws. Do not run it with uncommitted work in the mutated files open in an editor.
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const BASE = path.join(__dirname, '..');
-const U = 'methodica-math-func-algebric-03';
+const U = 'methodica-ar-math-func-algebric-03';
 const FILTER = process.argv[2] || '';
 const RPT = 'verify-report.js', META = 'verify-metadata.js', RES = 'resume-flow.js', WG = 'write-guard.js';
 const PLAT = 'unit-js/70-platform.js', ENG = 'unit-js/quiz-engine.js', QS = 'unit-js/questions.js';

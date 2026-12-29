@@ -1,4 +1,4 @@
-/* ═══════════════════ the live learner — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ the live learner — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. A plain browser script for live Kata rounds (kata-rounds/<date>/make-rounds.js embeds it). Unlike
    drive.js (jsdom, goTo), it moves on ONLY through each screen's own forward control, so every real gate of the
    page is in the way exactly as for a learner:

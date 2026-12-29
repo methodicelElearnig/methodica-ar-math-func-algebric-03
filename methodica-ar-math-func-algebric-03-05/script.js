@@ -1,22 +1,22 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-algebric-03-05 - רכיב 5 מתוך 7 · תרגול מתקדם · שקופיות 62-77
+   methodica-ar-math-func-algebric-03-05 - רכיב 5 מתוך 7 · תרגול מתקדם · שקופיות 62-77
 
    CONFIGURATION ONLY. Every behaviour is shared in ../unit-js/.
    ═══════════════════════════════════════════════════════════════════ */
 
-window.PART_CONFIG = { start: 43, end: 51, next: "../methodica-math-func-algebric-03-06/", prev: "../methodica-math-func-algebric-03-04/" };
+window.PART_CONFIG = { start: 43, end: 51, next: "../methodica-ar-math-func-algebric-03-06/", prev: "../methodica-ar-math-func-algebric-03-04/" };
 
-var COMPONENT_SLUG = 'methodica-math-func-algebric-03-05';
+var COMPONENT_SLUG = 'methodica-ar-math-func-algebric-03-05';
 var COMPONENT_ID = 5;
 
 /* ═══════════════════ xAPI (720) - this component's configuration ═══════════════════ */
 
-var XAPI_COMP_SLUG     = 'methodica-math-func-algebric-03-05';
+var XAPI_COMP_SLUG     = 'methodica-ar-math-func-algebric-03-05';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-math-func-algebric-03-05.json';
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-math-func-algebric-03-05.json?v=2026122901ar';
 
-/* ═══════════════════ the catalogue map (metadata/methodica-math-func-algebric-03-05.json) ═══════════════════
+/* ═══════════════════ the catalogue map (metadata/methodica-ar-math-func-algebric-03-05.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never const/let.
    docs-and-tools/CATALOGUE-MAP.md. */
 

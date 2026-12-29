@@ -1,4 +1,4 @@
-/* ═══════════════════ the statements — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ the statements — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. jsdom + harness.js (the real boot, the stub library) + drive.js (the scripted learner).
 
    Every component walked:
@@ -150,7 +150,7 @@ async function walk(c, plans) {
     b.exec('ytOnState(6, 1, 1); ytOnState(6, 1, 2); ytOnState(6, 2, 3); ytOnState(6, 1, 4); ytOnState(6, 0, 9); ytOnState(6, 2, 9); ytOnState(6, 1, 0);');
     const yt = b.stmts().slice(n0).filter(s => s.verb === 'played' || s.verb === 'paused');
     eq('01 youtube', 'played, paused, played, (ended: nothing), played', yt.map(s => s.verb), ['played', 'paused', 'played', 'played']);
-    ok('01 youtube', 'every video statement names item 004', yt.every(s => short(s.objectId) === 'methodica-math-func-algebric-03-01-004'));
+    ok('01 youtube', 'every video statement names item 004', yt.every(s => short(s.objectId) === 'methodica-ar-math-func-algebric-03-01-004'));
     n0 = b.stmts().length;
     b.exec('document.getElementById("s6-yt").dataset.shown = "1"; document.querySelector(\'#s6 .mode-seg[onclick="goTo(7)"]\').click();');
     after = b.stmts().slice(n0);
