@@ -543,7 +543,7 @@ function _paintDone(n, q, st) {
    complete. (This engine marks a retry only at the moment of the check; a reload shows the answer plain.) */
 function _paintPending(n, q, st) {
   var check = document.getElementById('q' + n + '-check');
-  if (check && !q.embedIn) navLabel(check, 'צדקתי?');
+  if (check && !q.embedIn) navLabel(check, 'هل إجابتي صحيحة؟');
   quizHideFeedback(n);
   if (st.attempts > 0) {
     var hb = _hintBtn(n);

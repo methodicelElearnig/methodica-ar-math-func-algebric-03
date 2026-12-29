@@ -56,6 +56,11 @@ const M = [
   ['an engine key changed in questions.js', QS, null, null, META, ''],
   ['a catalogue key changed', 'metadata/' + U + '-01.json', null, null, META, ''],
   ['a YouTube embed loads at boot', U + '-01/index.html', null, null, WG, ''],
+  /* ── the Arabic twin's own rules (29.12.26) ── */
+  ['a Hebrew word on a screen', U + '-04/index.html', '</body>', '<p>\u05e9\u05dc\u05d5\u05dd</p></body>', 'verify-arabic.js', '', '04'],
+  ['Arabic digits not mapped in the number box', ENG, ".replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)", '', 'verify-arabic.js', '', '05'],
+  ['direction marks reach the answer', 'unit-js/20-xapi.js', ".replace(_XAPI_BIDI, '')", '', 'verify-arabic.js', '', '01'],
+  ['a pattern id of the Hebrew twin', 'unit-js/10-identity.js', "metodica/720/ar/math/func-algebric/03/'", "metodica/720active/math/func-algebric/03/'", META, ''],
   ['a template image eager', QS, '<span class="if3-imgopt"><img loading="lazy" src=', '<span class="if3-imgopt"><img src=', WG, ''],
 ];
 
@@ -98,12 +103,15 @@ function mutate(name, file, find, repl) {
 }
 
 let holes = 0, ran = 0;
-for (const [name, file, find, repl, suite, arg] of M) {
+/* SHARD=i/n runs every n-th mutation: one COPY of the repo per shard, never two shards in one tree */
+const [SI, SN] = (process.env.SHARD || '0/1').split('/').map(Number);
+for (const [mi, [name, file, find, repl, suite, arg, comps]] of M.entries()) {
+  if (mi % SN !== SI) continue;
   if (FILTER && name.indexOf(FILTER) === -1 && suite.indexOf(FILTER) === -1) continue;
   let restore = null, verdict;
   try {
     restore = mutate(name, file, find, repl);
-    const r = spawnSync(process.execPath, [path.join(__dirname, suite)].concat(arg ? [arg] : []), { cwd: BASE, env: process.env, encoding: 'utf8', timeout: 600000 });
+    const r = spawnSync(process.execPath, [path.join(__dirname, suite)].concat(arg ? [arg] : []), { cwd: BASE, env: Object.assign({}, process.env, comps ? { COMPS: comps } : {}), encoding: 'utf8', timeout: 600000 });
     const m = /(\d+) passed, (\d+) failed/.exec(r.stdout || '');
     verdict = (r.status !== 0 && m && Number(m[2]) > 0) ? 'caught (' + m[2] + ' failed)' : (r.status !== 0 ? 'caught (the suite crashed: exit ' + r.status + ')' : 'NOT CAUGHT');
   } catch (e) {
