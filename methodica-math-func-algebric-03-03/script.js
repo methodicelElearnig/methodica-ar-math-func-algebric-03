@@ -48,8 +48,8 @@ var XAPI_EVAL_ITEMS = { '001': 1, '002': 1, '003': 1, '004': 1, '005': 1, '006':
 
 /* S32: "4 שאלות ... ענו נכון על 3 שאלות ומעלה כדי להתקדם" - the promise is the first four items (S33-S36).
    Below 3, the forward click off S36 ends the component there (Kata recommendedAfterFail -> 02) and S37-S39
-   are not shown. With 3 or 4 the learner goes on; success = the gate, score = right items / 6 (005 and 006
-   scored, not gated) - Vadim 13.12.26. */
+   are not shown. With 3 or 4 the learner goes on; success AND score are over these four items: 005 and 006, the
+   harder pair, are reported each with its own result and never enter the component result - Vadim 17.12.26 (was right / 6). */
 var _C03_GATE = [['001/q1'], ['002/q1'], ['003/q1', '003/q2'], ['004/q1']];
-var PART_PASS = { need: 3, gateSets: _C03_GATE, sets: _C03_GATE.concat([['005/q1', '005/q2'], ['006/q1']]) };
+var PART_PASS = { need: 3, sets: _C03_GATE };
 var XAPI_STOP = { at: 36, need: PART_PASS.need, sets: _C03_GATE };

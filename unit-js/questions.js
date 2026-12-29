@@ -49,7 +49,7 @@ const fa3Tri = `<figure class="fa3-tri" role="img" aria-label="مثلث قائم
   <img loading="lazy" src="../unit-assets/img/triangle-warmup.jpg" alt="" data-no-zoom>
   <span class="fa3-tri-lbl fa3-tri-lbl--5">5 سم</span><span class="fa3-tri-lbl fa3-tri-lbl--x">x</span>
 </figure>`;
-const imgOpt = (file, label, alt) => `<span class="if3-imgopt"><img src="../unit-assets/img/${file}" alt="${alt}" data-no-zoom><span class="if3-imgopt-label">${label}</span></span>`;
+const imgOpt = (file, label, alt) => `<span class="if3-imgopt"><img loading="lazy" src="../unit-assets/img/${file}" alt="${alt}" data-no-zoom><span class="if3-imgopt-label">${label}</span></span>`;
 
 /* ═══ feedback bodies (breaks = the deck popups' own) ═══ */
 const S2_FB_OK = `<p>سعر الرحلة <strong>يعتمد</strong> على زمن الرحلة: كل دقيقة سفر<br>تضيف 0.5 شاقل.</p>`;
@@ -446,7 +446,7 @@ function fa3CarGraph() {
   </svg>`;
 }
 const fa3Rect = (file, cls, labels, alt, zoom) => `<figure class="fa3-rect ${cls}" role="img" aria-label="${alt}">
-  <img src="../unit-assets/img/${file}" alt="" data-no-zoom>${labels.map(([t, c]) => `<span class="fa3-rect-lbl ${c}">${t}</span>`).join('')}${zoom
+  <img loading="lazy" src="../unit-assets/img/${file}" alt="" data-no-zoom>${labels.map(([t, c]) => `<span class="fa3-rect-lbl ${c}">${t}</span>`).join('')}${zoom
     ? `<button type="button" class="applet-zoom-btn img-zoom-btn fa3-rect-zoom" aria-label="تكبير الرسم" onclick="quizNodeZoomOpen(this.parentElement)">${ZOOM_GLYPH}</button>` : ''}</figure>`;   /* Elad 22.11 (dslide 36): zoom - the engine's node zoom, the labels ride along */
 const H11_TABLE = `<table class="car-table fa3-h11" dir="rtl"><tbody>
   <tr><th>x: طول ضلع المستطيل بالمتر</th><td>2</td><td>4</td><td>5</td><td>10</td></tr>

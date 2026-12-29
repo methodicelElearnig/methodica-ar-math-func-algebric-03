@@ -48,7 +48,7 @@ function appletEmbed(src, title, fit) {
       aria-label="تكبير التطبيق إلى شاشة كاملة">${ZOOM_GLYPH}</button>
     <button class="applet-zoom-btn applet-close-btn" type="button" data-applet-toggle="close"
       aria-label="إغلاق الشاشة الكاملة"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><line x1="2" y1="2" x2="13" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="13" y1="2" x2="2" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <iframe src="${src}" title="${title || 'التطبيق'}" loading="lazy"></iframe>
+    <iframe data-src="${src}" title="${title || 'التطبيق'}" loading="lazy"></iframe>
   </div>`;
 }
 

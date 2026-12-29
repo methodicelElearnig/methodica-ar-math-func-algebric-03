@@ -10,7 +10,8 @@ change that ends in a package, run `retrieve-metadata.ps1` and diff `metadata/` 
 | Dry run | `send-metadata.ps1 -DryRun` | created=35, updated=1, failed=0 |
 | **Live send** (Vadim's OK, 13.12.2026) | `send-metadata.ps1` | **created=35** (1 unit, 7 components, 27 items, all HTTP 201), **updated=1** (03 `recommendedAfterFail` → 02, HTTP 200), failed=0 |
 | Read back | `retrieve-metadata.ps1 -KeepRaw -FailOnDrift` | unit=1, components=7, items=27, warnings=0, no drift |
-| Status | `send-metadata.ps1 -Status` | draft=7, published=0 |
+| Status | `send-metadata.ps1 -Status` | draft=7, published=0 at registration; **published=7 since 13.12.2026** (below) |
+| **Publish** (Vadim's word, 13.12.2026, after the live rounds) | read back first (`-FailOnDrift`: no drift), `send-metadata.ps1 -Publish` | **published=7** (HTTP 200 each), read-back-not-published=0; `-Status`: draft=0, published=7; read back again: no drift |
 
 The API key came from `$env:KATA_API_KEY` (set from `2026/Tools/full-kata-link/kata-api-key.txt`), never written
 to the repo or a log.
@@ -36,6 +37,21 @@ library run of 13.12 (`_test/smoke.js` `__run` + `__compareMeta`, every componen
 
 ## Not done
 
-- **Publish**: on Vadim's word, after the live rounds (`send-metadata.ps1 -Publish`; reversible — unpublish exists).
+- **Published 13.12.2026** on Vadim's word, after the live rounds (all 17 pass). **Reversible:** a component can be
+  unpublished in Kata's UI or with `POST /api/v1/components/{key}/unpublish`; publishing is not one-way.
 - No Arab sectors; no Arabic title (no Arabic twin).
 - The content is not on the CDN yet; Kata's launch links serve 0 bytes until the upload.
+
+## Change — 05-002 q1 key (13.12.2026, Vadim's word)
+
+MOE's checker reported a critical: 05-002 q1 (numeric) `correctAnswers` `["0.2", "0.20"]` against Kata's
+`correctXapiResponsesPattern` `["0.2", "0.2"]` (Kata normalises the number). One item PATCH
+(`docs-and-tools/kata-patch-question.py`: a fresh GET of the item, only q1 changed, `{"questions": [...]}`):
+`correctAnswers` = `["0.2"]`, HTTP 200. Read back: pattern `["0.2"]`, q2 / q3 unchanged, component status published →
+published. `Check-Unit720.ps1` afterwards: **critical 0**, high 0, medium 0, low 1 (06 / 07 share a name). A full
+read-back against `metadata/`: that key was the only difference; `metadata/` synced Kata → repo, `_test/kata-patterns.json`
+updated. Log: `deployments/kata-patch-05-002-q1-20261213.log`.
+
+The page is unchanged: `0.2`, `0.20`, `0.200`, `.2` are graded right and reported as `0.2` (= the pattern). The CDN's
+`metadata/methodica-math-func-algebric-03-05.json` was uploaded the same day on Vadim's word (CDN = Kata = repo; record in
+`deployments/2026-12-13b/DEPLOY.md`).

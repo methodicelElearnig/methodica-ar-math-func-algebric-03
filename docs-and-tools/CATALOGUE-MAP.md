@@ -82,7 +82,7 @@ An item counts as right only when all its questions are right.
 |---|---|---|---|---|
 | 01 | none (learning + two warm-ups) | none | right / 6 questions | — (always `success:true`) |
 | 02 | "5 שאלות … 4 לפחות" | **≥ 4 of 5 items** | right items / 5 | completed `success:false` on leaving S31 |
-| 03 | "4 שאלות … 3 ומעלה כדי להתקדם" | **≥ 3 of the first 4 items** (001–004) | right items / 6 | ends on S36: S37–S39 not shown (`XAPI_STOP.at = 36`); 005–006 scored, not gated |
+| 03 | "4 שאלות … 3 ומעלה כדי להתקדם" | **≥ 3 of the first 4 items** (001–004) | right / these 4 (since 17.12.2026; was / 6) | ends on S36: S37–S39 not shown (`XAPI_STOP.at = 36`); 005–006 reported, not in the component result |
 | 04 | class task | none | no score | — (`success:true`) |
 | 05 | "4 שאלות מתקדמות", no bar | **≥ 3 of 4 items** (60 % rule) | right items / 4 | completed `success:false` on leaving S51 |
 | 06 | "4 סעיפים … להצליח ב-3 לפחות" | **≥ 3 of 4 parts** | right parts / 4 | completed `success:false` on leaving S56 |

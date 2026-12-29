@@ -21,7 +21,7 @@
        a switch (xapiPathSwitch, closes nothing);
      - the S6 YouTube embed reports played / paused on item 004 (guide §6.9.2);
      - gates (Vadim 13.12.26, docs-and-tools/CATALOGUE-MAP.md): PART_PASS in each component's script.js, with
-       `gateSets` where the gate is narrower than the score (03: 3 of the first 4 items, score over 6).
+       03: gate and score over the first 4 items since 17.12.26 (`gateSets` = a gate narrower than the score, none now).
 
    Definition-only. Seams it reads (each component's script.js):
      PART_CONFIG, SCREEN_TO_SUBCONTENT, XAPI_QMAP, XAPI_EVAL_ITEMS, PART_PASS, XAPI_STOP (03), XAPI_YT_ITEMS (01),
@@ -171,6 +171,8 @@ document.addEventListener('click', function (e) {
   if (b.getAttribute('aria-pressed') === 'true' || !on) return;
   var path = /goTo\(6\)/.test(on) ? 'video' : (/goTo\(7\)/.test(on) ? 'read' : null);
   if (!path) return;
+  /* leaving S6 with the clip playing: its paused first (the order a reader expects), then the switch */
+  if (currentScreen === 6 && typeof ytLeave === 'function') { var yf = document.getElementById('s6-yt'); if (yf) ytLeave(yf); }
   xapiPathSwitch();
   xapiSelectedLearningType(path);
 }, true);
@@ -639,6 +641,18 @@ function _wrapAfter(name, after) {
   };
 }
 _wrapAfter('mcFlip', function () { onUnitState(true); });
+/* A scroll screen's gate (unit.js cmSSGate, run on every scroll by cmSSLatchEnd and when a question resolves) sets
+   its המשך from the questions alone: on a component's LAST screen (02 S31, 07 S58 is not last but S59 is static) it
+   re-opened the button the end had shut (live round 02, 13.12.26). After every gate, the ended rule again. */
+(function () {
+  var g = window.cmSSGate;
+  if (typeof g !== 'function') return;
+  window.cmSSGate = function () {
+    var r = g.apply(this, arguments);
+    try { restoreEndedButton(); } catch (e) { console.error('[resume] ended button after cmSSGate', e); }
+    return r;
+  };
+})();
 _wrapAfter('fa3VidOpen', function () { onUnitState(true); });
 _wrapAfter('guidedAnswer', function () { onUnitState(true); });
 _wrapAfter('fa3CarShow', function () { onUnitState(false); });
