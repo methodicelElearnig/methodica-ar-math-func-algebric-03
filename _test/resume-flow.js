@@ -1,4 +1,4 @@
-/* ═══════════════════ resume — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ resume — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. jsdom + harness.js + drive.js. A "reload" = a new boot carrying the previous load's sessionStorage
    (the stub keeps the state document and the statement log there) with the same registration.
 
@@ -71,12 +71,12 @@ const resent = b => b.loadStmts().filter(s => !/^initialized$/.test(s.verb)).map
   const sess = b.session();
   b.close();
   const fresh = {}; Object.keys(sess).filter(k => !/state|__test_statements/i.test(k)).forEach(k => { fresh[k] = sess[k]; });
-  ok('01', 'the producer\'s sessionStorage flag is there', fresh['fa3-vid-done'] === '1');
+  ok('01', 'the producer\'s sessionStorage flag is there', fresh['ar-fa3-vid-done'] === '1');
   b = H.boot('01', { search: SEARCH('RF-01NEW'), session: fresh });
   await b.ready;
   b.exec('goTo(1); goTo(2); goTo(3); goTo(4); goTo(5); goTo(6);');
   eq('01', 'a new launch: on S6 with the producer flag in sessionStorage, the gate is shut (the document decides)',
-     b.json('[currentScreen, sessionStorage.getItem("fa3-vid-done"), document.getElementById("s6-continue").disabled]'), [6, '1', true]);
+     b.json('[currentScreen, sessionStorage.getItem("ar-fa3-vid-done"), document.getElementById("s6-continue").disabled]'), [6, '1', true]);
   b.close();
 
   /* 02: the hangman gate and picture, an embedded pending answer, a finished scroll screen */

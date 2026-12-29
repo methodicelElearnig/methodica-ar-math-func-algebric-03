@@ -1,4 +1,4 @@
-/* ═══════════════════ the catalogue contract — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ the catalogue contract — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. jsdom + harness.js: each component booted, its maps held against metadata/ and Kata's patterns.
 
    ids (component, items, unit) · SCREEN_TO_SUBCONTENT covers the part's range and names only catalogue items ·
@@ -17,7 +17,7 @@ const H = require('./harness');
 const R = H.makeReporter('verify-metadata');
 const { ok, eq } = R;
 const PATS = JSON.parse(fs.readFileSync(path.join(__dirname, 'kata-patterns.json'), 'utf8'));
-const PREFIX = 'https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/';
+const PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/';
 
 /* engine type -> catalogue types it may report as */
 const TYPES = { single: ['choice'], statement: ['matching'], dropdown: ['matching', 'performance', 'choice'], dnd: ['matching'], 'value-input': ['numeric'] };

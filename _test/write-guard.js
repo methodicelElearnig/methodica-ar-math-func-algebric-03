@@ -1,4 +1,4 @@
-/* ═══════════════════ write-guard + leave save — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ write-guard + leave save — methodica-ar-math-func-algebric-03 ═══════════════════
    Copied from methodica-science-materials-climate-02/_test/write-guard.js (2026-12-13); only the C4 sample screens
    change (01: S11 clip, S3 pictures, S6 YouTube; 02: S25 clip, S31 picture, S27 applet).
    NOT DEPLOYED. Dev tooling only.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =====================================================================
-   methodica-math-func-algebric-03 — prune unit-css/math.css of what can never apply.
+   methodica-ar-math-func-algebric-03 — prune unit-css/math.css of what can never apply.
    Copied from methodica-science-materials-climate-02/docs-and-tools/prune-css.js (2026-12-13), unchanged but for
    the file name (this unit's stylesheet is math.css). Climate-02's history: copied from methodica-science-materials-climate-01/docs-and-tools/prune-css.js (2026-12-12; the
    materials-uses-01 / temp-volume-01 / character-materials-02 line, with climate-01's dynHoles rule).

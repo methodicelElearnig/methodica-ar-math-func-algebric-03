@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-algebric-03 - platform glue: xAPI reporting (+ resume seams) on the math-from-math engine.
+   methodica-ar-math-func-algebric-03 - platform glue: xAPI reporting (+ resume seams) on the math-from-math engine.
 
    Written 2026-12-13 on methodica-science-materials-climate-02's 70-platform.js (the same platform files
    10 / 20 / 40 / 50 / 90, and the same engine family). What differs here:
@@ -315,7 +315,7 @@ function endComponentAtStop() {
   flushResumeSave();
 }
 
-function partResultKey() { return 'methodica_math_func_algebric_03_c' + currentPartSlug().slice(-2) + '_result'; }
+function partResultKey() { return 'methodica_ar_math_func_algebric_03_c' + currentPartSlug().slice(-2) + '_result'; }
 
 /* engine.js goTo() calls this instead of hopping when n leaves [PART_FIRST, PART_LAST]. Forward off the end
    screen = the learner's last click: report the component, disable the button, record the verdict, flush -
@@ -626,7 +626,7 @@ function onCustomState() { scheduleResumeSave(); }
 /* The hand-built screens' commitments, flushed at once (a gate earned): the cards turned, the clip ended, a
    guided pick, the hangman game ended. A carousel page arms the debounced save. The unit.js functions are
    wrapped here (they are global declarations, called by name from the markup and the entry hooks). */
-/* unit.js keeps "the S6 clip has ended" in sessionStorage ('fa3-vid-done'), which a NEW launch in the same tab
+/* unit.js keeps "the S6 clip has ended" in sessionStorage ('ar-fa3-vid-done'), which a NEW launch in the same tab
    inherits (another registration, even another learner on a shared machine). On a platform launch the state
    document alone decides (mc.vid); a local walkthrough keeps the producer's behaviour. */
 try { if (/[?&]registration=/.test(location.search) && typeof fa3VidDone !== 'undefined') fa3VidDone = false; } catch (e) {}

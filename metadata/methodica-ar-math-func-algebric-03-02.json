@@ -1,7 +1,7 @@
 {
-  "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/",
+  "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/",
   "title": "وقت التدرّب",
-  "learningUnitId": "methodica-math-func-algebric-03",
+  "learningUnitId": "methodica-ar-math-func-algebric-03",
   "componentPurpose": "practice",
   "isAssessment": false,
   "recommendedAfterFail": [],
@@ -22,14 +22,14 @@
   "updatedAt": "2026-12-28T13:43:00.000Z",
   "subContent": [
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-001/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-001/",
       "title": "قفص الجرو",
       "informationToBot": "שים לב: הפריט הזה מורכב מכמה מסכים, ואין לך דרך לדעת באיזה מסך הלומד נמצא כרגע. התיאור שלהלן מפרט את כל המסכים בפריט. כשהלומד שואל על הפריט, נסה להבין מדבריו באיזה מסך הוא נמצא. אם זה לא ברור, שאל אותו שאלת הבהרה קצרה (למשל \"מה כתוב לך על המסך עכשיו?\" או \"איזו שאלה מופיעה מולך?\"). אחרי שזיהית את המסך, היעזר בתיאור שלו כדי לעזור ללומד כמה שיותר.\n\nמטרת הפריט: תרגול: בניית פונקציה לשטח ריבוע וזיהוי המשתנה התלוי בה.\nמה התלמיד אמור להבין/לתרגל: שטח ריבוע שצלעו x הוא f(x) = x². המשתנה התלוי הוא שטח הכלוב - הערך שהפונקציה מחשבת; אורך הצלע x הוא הבלתי-תלוי.\nכיווני חשיבה ואסטרטגיות: סעיף א: שטח ריבוע = צלע כפול צלע. סעיף ב: המשתנה התלוי הוא תמיד מה שמושפע משינוי של המשתנה שבוחרים - הערך f(x).\nטעויות נפוצות: סעיף א: לבחור 4x (נוסחת ההיקף) או √x. סעיף ב: לבחור \"אורך צלע הכלוב\" (הבלתי-תלוי) או \"היקף הכלוב\" (לא מה שהפונקציה מחשבת).\nמידע נוסף: התרגול כולל 5 שאלות; כדי להתקדם צריך לענות נכון על 4 לפחות. שאלה 1 מתוך 5, שני סעיפים במסך גלילה אחד. רשימות נפתחות (סעיף א): 1 תפריטים. תפריט 1 (הפונקציה לחישוב שטח הכלוב): אפשרויות — f(x) = √x | f(x) = x² | f(x) = 4x | f(x) = x. נכונה: f(x) = x². 2 ניסיונות, רמז אחרי טעות: \"שימו לב לצורת הכלוב.\" רשימות נפתחות (סעיף ב): 1 תפריטים. תפריט 1 (המשתנה התלוי בפונקציה הוא): אפשרויות — אורך צלע הכלוב | שטח הכלוב | היקף הכלוב | צבע הפרווה של הכלב. נכונה: שטח הכלוב. 2 ניסיונות, רמז אחרי טעות: \"המשתנה התלוי הוא תמיד המשתנה שמושפע משינוי של המשתנה שאנחנו בוחרים.\"\nמפת המסכים:\nמסך 1 — מה כתוב: \"סיימנו את שלב הלימוד, נעבור לתרגול הראשון. נענה על 5 שאלות, צריך לענות נכון על 4 לפחות. סידרתי כפתור עזרה פה ושם, אבל קודם שווה לנסות לבד!\" מה הלומד עושה: לוחץ \"שנתחיל?\".\nמסך 2 — מסך גלילה: \"יסמין מצאה גור כלבים ובנתה לו בחצר גדר הסתגלות בצורת ריבוע. א. ידוע שאורך צלע אחת של הכלוב הוא x מטרים. הפונקציה לחישוב שטח הכלוב היא: [תפריט]\" ובהמשך הגלילה \"ב. השלימו: המשתנה התלוי בפונקציה הוא: [תפריט]\". מה הלומד עושה: בוחר בתפריטים ולוחץ \"בדיקה\".\nצילום מסך: לא צורף.\nשמות במסך הערבי: יסמין=ياسمين.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-001/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-001/q1",
           "questionType": "choice",
           "questionText": "وجدت ياسمين جروًا وبنت له في الساحة سياجًا للتأقلم على شكل مربّع. أ. معلوم أن طول ضلع واحد من القفص هو x أمتار. الدالة لحساب مساحة القفص هي:",
           "answers": [
@@ -43,7 +43,7 @@
           ]
         },
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-001/q2",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-001/q2",
           "questionType": "choice",
           "questionText": "وجدت ياسمين جروًا وبنت له قفصًا على شكل مربّع طول ضلعه x أمتار، ومساحته تُحسب بالدالة f(x) = x². ب. أكملوا: المتغيّر التابع في الدالة هو:",
           "answers": [
@@ -59,14 +59,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-002/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-002/",
       "title": "مشاهدات فيديو في شبكة التواصل",
       "informationToBot": "מטרת הפריט: תרגול: זיהוי המשתנה התלוי והבלתי-תלוי מתוך גרף.\nמה התלמיד אמור להבין/לתרגל: ככל שחולפים יותר ימים מספר הצפיות עולה: מספר הימים שחלפו - בלתי-תלוי, על ציר x; מספר הצפיות f(x) - תלוי, על ציר y.\nכיווני חשיבה ואסטרטגיות: לשאול מהו המשתנה שמשפיע ומהו המושפע; להיעזר בכלל: ציר x = בלתי-תלוי, ציר y = תלוי.\nטעויות נפוצות: להפוך בין הימים לצפיות - לחשוב שמספר הצפיות \"קובע\" כמה ימים עברו.\nמידע נוסף: התרגול כולל 5 שאלות; כדי להתקדם צריך לענות נכון על 4 לפחות. שאלה 2 מתוך 5; לכל היגד בוחרים \"תלוי\" או \"בלתי תלוי\"; ניסיון אחד, רמז זמין מההתחלה: \"מהו המשתנה שמשפיע, ומהו המשתנה שמושפע?\" נתוני הגרף: ציר x - \"ימים מפרסום הסרטון\" (0 עד 14), ציר y - \"מספר הצפיות\" (0 עד 250). מספר הצפיות בימים 1 עד 12: 7, 27, 57, 90, 121, 148, 170, 190, 195, 200, 201, 202 - עלייה מהירה ואחריה התייצבות. מסך אחד.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-002/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-002/q1",
           "questionType": "matching",
           "questionText": "الرسم البياني الذي أمامكم يصف عدد المشاهدات لفيديو معيّن نُشر في شبكة التواصل الاجتماعي (المحور x: أيام منذ نشر الفيديو، المحور y: عدد المشاهدات). أكملوا لكل جملة: تابع أو مستقل.",
           "answers": {
@@ -93,14 +93,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-003/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-003/",
       "title": "لعبة «الرجل المشنوق»",
       "informationToBot": "שים לב: הפריט הזה מורכב מכמה מסכים, ואין לך דרך לדעת באיזה מסך הלומד נמצא כרגע. התיאור שלהלן מפרט את כל המסכים בפריט. כשהלומד שואל על הפריט, נסה להבין מדבריו באיזה מסך הוא נמצא. אם זה לא ברור, שאל אותו שאלת הבהרה קצרה (למשל \"מה כתוב לך על המסך עכשיו?\" או \"איזו שאלה מופיעה מולך?\"). אחרי שזיהית את המסך, היעזר בתיאור שלו כדי לעזור ללומד כמה שיותר.\n\nמטרת הפריט: תרגול בהקשר של משחק: זיהוי מה תלוי במה במשחק \"איש תלוי\".\nמה התלמיד אמור להבין/לתרגל: במשחק כל שגיאה מוסיפה איבר לציור, ולכן מספר האיברים בציור של האיש התלוי תלוי בכמות השגיאות.\nכיווני חשיבה ואסטרטגיות: לשאול: מה גורמת שגיאה של השחקן? מה משתנה כשטועים?\nטעויות נפוצות: לבחור שמספר האותיות במילה תלוי בשגיאות, או שמספר האיברים תלוי במספר האותיות - המילה קבועה ואינה משתנה בגלל טעויות.\nמידע נוסף: התרגול כולל 5 שאלות; כדי להתקדם צריך לענות נכון על 4 לפחות. שאלה 3 מתוך 5; 3 אפשרויות, 2 ניסיונות, רמז אחרי טעות: \"מה גורמת שגיאה של השחקן?\"; יש כפתור תזכורת. במשחק (יישומון, לא מדווח ציון) מנחשים את הצירוף \"תחום הגדרה\" אות אחר אות, עד 6 שגיאות. בשאלה מוצג הציור של האיש התלוי של הלומד עצמו מהמשחק (למשל \"טעויות: 4 מתוך 6\").\nמפת המסכים:\nמסך 1 — מה כתוב: \"לוקחים הפסקה קצרה למשחק \"איש תלוי\", ואחריו מחכה לכם שאלה. מטרת המשחק: לגלות מילה באמצעות ניחוש אותיות. איך זה עובד? בכל תור בחרו אות אחת. הניחוש נכון? האות תופיע במקום הנכון במילה. הניחוש שגוי? לאיש התלוי יתווסף איבר, עד שתפסלו.\" מה הלומד עושה: משחק ביישומון (מקלדת אותיות) ולוחץ \"המשך\".\nמסך 2 — השאלה: \"במשחק \"איש תלוי\", מי מהמשפטים הבאים נכון?\" ליד ציור האיש התלוי מהמשחק ומונה הטעויות. מה הלומד עושה: בוחר משפט.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-003/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-003/q1",
           "questionType": "choice",
           "questionText": "في لعبة «الرجل المشنوق» يُكتشف حرف بعد حرف، وكل تخمين خاطئ يضيف عضوًا إلى رسم الرجل المشنوق. أيّ الجمل التالية صحيحة؟",
           "answers": [
@@ -115,14 +115,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-004/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-004/",
       "title": "كمية الماء ومحصول البرتقال في البستان",
       "informationToBot": "שים לב: הפריט הזה מורכב מכמה מסכים, ואין לך דרך לדעת באיזה מסך הלומד נמצא כרגע. התיאור שלהלן מפרט את כל המסכים בפריט. כשהלומד שואל על הפריט, נסה להבין מדבריו באיזה מסך הוא נמצא. אם זה לא ברור, שאל אותו שאלת הבהרה קצרה (למשל \"מה כתוב לך על המסך עכשיו?\" או \"איזו שאלה מופיעה מולך?\"). אחרי שזיהית את המסך, היעזר בתיאור שלו כדי לעזור ללומד כמה שיותר.\n\nמטרת הפריט: תרגול: זיהוי המשתנה התלוי והבלתי-תלוי בטבלת ערכים, וטיפ על סדר השורות בטבלה.\nמה התלמיד אמור להבין/לתרגל: כמות המים שמקבל העץ משפיעה על כמות היבול; החקלאי יכול לשנות את כמות המים כרצונו - בלתי-תלוי; כמות היבול מושפעת ממנה - תלוי. בטבלת ערכים נהוג לרשום בשורה הראשונה את המשתנה הבלתי-תלוי ובשורה השנייה את התלוי.\nכיווני חשיבה ואסטרטגיות: לשאול מה החקלאי יכול לשנות בעצמו ומה נקבע כתוצאה; להיעזר בסדר השורות בטבלה.\nטעויות נפוצות: להפוך בין המים ליבול; להתבלבל בגלל שהיבול לא עולה כל הזמן (עולה עד 240 ק\"ג ואז יורד) - הירידה לא משנה את התפקיד של המשתנים.\nמידע נוסף: התרגול כולל 5 שאלות; כדי להתקדם צריך לענות נכון על 4 לפחות. שאלה 4 מתוך 5; לכל היגד בוחרים \"תלוי\" או \"בלתי תלוי\"; ניסיון אחד, רמז זמין מההתחלה: \"מיהו לדעתכם המשתנה המשפיע על האחר?\"; יש כפתור תזכורת. נתוני הטבלה: כמות המים שקיבל העץ (קוב) במהלך השנה - 10, 15, 20, 25, 30, 35, 40; כמות יבול התפוזים (ק\"ג) במהלך השנה - 50, 80, 150, 240, 210, 180, 70 (בהתאמה). חלון \"הידעת?\": \"קוּבּ (קיצור של \"מטר מעוקב\", מ\"ק) הוא יחידת מידה לנפח השווה לנפח של קובייה שאורך כל צלע שלה הוא מטר אחד, וכן ל-1,000 ליטרים.\"\nמפת המסכים:\nמסך 1 — השאלה: \"חקלאי אסף נתונים מהפרדס במשך שנה שלמה וריכז אותם בטבלה הבאה:\" - הטבלה, תמונת עץ תפוזים וסל תפוזים, כפתור \"הידעת?\", ושני היגדים לבחירה תלוי / בלתי תלוי. מה הלומד עושה: בוחר לכל היגד ולוחץ \"בדיקה\".\nמסך 2 — טיפ: אותה טבלה (בשורה השנייה \"גובה יבול התפוזים\") וכיתוב \"קחו טיפ אליפות: בהצגת פונקציה בעזרת טבלת ערכים, נהוג לרשום: בשורה הראשונה את המשתנה הבלתי תלוי. בשורה השנייה את המשתנה התלוי.\" מה הלומד עושה: קורא ולוחץ \"המשך\".\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-004/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-004/q1",
           "questionType": "matching",
           "questionText": "جمع مزارع معطيات من البستان طوال سنة كاملة. كمية الماء التي حصلت عليها الشجرة (م³) خلال السنة: 10، 15، 20، 25، 30، 35، 40؛ كمية محصول البرتقال (كغم) خلال السنة: 50، 80، 150، 240، 210، 180، 70. أكملوا لكل جملة: تابع أو مستقل.",
           "answers": {
@@ -149,14 +149,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-005/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-005/",
       "title": "الرحلة بالقطار إلى سديروت",
       "informationToBot": "מטרת הפריט: תרגול: זיהוי המשתנים בסיפור ובניית הפונקציה לעלות הנסיעה הכוללת.\nמה התלמיד אמור להבין/לתרגל: מספר הילדים x הוא המשתנה המשפיע - בלתי-תלוי; מחיר הנסיעה תלוי בו - תלוי. העלות לילדים 7x, ועוד 14 ₪ למבוגר המלווה: g(x) = 7x + 14.\nכיווני חשיבה ואסטרטגיות: לשאול מי משפיע ומי מושפע; לבנות את הפונקציה: מחיר לילד · x + מחיר קבוע למבוגר.\nטעויות נפוצות: סעיף א: להפוך בין מספר הילדים למחיר. סעיף ב: להחליף בין מחיר ילד למחיר מבוגר (14x + 7), לשכוח את מחיר הילד (x + 14) או לשכוח את המבוגר.\nמידע נוסף: התרגול כולל 5 שאלות; כדי להתקדם צריך לענות נכון על 4 לפחות. שאלה 5 מתוך 5, שני סעיפים במסך גלילה אחד. סעיף א: גרירה - מחסן עם שני כרטיסים \"תלוי\", \"בלתי-תלוי\" לשני מקומות ריקים; ניסיון אחד, רמז זמין מההתחלה: \"מי המשתנה המשפיע? מי המשתנה המושפע?\" סעיף ב: 4 אפשרויות, 2 ניסיונות, בלי רמז. בראש המסך תמונה: מבט מחלון רכבת על רציף תחנת שדרות.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-005/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-005/q1",
           "questionType": "matching",
           "questionText": "مجموعة من الأولاد والبنات تسافر بالقطار من أسدود إلى مدينة سديروت، وينضمّ إليهم أحد الوالدين كمرافق. سعر رحلة كهذه 14 شاقلًا للبالغ و7 شواقل للولد. علينا أن نحسب التكلفة الإجمالية للرحلة مقابل x أولاد وبالغ واحد. أ. جرّوا وأكملوا:",
           "answers": {
@@ -181,7 +181,7 @@
           ]
         },
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/methodica-math-func-algebric-03-02-005/q2",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/methodica-ar-math-func-algebric-03-02-005/q2",
           "questionType": "choice",
           "questionText": "مجموعة من الأولاد والبنات تسافر بالقطار من أسدود إلى مدينة سديروت، وينضمّ إليهم أحد الوالدين كمرافق. سعر رحلة كهذه 14 شاقلًا للبالغ و7 شواقل للولد. علينا أن نحسب التكلفة الإجمالية للرحلة مقابل x أولاد وبالغ واحد. ب. الدالة الملائمة لحساب التكلفة الإجمالية للرحلة هي:",
           "answers": [

@@ -1,11 +1,11 @@
 {
-  "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/",
+  "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/",
   "title": "وقت التدرّب 2",
-  "learningUnitId": "methodica-math-func-algebric-03",
+  "learningUnitId": "methodica-ar-math-func-algebric-03",
   "componentPurpose": "practice",
   "isAssessment": false,
   "recommendedAfterFail": [
-    "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-02/"
+    "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-02/"
   ],
   "isRequired": false,
   "relativeDifficulty": 2,
@@ -24,14 +24,14 @@
   "updatedAt": "2026-12-28T13:43:00.000Z",
   "subContent": [
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-001/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-001/",
       "title": "أجر لمى",
       "informationToBot": "שים לב: הפריט הזה מורכב מכמה מסכים, ואין לך דרך לדעת באיזה מסך הלומד נמצא כרגע. התיאור שלהלן מפרט את כל המסכים בפריט. כשהלומד שואל על הפריט, נסה להבין מדבריו באיזה מסך הוא נמצא. אם זה לא ברור, שאל אותו שאלת הבהרה קצרה (למשל \"מה כתוב לך על המסך עכשיו?\" או \"איזו שאלה מופיעה מולך?\"). אחרי שזיהית את המסך, היעזר בתיאור שלו כדי לעזור ללומד כמה שיותר.\n\nמטרת הפריט: תרגול בסיסי: זיהוי מה תלוי במה במשפט מילולי.\nמה התלמיד אמור להבין/לתרגל: לאה אומרת שאם תעבוד יותר שעות השכר שלה יהיה גבוה יותר: מספר שעות העבודה הוא המשתנה המשפיע, וגובה השכר תלוי בו.\nכיווני חשיבה ואסטרטגיות: לתרגם את המשפט לחץ: \"יותר שעות > שכר גבוה יותר\" - מה שבתחילת החץ משפיע, מה שבסופו מושפע.\nטעויות נפוצות: לבחור שהשכר משפיע על מספר השעות (הפוך), או שאין קשר בין השעות לשכר.\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. שאלה 1 מתוך 4; 3 אפשרויות, 2 ניסיונות, רמז זמין מההתחלה: \"מבין שני המשתנים בשאלה, מיהו המשתנה המשפיע?\"; יש כפתור תזכורת.\nמפת המסכים:\nמסך 1 — מה כתוב: \"אין כמו תרגול לחיזוק הלמידה. 4 שאלות וכבר בהתחלה יש רמז! ענו נכון על 3 שאלות ומעלה כדי להתקדם\". הדמות: \"ההצלחה תלויה רק בכם! וגם בכמה ישנתם אתמול בלילה...\". מה הלומד עושה: לוחץ \"שנתחיל?\".\nמסך 2 — השאלה: \"לאה אומרת - \"אם אעבוד יותר שעות השכר שלי יהיה גבוה יותר\". בשאלה זו יש לנו שני משתנים: מספר שעות העבודה של לאה. השכר שלאה מרוויחה. מה נכון להגיד?\" מה הלומד עושה: בוחר תשובה.\nצילום מסך: לא צורף.\nשמות במסך הערבי: לאה=لمى.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-001/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-001/q1",
           "questionType": "choice",
           "questionText": "لمى تقول: \"إذا عملتُ ساعات أكثر فسيكون أجري أعلى\". لدينا في هذا السؤال متغيّران: عدد ساعات عمل لمى؛ الأجر الذي تكسبه لمى. ما الصحيح أن نقول؟",
           "answers": [
@@ -46,14 +46,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-002/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-002/",
       "title": "طلبية بيتزا مع توصيل",
       "informationToBot": "מטרת הפריט: תרגול בסיסי: זיהוי המשתנה הבלתי-תלוי בסיפור שיש בו גם גודל קבוע.\nמה התלמיד אמור להבין/לתרגל: מספר הפיצות נמצא בשליטת החברים - המשתנה הבלתי-תלוי; המחיר הכולל מושפע ממנו - התלוי; מחיר המשלוח (15 ₪) קבוע ואינו משתנה; מספר החברים לא מוזכר בסיפור.\nכיווני חשיבה ואסטרטגיות: לסנן: מה קבוע (לא משתנה בכלל), מה לא קשור לחישוב, ומה החברים יכולים לקבוע בעצמם.\nטעויות נפוצות: לבחור את מחיר המשלוח (גודל קבוע, לא משתנה), את המחיר הכולל (התלוי), או את מספר החברים (לא מופיע בחישוב).\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. שאלה 2 מתוך 4; 4 אפשרויות, 2 ניסיונות, רמז זמין מההתחלה: \"איזה משתנה החברים יכולים לקבוע ואינו תלוי במשתנים האחרים?\"; יש כפתור תזכורת. תמונה: ידיים שולפות משולשי פיצה ממגש. מסך אחד.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-002/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-002/q1",
           "questionType": "choice",
           "questionText": "سعر بيتزا واحدة دون إضافات هو 25 شاقلًا. سعر التوصيل هو 15 شاقلًا. مجموعة من الأصدقاء والصديقات تطلب عدة بيتزات مع توصيل وتدفع ثمنها دفعة واحدة. ما هو المتغيّر المستقل في القصة؟",
           "answers": [
@@ -69,14 +69,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-003/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-003/",
       "title": "سيارة بسرعة ثابتة 80 كم/س",
       "informationToBot": "מטרת הפריט: תרגול בסיסי: זיהוי המשתנים בפונקציה f(x) = 80x, והתאמתם לצירי הגרף.\nמה התלמיד אמור להבין/לתרגל: המהירות קבועה (80 קמ\"ש); הנהג מחליט כמה זמן ייסע - זמן הנסיעה בלתי-תלוי; המרחק תלוי בזמן שעבר - תלוי. על ציר ה-x מופיע תמיד המשתנה הבלתי-תלוי ועל ציר ה-y התלוי.\nכיווני חשיבה ואסטרטגיות: לשאול איזה משתנה נמצא בשליטת הנהג; בגרף - לחבר בין שם הציר (זמן הנסיעה בשעות / מרחק בק\"מ) לתפקיד המשתנה.\nטעויות נפוצות: להפוך בין זמן למרחק; לשבץ \"תלוי\" ליד ציר x.\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. שאלה 3 מתוך 4, שני סעיפים במסך גלילה אחד; כל סעיף - ניסיון אחד. סעיף א: לכל היגד בוחרים \"תלוי\" או \"בלתי תלוי\"; רמז זמין מההתחלה: \"איזה משתנה נמצא בשליטתו של הנהג?\" סעיף ב: גרירה - מחסן עם הכרטיסים \"תלוי\", \"בלתי-תלוי\"; בלי רמז. נתוני הגרף: הגרף של f(x) = 80x - ישר שעולה מהראשית ועובר דרך (1, 80), (2, 160) ו-(3, 240); ציר x: \"זמן הנסיעה בשעות\" (0 עד 6), ציר y: \"מרחק בק\"מ\" (0 עד 300). תמונה: מכונית אפורה נוסעת בכביש. מסך אחד (גלילה).\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-003/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-003/q1",
           "questionType": "matching",
           "questionText": "سيارة تسير بسرعة ثابتة مقدارها 80 كم/س. الدالة f(x) = 80x تصف المسافة التي تقطعها السيارة بعد x ساعات. أ. أكملوا:",
           "answers": {
@@ -101,7 +101,7 @@
           ]
         },
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-003/q2",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-003/q2",
           "questionType": "matching",
           "questionText": "الرسم البياني يصف الدالة f(x) = 80x (المحور x: زمن السفر بالساعات، المحور y: المسافة بالكيلومترات). ب. تأمّلوا الرسم البياني، وبعد ذلك جرّوا وأكملوا:",
           "answers": {
@@ -128,14 +128,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-004/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-004/",
       "title": "محيط المستطيل",
       "informationToBot": "מטרת הפריט: תרגול בסיסי: זיהוי תפקיד המשתנה a בחישוב היקף מלבן.\nמה התלמיד אמור להבין/לתרגל: אורכי צלעות המלבן הם a ו-a+10; שינוי של a משנה את ההיקף P, ולכן a הוא המשתנה הבלתי-תלוי וההיקף הוא התלוי.\nכיווני חשיבה ואסטרטגיות: לשאול: האם a משפיע על ההיקף או מושפע ממנו?\nטעויות נפוצות: לבחור \"תלוי\" - לחשוב שאורך הצלע נקבע לפי ההיקף.\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. שאלה 4 מתוך 4; רשימות נפתחות (שאלה): 1 תפריטים. תפריט 1 (המשתנה a הוא המשתנה ה): אפשרויות — תלוי | בלתי תלוי. נכונה: בלתי תלוי. ניסיון אחד, רמז זמין מההתחלה: \"האם a משפיע על ההיקף או מושפע מההיקף?\"; יש כפתור תזכורת. נתוני הסרטוט: מלבן שאורך הצלע העליונה שלו a+10 ואורך הצלע הצדדית a (אפשר להגדיל את הסרטוט). מסך אחד.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-004/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-004/q1",
           "questionType": "choice",
           "questionText": "أمامكم رسم لمستطيل أطوال أضلاعه a+10 وa. نريد حساب محيط المستطيل (P). أكملوا: المتغيّر a هو المتغيّر: ___ في حساب محيط المستطيل.",
           "answers": [
@@ -149,14 +149,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-005/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-005/",
       "title": "مساحة مستطيل طول ضلعه 11 مترًا",
       "informationToBot": "שים לב: הפריט הזה מורכב מכמה מסכים, ואין לך דרך לדעת באיזה מסך הלומד נמצא כרגע. התיאור שלהלן מפרט את כל המסכים בפריט. כשהלומד שואל על הפריט, נסה להבין מדבריו באיזה מסך הוא נמצא. אם זה לא ברור, שאל אותו שאלת הבהרה קצרה (למשל \"מה כתוב לך על המסך עכשיו?\" או \"איזו שאלה מופיעה מולך?\"). אחרי שזיהית את המסך, היעזר בתיאור שלו כדי לעזור ללומד כמה שיותר.\n\nמטרת הפריט: תרגול (קושי גבוה יותר): זיהוי המשתנה הבלתי-תלוי כשיש בבעיה גם גודל קבוע, וסדר השורות בטבלת ערכים.\nמה התלמיד אמור להבין/לתרגל: צלע אחת קבועה (11 מ') ואינה משתנה; הצלע x נבחרת ומשפיעה על השטח - המשתנה הבלתי-תלוי; השטח h(x) = 11x הוא התלוי. בטבלת ערכים: בשורה הראשונה ערכי x (בלתי-תלוי), בשורה השנייה ערכי h(x) (תלוי).\nכיווני חשיבה ואסטרטגיות: להבחין בין גודל קבוע לבין משתנה; בטבלה - השורה הראשונה תמיד x.\nטעויות נפוצות: לבחור את הצלע של 11 מ' (גודל קבוע) או את שטח המלבן (התלוי) כבלתי-תלוי; להפוך בין השורות בטבלה.\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. תרגיל 1 מתוך 2 בחלק השני, שני סעיפים במסך גלילה אחד. סעיף א: 3 אפשרויות, 2 ניסיונות, רמז אחרי טעות: \"מי המשתנה שאינו תלוי במשתנים האחרים?\" סעיף ב: לכל היגד בוחרים \"תלוי\" או \"בלתי תלוי\"; ניסיון אחד, בלי רמז. נתוני הסרטוט: מלבן שאורכי צלעותיו x מ' ו-11 מ'. נתוני הטבלה: x - אורך צלע המלבן במטרים: 2, 4, 5, 10; h(x) - שטח המלבן במ\"ר: 22, 44, 55, 110.\nמפת המסכים:\nמסך 1 — מה כתוב: \"יופי של עבודה! הנה עוד 2 תרגילים ברמת קושי גבוהה יותר\". הדמות: \"הקשה של הלחם זה החלק האהוב עליי!\" מה הלומד עושה: לוחץ \"שנתחיל?\".\nמסך 2 — מסך גלילה: \"נתון מלבן שאורך צלעותיו כמסומן בסרטוט. הפונקציה המתאימה לחישוב שטח המלבן היא h(x) = 11x. לפניכם הצגה של הפונקציה בטבלת ערכים:\" - סרטוט, טבלה, סעיף א (בחירה) ובהמשך הגלילה סעיף ב (השלימו - תלוי / בלתי תלוי לכל שורה). מה הלומד עושה: עונה על שני הסעיפים.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-005/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-005/q1",
           "questionType": "choice",
           "questionText": "مُعطى مستطيل طولا ضلعيه x م و11 م. الدالة الملائمة لحساب مساحة المستطيل هي h(x) = 11x. ما هو المتغيّر المستقل في السؤال؟",
           "answers": [
@@ -169,7 +169,7 @@
           ]
         },
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-005/q2",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-005/q2",
           "questionType": "matching",
           "questionText": "الدالة h(x) = 11x معروضة في جدول قيم: الصف الأول - x، طول ضلع المستطيل بالمتر: 2، 4، 5، 10؛ الصف الثاني - h(x)، مساحة المستطيل بالمتر المربّع: 22، 44، 55، 110. أكملوا:",
           "answers": {
@@ -196,14 +196,14 @@
       ]
     },
     {
-      "id": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-006/",
+      "id": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-006/",
       "title": "ملء الجاكوزي",
       "informationToBot": "מטרת הפריט: תרגול (קושי גבוה יותר): זיהוי התלות בין כמות המים בג'קוזי לזמן שעבר.\nמה התלמיד אמור להבין/לתרגל: המשתמש בג'קוזי שולט בזמן שעובר (מרגע פתיחת הברז) - משתנה בלתי-תלוי; כמות המים תלויה בזמן שהברז פתוח - משתנה תלוי.\nכיווני חשיבה ואסטרטגיות: לשאול מה המשתנה המשפיע ומה המושפע; f(x) מחשבת את כמות המים לפי x דקות, ולכן כמות המים היא הערך התלוי.\nטעויות נפוצות: לבחור \"בלתי תלויה\" - לחשוב שהזמן תלוי בכמות המים כי הברז נסגר כשהג'קוזי מתמלא.\nמידע נוסף: התרגול הבסיסי: 4 שאלות (צריך לענות נכון על 3 ומעלה כדי להתקדם), ואחריהן עוד 2 תרגילים ברמת קושי גבוהה יותר. תרגיל 2 מתוך 2 בחלק השני; רשימות נפתחות (שתי רשימות שונות): 2 תפריטים. תפריט 1 (כמות המים המוזרמת לג'קוזי ___ בזמן שעבר): אפשרויות — תלויה | בלתי תלויה. נכונה: תלויה. תפריט 2 (כמות המים בג'קוזי היא המשתנה ה___): אפשרויות — תלוי | בלתי תלוי. נכונה: תלוי. ניסיון אחד, רמז זמין מההתחלה: \"מה המשתנה המשפיע ומה המושפע?\". תמונה: ג'קוזי מלא מים במרפסת עץ. מסך אחד.\nצילום מסך: לא צורף.",
       "contentType": "practice",
       "mediaFormat": "interactive-content",
       "questions": [
         {
-          "questionId": "https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/methodica-math-func-algebric-03-03/methodica-math-func-algebric-03-03-006/q1",
+          "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/methodica-ar-math-func-algebric-03-03/methodica-ar-math-func-algebric-03-03-006/q1",
           "questionType": "performance",
           "questionText": "صنبور يملأ جاكوزي بوتيرة ثابتة. يمتلئ الجاكوزي تمامًا بعد 20 دقيقة، وبعد ذلك يُغلق الصنبور. x: الزمن الذي مرّ بالدقائق منذ لحظة فتح الصنبور. f(x): دالة تحسب كمية الماء في الجاكوزي بعد x دقائق. أكملوا: كمية الماء المتدفّقة إلى الجاكوزي ___ تعتمد على الزمن الذي مرّ، ولذلك يمكن القول إن كمية الماء في الجاكوزي هي المتغيّر ___.",
           "answers": null,

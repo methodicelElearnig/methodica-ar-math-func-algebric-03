@@ -1,6 +1,6 @@
 """kata-patch-question.py — change ONE question's correctAnswers in Kata, the way approved item changes go (one item PATCH
 carrying the item's full question list as Kata has it, only the target changed). Written 2026-12-13 for
-methodica-math-func-algebric-03 05-002 q1 on QA/2026-11-12_ratio-05-kata-performance/tools/kata_send.py.
+methodica-ar-math-func-algebric-03 05-002 q1 on QA/2026-11-12_ratio-05-kata-performance/tools/kata_send.py.
 
     python -I docs-and-tools/kata-patch-question.py <componentSlug> <itemSuffix> <qKey> '<json correctAnswers>' [--dry]
 
@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 args = [a for a in sys.argv[1:] if a != '--dry']; dry = '--dry' in sys.argv
 comp_slug, item_suffix, qkey, new_ca = args[0], args[1], args[2], json.loads(args[3])
 KEY = os.environ['KATA_API_KEY'].strip(); BASE = 'https://kata.cet.ac.il/api/v1'
-PREFIX = 'https://lomdot.education.gov.il/metodica/720active/math/func-algebric/03/'
+PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/func-algebric/03/'
 ck = PREFIX + comp_slug + '/'; ik = PREFIX + comp_slug + '/' + comp_slug + '-' + item_suffix + '/'
 F = ['questionId', 'questionType', 'questionText', 'answers', 'correctAnswers']
 

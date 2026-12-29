@@ -1,4 +1,4 @@
-// NOT DEPLOYED. methodica-math-func-algebric-03: copied from methodica-science-materials-climate-02 (2026-12-13), unchanged. Climate-02: copied from methodica-science-materials-climate-01 (2026-12-12; materials-uses-01 / temp-volume-01 / character-materials-02's / liquid-uses-01's). Dev tooling only. A copy of Tools/kata-rounds/live-round.mjs (2026-11-11) with three additions for
+// NOT DEPLOYED. methodica-ar-math-func-algebric-03: copied from methodica-science-materials-climate-02 (2026-12-13), unchanged. Climate-02: copied from methodica-science-materials-climate-01 (2026-12-12; materials-uses-01 / temp-volume-01 / character-materials-02's / liquid-uses-01's). Dev tooling only. A copy of Tools/kata-rounds/live-round.mjs (2026-11-11) with three additions for
 // the probes it cannot run: the step `@open <suffix>` (relaunch the link with a suffix, e.g. `@open &resetState`),
 // the header `# net slow4g` (Chrome's Slow 4G preset, cache off), `# expect none` (no completed expected), and a
 // timing note per launch (library, first media, cover drop).

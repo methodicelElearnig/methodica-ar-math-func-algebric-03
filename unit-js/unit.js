@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-math-func-algebric-03 - unit behaviour (יעד 22.3, MATH), kickoff 22.11.26.
+   methodica-ar-math-func-algebric-03 - unit behaviour (יעד 22.3, MATH), kickoff 22.11.26.
    Built from MATH only ([[math-from-math]]): central-tendency-01's math engine (read-visual-rep-02 quiz-engine /
    motion / report-modal + intro-func-03 engine.js) and its generic helpers (bubbles, gestures, staging), lifted
    verbatim with their rv2 / p3 names so the lifted CSS hooks match; read-visual-rep-02's carousel + read / video
@@ -947,7 +947,7 @@ function fa3StageEnter(sec) {
    answers (offline, blocked) it opens after 8 s so no learner is ever stuck. Leaving the screen stops the clip.
    S11: חזרה after the VIDEO path returns to the selection screen (S5); after the reading path, to the last carousel page. */
 let fa3Path = null, fa3VidDone = false, fa3S7From = 5;
-try { fa3VidDone = sessionStorage.getItem('fa3-vid-done') === '1'; } catch (e) {}
+try { fa3VidDone = sessionStorage.getItem('ar-fa3-vid-done') === '1'; } catch (e) {}
 function fa3S11Back() { goTo(fa3Path === 6 ? 5 : 10); }
 function fa3YtPost(f, msg) { try { f.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (e) {} }
 function fa3YtListen(f) {
@@ -960,7 +960,7 @@ function fa3YtListen(f) {
 }
 function fa3VidOpen() {
   fa3VidDone = true;
-  try { sessionStorage.setItem('fa3-vid-done', '1'); } catch (e) {}
+  try { sessionStorage.setItem('ar-fa3-vid-done', '1'); } catch (e) {}
   const b = document.getElementById('s6-continue');
   if (b) b.disabled = false;
 }

@@ -1,4 +1,4 @@
-/* ═══════════════════ shared jsdom harness for methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ shared jsdom harness for methodica-ar-math-func-algebric-03 ═══════════════════
    Copied from methodica-science-materials-climate-02/_test/harness.js (2026-12-13): only the unit and the ranges change.
    NOT DEPLOYED. Dev tooling only. Used by every suite in this folder that boots a page.
    Copied from methodica-science-materials-climate-01/_test/harness.js (2026-12-12; the materials-uses-01 /
@@ -23,7 +23,7 @@ const { JSDOM } = jsdom;
 
 /* argv[2] belongs to the suites (a component filter), so the root is this folder's parent, always */
 const BASE = path.join(__dirname, '..');
-const UNIT = 'methodica-math-func-algebric-03';
+const UNIT = 'methodica-ar-math-func-algebric-03';
 const COMPONENTS = ['01', '02', '03', '04', '05', '06', '07'];
 const PART_DIR = c => UNIT + '-' + c;
 const RANGE = { '01': [0, 23], '02': [24, 31], '03': [32, 39], '04': [40, 42], '05': [43, 51], '06': [52, 56], '07': [57, 59] };

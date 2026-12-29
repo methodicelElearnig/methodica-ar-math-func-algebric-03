@@ -1,4 +1,4 @@
-/* ═══════════════════ the scripted learner — methodica-math-func-algebric-03 ═══════════════════
+/* ═══════════════════ the scripted learner — methodica-ar-math-func-algebric-03 ═══════════════════
    NOT DEPLOYED. Evaluated INSIDE a booted page (harness.js b.exec(DRIVE)). Written 2026-12-13 for this unit's
    rv2 engine (single, statement, dropdown, dnd, value-input) on the pattern of materials-climate-02's drive.js.
 
