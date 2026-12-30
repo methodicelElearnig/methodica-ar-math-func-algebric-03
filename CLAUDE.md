@@ -41,6 +41,8 @@ Ranges: 01 = 0-23, 02 = 24-31, 03 = 32-39, 04 = 40-42, 05 = 43-51, 06 = 52-56, 0
 - **Cache:** one `?v=` on every tag and on `XAPI_METADATA_FILE`; move all together. After the first upload a changed
   picture, clip or sound gets a new name.
 - **Suites:** `COMPS=01` (verify-arabic, walk-media), `verify-report.js 01`, `SHARD=0/6` (mutations, one repo copy per shard).
+- **Arabic records:** `KATA-REGISTRATION-AR.md`, `LIVE-VERIFICATION-2026-12-30.md`; live rounds: `_test/kata-rounds/`
+  (a re-run needs a new day, see `make-rounds.js`).
 - `KATA-REGISTRATION.md`, `LIVE-VERIFICATION-2026-12-13.md`, `REPORTING-RESUME.md`, `OPTIMIZATION-*.md`, `reencode-*` are the
   Hebrew unit's records, kept for the design notes.
 

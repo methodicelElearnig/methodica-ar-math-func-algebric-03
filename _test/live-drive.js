@@ -3,12 +3,14 @@
    drive.js (jsdom, goTo), it moves on ONLY through each screen's own forward control, so every real gate of the
    page is in the way exactly as for a learner:
      S1 the station · S3 every card turned · S5 a path card + המשך · S6 the clip's end (fa3VidOpen, what the player's
-     ENDED event calls) · S8 every carousel page · S12-S20 the guided picks · S27 the hangman game's end (the message
-     the applet posts) · the scroll screens' embedded questions · the engine questions' צדקתי? / המשך.
+     ENDED event calls) · S8 every carousel page · S12-S20 the guided picks · S27 the hangman game, played on its own
+     keyboard · the scroll screens' embedded questions · the engine questions' צדקתי? / המשך.
 
      await __live.walk(plans, opts)   plans[n] = 'R' / 'W' per attempt (default 'R'); opts.path 'read' | 'video';
                                       opts.until = stop on that screen before doing it. Returns the screen it ends on.
      __live.ans(n, right)             one submit of question n
+     __live.arabic(n) / reverse(n)    typed Arabic-Indic digits / drag and drop filled from the last box to the first
+     __live.look()                    what the active screen shows
 */
 (function () {
   var L = window.__live = {};
@@ -57,6 +59,33 @@
     var bs = Array.prototype.slice.call(document.querySelectorAll('.screen.active .btn-continue'));
     return bs.find(visible) || bs[0];
   };
+  /* the real game: one wrong letter, then every letter of the two hidden words, clicked on its own keyboard */
+  L.hangman = async function () {
+    var keys = [];
+    for (var i = 0; i < 80 && !keys.length; i++) { var f = document.querySelector('#s27 iframe'), d = f && f.contentDocument; keys = d ? d.querySelectorAll('.key') : []; await sleep(150); }
+    var click = function (ch) { Array.prototype.forEach.call(keys, function (k) { if (k.dataset.k === ch && !k.disabled) k.click(); }); };
+    for (var ch of '\u0632\u0645\u062c\u0627\u0644\u062a\u0639\u0631\u064a\u0641') { click(ch); await sleep(150); }
+  };
+  var ar = function (s) { return String(s).replace(/[0-9]/g, function (d) { return String.fromCharCode(0x660 + +d); }).replace('.', '\u066b'); };
+  /* the right value typed in Arabic-Indic digits, then checked */
+  L.arabic = function (n) {
+    document.querySelectorAll('#q' + n + ' .vi-input').forEach(function (inp, i) { inp.value = ar(Q(n).correctInputs[i]); inp.dispatchEvent(new Event('input', { bubbles: true })); });
+    quizInputChange(n); document.getElementById('q' + n + '-check').click();
+  };
+  /* drag and drop, the right cards placed from the last box to the first, then checked */
+  L.reverse = function (n) {
+    Q(n).zones.map(function (z, i) { return [z.correct, i]; }).reverse().forEach(function (a) { quizDndPick(n, a[0]); quizDndDrop(n, a[1]); });
+    document.getElementById('q' + n + '-check').click();
+  };
+  /* what the active screen shows (compared across a reload) */
+  L.look = function () {
+    var o = [currentScreen];
+    document.querySelectorAll('.screen.active .scq-opt, .screen.active .stmt-pill, .screen.active .dd-select, .screen.active .vi-input, .screen.active .quiz-feedbox, .screen.active .btn-continue').forEach(function (e) {
+      o.push([e.className.replace(/ ?(anim|enter|reveal|is-in|hint)[\w-]*/g, ''), e.value || '', e.textContent.trim().slice(0, 60), !!e.disabled].join('|'));
+    });
+    return o.join('\n');
+  };
+  L.sleep = sleep;
   L.screen = async function (plans, opts) {
     var n = currentScreen;
     if (n === 3) document.querySelectorAll('#s3 .frc-card').forEach(function (c) { if (!mcFlipState.flipped[c.dataset.index]) mcFlip(c); });
@@ -67,7 +96,7 @@
       var cfg = GUIDED.find(function (g) { return g.screen === n; });
       if (cfg && cfg.q) guidedAnswer(n, document.querySelector('#g' + n + ' .gc-opt[data-idx="' + cfg.q.correct + '"]'));
     }
-    if (n === 27 && !window.lomdaState.hangmanDone) { window.postMessage({ type: 'fa3-hangman-state', wrong: 2 }, '*'); window.postMessage({ type: 'fa3-hangman', done: true }, '*'); await sleep(200); }
+    if (n === 27 && !window.lomdaState.hangmanDone) await L.hangman();
     var q = Q(n);
     if (q && q.embedIn === undefined && document.getElementById('q' + n)) await solve(n, plans[n]);
     var emb = QUESTIONS.filter(function (x) { return x.embedIn === n; });
