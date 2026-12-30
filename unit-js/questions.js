@@ -101,7 +101,7 @@ const QUESTIONS = [
       <p class="rv2-gap">إذا احتاجت رهف إلى 14 دقيقة ركوب كي تستلم طردًا، فكم ستكلّف رحلتها؟</p>`,
     sentence: ['', ' ₪.'],
     blanks: [{ pool: ['7', '10', '14'], correct: '10' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026122901ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123001ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -122,7 +122,7 @@ const QUESTIONS = [
       <p>الدالة التي تحسب تكلفة رحلة رهف مقابل ${eq('x')} دقائق سفر:<br>${FX}</p>`,
     sentence: ['<span class="fa3-dd-line">ما هو المتغيّر <strong>المستقل</strong>? ', '</span><br><span class="fa3-dd-line">ما هو المتغيّر <strong>التابع</strong>? ', '</span>'],
     blanks: [{ pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'زمن الرحلة' }, { pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'تكلفة الرحلة' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026122901ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123001ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -752,7 +752,7 @@ const PK_FX = eq('f(x) = 0.5x + 3');
 const S53_FB = `<p>سعر الرحلة يتكوّن من رسوم الاستخدام بمبلغ 3 شواقل<br>بالإضافة إلى 0.5 شاقل للدقيقة، أي ${eq('0.5x')} شاقل.<br>السعر النهائي يُحسب بواسطة الدالة ${PK_FX}.</p>`;
 const S54_FB = `<p>سعر الرحلة ${eq('f(x)')} هو المتغيّر <strong>التابع</strong>، وزمن الرحلة ${eq('x')}<br>هو المتغيّر <strong>المستقل</strong>.</p>`;
 const S55_FB = `<p><strong>المحور x</strong> يمثّل زمن الرحلة بالدقائق، وهو المتغيّر<br>المستقل.</p><p><strong>المحور y</strong> يمثّل سعر الرحلة بالشواقل، وهو المتغيّر<br>التابع.</p>`;
-const S56_FB = `<p>المتغيّر المستقل (${eq('g(x)')}) في الدالة ${eq('x')} يمثّل<br><strong>سعر الرحلة</strong>، والمتغيّر التابع ${eq('g(x)')} هو<br><strong>زمن الركوب.</strong></p>`;
+const S56_FB = `<p>في الدالة ${eq('g(x)')}، المتغيّر المستقل (${eq('x')}) يمثّل<br><strong>سعر الرحلة</strong>، والمتغيّر التابع ${eq('g(x)')} هو<br><strong>زمن الركوب.</strong></p>`;
 
 QUESTIONS.push(
   /* ═══ screen 53 · deck 80 · SingleChoiceQuestion · peak א ═══ key f(x) = 0.5x + 3 (green ring + the correct popup). */
