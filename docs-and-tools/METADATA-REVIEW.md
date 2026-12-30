@@ -12,4 +12,7 @@ Supplied set: 9 files of 28.12.2026, committed exactly as supplied (`a4a1f65`).
 Different from the supplied set: component 05 `estimatedTimeInMinutes` 10, as in Kata (user's decision, 29.12.2026; supplied 22);
 the ids; the two pattern fields.
 
-Bot instructions against the running unit: open points wait for the user's decision; nothing was changed.
+Bot instructions: 14 points that did not match the running unit were fixed (user's decision, 30.12.2026), in items 01-003, 004,
+005, 007, 008, 02-001, 003, 004, 005, 05-002, 003 and 06-001. Only `informationToBot` changed. The Kata read-back must equal these.
+
+Open, for Nimrod: S39 (03-006 question 1), the first sentence gives its answer away.
