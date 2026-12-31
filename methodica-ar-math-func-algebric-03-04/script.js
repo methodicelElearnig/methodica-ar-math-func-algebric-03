@@ -14,7 +14,7 @@ var COMPONENT_ID = 4;
 
 var XAPI_COMP_SLUG     = 'methodica-ar-math-func-algebric-03-04';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-ar-math-func-algebric-03-04.json?v=2026123001ar';
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-math-func-algebric-03-04.json?v=2026123101ar';
 
 /* ═══════════════════ the catalogue map (metadata/methodica-ar-math-func-algebric-03-04.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never const/let.

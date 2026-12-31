@@ -101,7 +101,7 @@ const QUESTIONS = [
       <p class="rv2-gap">إذا احتاجت رهف إلى 14 دقيقة ركوب كي تستلم طردًا، فكم ستكلّف رحلتها؟</p>`,
     sentence: ['', ' ₪.'],
     blanks: [{ pool: ['7', '10', '14'], correct: '10' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123001ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123101ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -122,7 +122,7 @@ const QUESTIONS = [
       <p>الدالة التي تحسب تكلفة رحلة رهف مقابل ${eq('x')} دقائق سفر:<br>${FX}</p>`,
     sentence: ['<span class="fa3-dd-line">ما هو المتغيّر <strong>المستقل</strong>? ', '</span><br><span class="fa3-dd-line">ما هو المتغيّر <strong>التابع</strong>? ', '</span>'],
     blanks: [{ pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'زمن الرحلة' }, { pool: ['زمن الرحلة', 'تكلفة الرحلة'], correct: 'تكلفة الرحلة' }],
-    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123001ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
+    content: `<div class="fa3-applet" data-persist>${appletEmbed('../unit-assets/applets/rental-station.html?v=2026123101ar', 'تطبيق: محطة تأجير دراجات كهربائية. جرّوا زمن الرحلة وشاهدوا التكلفة', { w: 340, h: 530, boxW: 330, boxH: 514 })}</div>`,
     maxAttempts: 1,
     hintPolicy: 'none',
     fb: {
@@ -543,8 +543,8 @@ QUESTIONS.push(
     screen: 39, step: C03B(2), type: 'dropdown',
     stem: `<p>صنبور يملأ جاكوزي بوتيرة ثابتة.<br>يمتلئ الجاكوزي تمامًا بعد 20 دقيقة، وبعد ذلك يُغلق الصنبور.<br>x: الزمن الذي مرّ بالدقائق منذ لحظة فتح الصنبور.<br>${eq('f(x)')}: دالة تحسب كمية الماء في الجاكوزي بعد x دقائق.</p>
       <p class="rv2-gap"><strong>أكملوا:</strong></p>`,
-    sentence: ['<span class="fa3-dd-line">كمية الماء المتدفّقة إلى الجاكوزي ', ' تعتمد على الزمن الذي مرّ،</span><br><span class="fa3-dd-line">ولذلك يمكن القول إن كمية الماء في الجاكوزي هي المتغيّر ', '.</span>'],
-    blanks: [{ pool: ['تابعة', 'مستقلة'], correct: 'تابعة' }, { pool: ['تابع', 'مستقل'], correct: 'تابع' }],
+    sentence: ['<span class="fa3-dd-line">كمية الماء المتدفّقة إلى الجاكوزي ', ' على الزمن الذي مرّ،</span><br><span class="fa3-dd-line">ولذلك يمكن القول إن كمية الماء في الجاكوزي هي المتغيّر ', '.</span>'],
+    blanks: [{ pool: ['تعتمد', 'لا تعتمد'], correct: 'تعتمد' }, { pool: ['تابع', 'مستقل'], correct: 'تابع' }],
     content: `<img loading="lazy" class="fa3-qphoto fa3-qphoto--jacuzzi" src="../unit-assets/img/jacuzzi.jpg" alt="جاكوزي مملوء بالماء في شرفة خشبية" data-no-zoom>`,
     maxAttempts: 1, hintPolicy: 'immediate',
     hint: { body: '<p>ما هو المتغيّر المؤثِّر وما هو المتأثِّر؟</p>' },
@@ -794,7 +794,7 @@ QUESTIONS.push(
   {
     screen: 56, type: 'dropdown',
     stem: `<p>مرّ أسبوعان وعادت رهف إلى محطة الدراجات الكهربائية.<br>ولشدة دهشتها اكتشفت أن شركة التأجير قرّرت أن تسمح للزبائن باستخدام <strong>بطاقة قابلة للشحن</strong>:<br>يشحن الزبائن البطاقة بالمبلغ الذي يريدونه، وتسير الدراجات طالما بقي مال في البطاقة.</p>
-      <p class="rv2-gap">فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ ${eq('x')} شيكلًا، يمكنها حساب زمن الركوب الممكن بواسطة الدالة: ${eq(`g(x) = ${frac('x − 3', '0.5')}`)}</p>
+      <p class="rv2-gap">فحصت رهف ووجدت أنه عندما تكون البطاقة مشحونة بمبلغ ${eq('x')} شاقلًا، يمكنها حساب زمن الركوب الممكن بواسطة الدالة: ${eq(`g(x) = ${frac('x − 3', '0.5')}`)}</p>
       <p class="rv2-gap"><strong>د. المتغيّر التابع في الدالة ${eq('g(x)')} هو:</strong></p>`,
     sentence: ['<span class="fa3-dd-line">', '</span>'],
     blanks: [{ pool: ['تكلفة الرحلة', 'زمن الركوب'], correct: 'زمن الركوب' }],

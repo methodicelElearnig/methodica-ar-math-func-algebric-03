@@ -1020,7 +1020,7 @@ function fa3ReadEnsure(n) {
   const sec = document.querySelector(`.screen[data-screen="${n}"]`);
   const host = sec && (sec.querySelector('.cm-ss-text') || sec.querySelector('.quiz-stem'));
   if (!host) return;
-  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="../unit-assets/audio/${FA3_NARR[n]}?v=2026123001ar" preload="auto"></audio>`);
+  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="../unit-assets/audio/${FA3_NARR[n]}?v=2026123101ar" preload="auto"></audio>`);
   host.insertAdjacentHTML('afterbegin', `<button type="button" class="tra-btn" id="s${n}-audio" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="fa3ReadToggle(${n})">` +
     `<span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span>${FA3_READ_ICON}</button>`);
   const a = document.getElementById(`s${n}-narration`);

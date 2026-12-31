@@ -405,6 +405,12 @@ function applyResumeVars(st) {
     RESUME_Q_FIELDS.forEach(function (k) {
       if (src[k] === undefined) return;
       quizState[n][k] = (src[k] && typeof src[k] === 'object') ? _copy(src[k]) : src[k];
+      // S39: preserve existing learners' first choices from the earlier noun labels.
+      if (n === 39 && k === 'selectedSet' && Array.isArray(quizState[n][k])) {
+        var saved = quizState[n][k];
+        if (saved[0] === 'تابعة') saved[0] = 'تعتمد';
+        else if (saved[0] === 'مستقلة') saved[0] = 'لا تعتمد';
+      }
     });
   });
   var mc = (st.mc && typeof st.mc === 'object') ? st.mc : {};
